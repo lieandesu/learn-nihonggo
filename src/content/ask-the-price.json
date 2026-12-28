@@ -1,0 +1,133 @@
+{
+  "id": "ask-the-price",
+  "version": 1,
+  "status": "Preview",
+  "title": "Ask the price",
+  "ask": {
+    "id": "s1-l08-p01",
+    "stage": 1,
+    "lesson": 8,
+    "type": "phrase",
+    "jp": "いくらですか",
+    "kanji": "幾らですか",
+    "romaji": "ikura desu ka",
+    "en": "How much is it?",
+    "accept": [
+      "いくらですか",
+      "幾らですか"
+    ],
+    "hint": "It starts with i-ku-ra",
+    "note": "か at the end makes it a question. Point at the thing while you ask.",
+    "reviewed": true
+  },
+  "prices": [
+    {
+      "id": "s1-l07-yen-100",
+      "yen": 100,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "ひゃくえんです",
+      "kanji": "百円です",
+      "romaji": "hyaku en desu",
+      "en": "¥100",
+      "accept": [
+        "ひゃくえんです",
+        "百円です"
+      ],
+      "hint": "It starts with hya",
+      "note": "Just hyaku. There is no word for “one” in front.",
+      "reviewed": false
+    },
+    {
+      "id": "s1-l07-yen-300",
+      "yen": 300,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "さんびゃくえんです",
+      "kanji": "三百円です",
+      "romaji": "sanbyaku en desu",
+      "en": "¥300",
+      "accept": [
+        "さんびゃくえんです",
+        "三百円です"
+      ],
+      "hint": "It starts with san",
+      "note": "san is 3. After san, hundred sounds like byaku.",
+      "reviewed": false
+    },
+    {
+      "id": "s1-l07-yen-500",
+      "yen": 500,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "ごひゃくえんです",
+      "kanji": "五百円です",
+      "romaji": "gohyaku en desu",
+      "en": "¥500",
+      "accept": [
+        "ごひゃくえんです",
+        "五百円です"
+      ],
+      "hint": "It starts with goh",
+      "note": "go is 5. The word for hundred is plain hyaku here.",
+      "reviewed": false
+    },
+    {
+      "id": "s1-l07-yen-600",
+      "yen": 600,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "ろっぴゃくえんです",
+      "kanji": "六百円です",
+      "romaji": "roppyaku en desu",
+      "en": "¥600",
+      "accept": [
+        "ろっぴゃくえんです",
+        "六百円です"
+      ],
+      "hint": "It starts with rop",
+      "note": "It opens with ro, from roku, 6. Then a held beat before pyaku.",
+      "reviewed": false
+    },
+    {
+      "id": "s1-l07-yen-800",
+      "yen": 800,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "はっぴゃくえんです",
+      "kanji": "八百円です",
+      "romaji": "happyaku en desu",
+      "en": "¥800",
+      "accept": [
+        "はっぴゃくえんです",
+        "八百円です"
+      ],
+      "hint": "It starts with hap",
+      "note": "It opens with ha, from hachi, 8. Then a held beat before pyaku.",
+      "reviewed": false
+    },
+    {
+      "id": "s1-l07-yen-3000",
+      "yen": 3000,
+      "stage": 1,
+      "lesson": 7,
+      "type": "phrase",
+      "jp": "さんぜんえんです",
+      "kanji": "三千円です",
+      "romaji": "sanzen en desu",
+      "en": "¥3,000",
+      "accept": [
+        "さんぜんえんです",
+        "三千円です"
+      ],
+      "hint": "It starts with san",
+      "note": "san is 3. After san, thousand sounds like zen, not byaku.",
+      "reviewed": false
+    }
+  ]
+}

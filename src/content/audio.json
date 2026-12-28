@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "voices": {
+    "teacher": {
+      "synthetic": true,
+      "engine": "Kokoro-82M v1.0",
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "voice": "jf_alpha",
+      "speed": 0.9
+    },
+    "shopkeeper-1": {
+      "synthetic": true,
+      "engine": "Kokoro-82M v1.0",
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "voice": "jf_gongitsune",
+      "speed": 1.0,
+      "attribution": "Voice trained on readings by TNC Television Nishinippon announcers, from the Koniwa corpus (CC BY 3.0), https://github.com/koniwa/koniwa"
+    },
+    "shopkeeper-2": {
+      "synthetic": true,
+      "engine": "Kokoro-82M v1.0",
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "voice": "jf_tebukuro",
+      "speed": 0.9,
+      "attribution": "Voice trained on readings by TNC Television Nishinippon announcers, from the Koniwa corpus (CC BY 3.0), https://github.com/koniwa/koniwa"
+    },
+    "beats": {
+      "synthetic": true,
+      "engine": "Open JTalk",
+      "voice": "mei_normal",
+      "speed": 0.85,
+      "licence": "CC BY 3.0",
+      "url": "https://open-jtalk.sourceforge.net",
+      "attribution": "HTS Voice “Mei”, copyright 2009-2013 Nagoya Institute of Technology"
+    }
+  },
+  "clips": [
+    {
+      "file": "teacher/a.mp3",
+      "speaker": "teacher",
+      "text": "あ",
+      "reading": "あ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/i.mp3",
+      "speaker": "teacher",
+      "text": "い",
+      "reading": "い",
+      "seconds": 0.52,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/u.mp3",
+      "speaker": "teacher",
+      "text": "う",
+      "reading": "う",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/e.mp3",
+      "speaker": "teacher",
+      "text": "え",
+      "reading": "え",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/o.mp3",
+      "speaker": "teacher",
+      "text": "お",
+      "reading": "お",
+      "seconds": 0.33,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/a-i-u-e-o.mp3",
+      "speaker": "teacher",
+      "text": "あ、い、う、え、お",
+      "reading": "あ、い、う、え、お",
+      "seconds": 1.09,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/obasan.mp3",
+      "speaker": "teacher",
+      "text": "おばさん",
+      "reading": "おばさん",
+      "seconds": 0.85,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/obaasan.mp3",
+      "speaker": "teacher",
+      "text": "おばあさん",
+      "reading": "おばあさん",
+      "seconds": 0.92,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/kya.mp3",
+      "speaker": "teacher",
+      "text": "きゃ",
+      "reading": "きゃ",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "beats/kite.mp3",
+      "speaker": "beats",
+      "text": "きて",
+      "reading": "きて",
+      "seconds": 0.53,
+      "reviewed": false
+    },
+    {
+      "file": "beats/kitte.mp3",
+      "speaker": "beats",
+      "text": "きって",
+      "reading": "きって",
+      "seconds": 0.61,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/ohayou-gozaimasu.mp3",
+      "speaker": "teacher",
+      "text": "おはようございます",
+      "reading": "おはようございます",
+      "seconds": 1.45,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/konnichiwa.mp3",
+      "speaker": "teacher",
+      "text": "こんにちは",
+      "reading": "こんにちは",
+      "seconds": 1.0,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/konbanwa.mp3",
+      "speaker": "teacher",
+      "text": "こんばんは",
+      "reading": "こんばんは",
+      "seconds": 0.85,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/jaa-mata.mp3",
+      "speaker": "teacher",
+      "text": "じゃあ、また",
+      "reading": "じゃあ、また",
+      "seconds": 0.92,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/arigatou-gozaimasu.mp3",
+      "speaker": "teacher",
+      "text": "ありがとうございます",
+      "reading": "ありがとうございます",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/sumimasen.mp3",
+      "speaker": "teacher",
+      "text": "すみません",
+      "reading": "すみません",
+      "seconds": 1.0,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/onegaishimasu.mp3",
+      "speaker": "teacher",
+      "text": "おねがいします",
+      "reading": "おねがいします",
+      "seconds": 1.22,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/daijoubu-desu.mp3",
+      "speaker": "teacher",
+      "text": "だいじょうぶです",
+      "reading": "だいじょうぶです",
+      "seconds": 1.24,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/hajimemashite.mp3",
+      "speaker": "teacher",
+      "text": "はじめまして",
+      "reading": "はじめまして",
+      "seconds": 1.17,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/watashi-wa-maria-desu.mp3",
+      "speaker": "teacher",
+      "text": "わたしはMariaです",
+      "reading": "わたしはマリアです",
+      "seconds": 1.56,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/firipin-kara-kimashita.mp3",
+      "speaker": "teacher",
+      "text": "フィリピンからきました",
+      "reading": "フィリピンからきました",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/yoroshiku-onegaishimasu.mp3",
+      "speaker": "teacher",
+      "text": "よろしくおねがいします",
+      "reading": "よろしくおねがいします",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/hai.mp3",
+      "speaker": "teacher",
+      "text": "はい",
+      "reading": "はい",
+      "seconds": 0.45,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/iie.mp3",
+      "speaker": "teacher",
+      "text": "いいえ",
+      "reading": "いいえ。",
+      "seconds": 0.83,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/wakarimashita.mp3",
+      "speaker": "teacher",
+      "text": "わかりました",
+      "reading": "わかりました",
+      "seconds": 1.15,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/wakarimasen.mp3",
+      "speaker": "teacher",
+      "text": "わかりません",
+      "reading": "わかりません",
+      "seconds": 1.11,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/mou-ichido-onegaishimasu.mp3",
+      "speaker": "teacher",
+      "text": "もういちどおねがいします",
+      "reading": "もういちどおねがいします",
+      "seconds": 1.72,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/onamae-wa.mp3",
+      "speaker": "teacher",
+      "text": "おなまえは？",
+      "reading": "おなまえは？",
+      "seconds": 1.0,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/kore-wa-nan-desu-ka.mp3",
+      "speaker": "teacher",
+      "text": "これはなんですか",
+      "reading": "これはなんですか",
+      "seconds": 1.41,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/nihongo-de-nan-desu-ka.mp3",
+      "speaker": "teacher",
+      "text": "にほんごで、なんですか",
+      "reading": "にほんごで、なんですか",
+      "seconds": 1.66,
+      "reviewed": false
+    },
+    {
+      "file": "teacher/ikura-desu-ka.mp3",
+      "speaker": "teacher",
+      "text": "いくらですか",
+      "reading": "いくらですか",
+      "seconds": 1.15,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/hyaku-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "ひゃくえんです",
+      "reading": "ひゃくえんです",
+      "seconds": 1.12,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/sanbyaku-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "さんびゃくえんです",
+      "reading": "さんびゃくえんです",
+      "seconds": 1.37,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/gohyaku-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "ごひゃくえんです",
+      "reading": "ごひゃくえんです",
+      "seconds": 1.3,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/roppyaku-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "ろっぴゃくえんです",
+      "reading": "ろっぴゃくえんです",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/happyaku-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "はっぴゃくえんです",
+      "reading": "はっぴゃくえんです",
+      "seconds": 1.35,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-1/sanzen-en-desu.mp3",
+      "speaker": "shopkeeper-1",
+      "text": "さんぜんえんです",
+      "reading": "さんぜんえんです",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/hyaku-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "ひゃくえんです",
+      "reading": "ひゃくえんです",
+      "seconds": 1.09,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/sanbyaku-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "さんびゃくえんです",
+      "reading": "さんびゃくえんです",
+      "seconds": 1.35,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/gohyaku-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "ごひゃくえんです",
+      "reading": "ごひゃくえんです",
+      "seconds": 1.28,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/roppyaku-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "ろっぴゃくえんです",
+      "reading": "ろっぴゃくえんです",
+      "seconds": 1.28,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/happyaku-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "はっぴゃくえんです",
+      "reading": "はっぴゃくえんです",
+      "seconds": 1.4,
+      "reviewed": false
+    },
+    {
+      "file": "shopkeeper-2/sanzen-en-desu.mp3",
+      "speaker": "shopkeeper-2",
+      "text": "さんぜんえんです",
+      "reading": "さんぜんえんです",
+      "seconds": 1.34,
+      "reviewed": false
+    }
+  ]
+}

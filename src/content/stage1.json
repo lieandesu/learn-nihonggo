@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "status": "Preview",
+  "lessons": [
+    {
+      "id": "s1-l01",
+      "stage": 1,
+      "number": 1,
+      "title": "Greetings",
+      "pattern": {
+        "title": "Polite endings",
+        "examples": [
+          {
+            "jp": "おはようございます",
+            "romaji": "ohayou gozaimasu",
+            "en": "Good morning"
+          },
+          {
+            "jp": "ありがとうございます",
+            "romaji": "arigatou gozaimasu",
+            "en": "Thank you"
+          }
+        ],
+        "question": "Both end in the same word, gozaimasu. What do you think it adds?",
+        "options": [
+          "It makes the phrase polite",
+          "It turns it into a question",
+          "It means “today”"
+        ],
+        "answer": 0,
+        "hint": "You would say both of these to a teacher or a shopkeeper.",
+        "rule": "gozaimasu at the end makes a phrase polite. Use it with people you don't know well.",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "s1-l02",
+      "stage": 1,
+      "number": 2,
+      "title": "Polite basics",
+      "pattern": {
+        "title": "One word, several uses",
+        "examples": [
+          {
+            "jp": "すみません",
+            "romaji": "sumimasen",
+            "en": "Excuse me! (calling a waiter)"
+          },
+          {
+            "jp": "すみません",
+            "romaji": "sumimasen",
+            "en": "Sorry! (you stepped on a foot)"
+          }
+        ],
+        "question": "When else could you say sumimasen?",
+        "options": [
+          "Before asking a stranger for directions",
+          "When you start eating",
+          "When you wake up"
+        ],
+        "answer": 0,
+        "hint": "In both examples you are troubling someone a little.",
+        "rule": "sumimasen fits whenever you trouble someone a little: getting attention, a small apology, asking a favour.",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "s1-l03",
+      "stage": 1,
+      "number": 3,
+      "title": "Who I am",
+      "pattern": {
+        "title": "A は B です",
+        "examples": [
+          {
+            "jp": "わたしは[name]です",
+            "romaji": "watashi wa [name] desu",
+            "en": "I am [name]"
+          },
+          {
+            "jp": "わたしはがくせいです",
+            "romaji": "watashi wa gakusei desu",
+            "en": "I am a student"
+          }
+        ],
+        "question": "Which word is doing the job of “am”?",
+        "options": [
+          "watashi",
+          "desu",
+          "gakusei"
+        ],
+        "answer": 1,
+        "hint": "It is in both sentences, and it is not the word for “I”.",
+        "rule": "A wa B desu means “A is B”. wa marks what you are talking about, and desu closes the sentence, like “is” or “am”.",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "s1-l04",
+      "stage": 1,
+      "number": 4,
+      "title": "Yes, no, help",
+      "pattern": {
+        "title": "ます and ません",
+        "examples": [
+          {
+            "jp": "わかります",
+            "romaji": "wakarimasu",
+            "en": "I understand"
+          },
+          {
+            "jp": "わかりません",
+            "romaji": "wakarimasen",
+            "en": "I don't understand"
+          }
+        ],
+        "question": "What does the ending masen do?",
+        "options": [
+          "It makes the word polite",
+          "It means “not”",
+          "It makes a question"
+        ],
+        "answer": 1,
+        "hint": "Compare the two English meanings. What changed?",
+        "rule": "Action words end in masu. Change it to masen and it means “not”.",
+        "reviewed": true
+      }
+    },
+    {
+      "id": "s1-l05",
+      "stage": 1,
+      "number": 5,
+      "title": "Asking",
+      "pattern": {
+        "title": "か makes a question",
+        "examples": [
+          {
+            "jp": "これはなんですか",
+            "romaji": "kore wa nan desu ka",
+            "en": "What is this?"
+          },
+          {
+            "jp": "いくらですか",
+            "romaji": "ikura desu ka",
+            "en": "How much is it?"
+          }
+        ],
+        "question": "Both are questions. Which part tells you so?",
+        "options": [
+          "ka at the end",
+          "desu in the middle",
+          "the first word"
+        ],
+        "answer": 0,
+        "hint": "Where English writes a question mark, Japanese says a small sound.",
+        "rule": "Add ka to the end of a polite sentence and it becomes a question. The word order stays the same.",
+        "reviewed": true
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "s1-l01-p01",
+      "stage": 1,
+      "lesson": 1,
+      "type": "phrase",
+      "jp": "おはようございます",
+      "kanji": "お早うございます",
+      "romaji": "ohayou gozaimasu",
+      "en": "Good morning",
+      "accept": [
+        "おはようございます",
+        "お早うございます"
+      ],
+      "hint": "It starts with o-ha-yo-u",
+      "note": "Use it until about 11 o'clock, when the day is just starting.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l01-p02",
+      "stage": 1,
+      "lesson": 1,
+      "type": "phrase",
+      "jp": "こんにちは",
+      "kanji": "今日は",
+      "romaji": "konnichiwa",
+      "en": "Hello",
+      "accept": [
+        "こんにちは",
+        "今日は"
+      ],
+      "hint": "It starts with ko-n-ni",
+      "note": "For the daytime. The last letter は is normally ha, but here you say wa.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l01-p03",
+      "stage": 1,
+      "lesson": 1,
+      "type": "phrase",
+      "jp": "こんばんは",
+      "kanji": "今晩は",
+      "romaji": "konbanwa",
+      "en": "Good evening",
+      "accept": [
+        "こんばんは",
+        "今晩は"
+      ],
+      "hint": "It starts with ko-n-ba",
+      "note": "Use it once it is dark outside. Again, the last は is said wa.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l01-p04",
+      "stage": 1,
+      "lesson": 1,
+      "type": "phrase",
+      "jp": "じゃあ、また",
+      "kanji": null,
+      "romaji": "jaa, mata",
+      "en": "See you",
+      "accept": [
+        "じゃあ、また"
+      ],
+      "hint": "Two short words. The first is jaa",
+      "note": "Casual. For friends, when you part.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l02-p01",
+      "stage": 1,
+      "lesson": 2,
+      "type": "phrase",
+      "jp": "ありがとうございます",
+      "kanji": "有難うございます",
+      "romaji": "arigatou gozaimasu",
+      "en": "Thank you",
+      "accept": [
+        "ありがとうございます",
+        "有難うございます"
+      ],
+      "hint": "It starts with a-ri-ga",
+      "note": "Say it when someone has helped you or given you something.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l02-p02",
+      "stage": 1,
+      "lesson": 2,
+      "type": "phrase",
+      "jp": "すみません",
+      "kanji": "済みません",
+      "romaji": "sumimasen",
+      "en": "Excuse me / sorry",
+      "accept": [
+        "すみません",
+        "済みません"
+      ],
+      "hint": "It starts with su-mi",
+      "note": "Gets someone's attention, and also works when you bump into them.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l02-p03",
+      "stage": 1,
+      "lesson": 2,
+      "type": "phrase",
+      "jp": "おねがいします",
+      "kanji": "お願いします",
+      "romaji": "onegaishimasu",
+      "en": "Please",
+      "accept": [
+        "おねがいします",
+        "お願いします"
+      ],
+      "hint": "It starts with o-ne-ga-i",
+      "note": "Say it when you ask for something or accept an offer of help.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l02-p04",
+      "stage": 1,
+      "lesson": 2,
+      "type": "phrase",
+      "jp": "だいじょうぶです",
+      "kanji": "大丈夫です",
+      "romaji": "daijoubu desu",
+      "en": "It's fine",
+      "accept": [
+        "だいじょうぶです",
+        "大丈夫です"
+      ],
+      "hint": "It starts with da-i-jo-u",
+      "note": "Tells people not to worry. Also a gentle “no, thanks”.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l03-p01",
+      "stage": 1,
+      "lesson": 3,
+      "type": "phrase",
+      "jp": "はじめまして",
+      "kanji": "初めまして",
+      "romaji": "hajimemashite",
+      "en": "Nice to meet you (said first)",
+      "accept": [
+        "はじめまして",
+        "初めまして"
+      ],
+      "hint": "It starts with ha-ji-me",
+      "note": "Opens an introduction. Only for the first time you meet someone.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l03-p02",
+      "stage": 1,
+      "lesson": 3,
+      "type": "phrase",
+      "jp": "わたしは[name]です",
+      "kanji": "私は[name]です",
+      "romaji": "watashi wa [name] desu",
+      "en": "I am [name]",
+      "accept": [
+        "わたしは[name]です",
+        "私は[name]です"
+      ],
+      "hint": "It starts with wa-ta-shi",
+      "note": "は is said wa here. Put your own name in the middle.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l03-p03",
+      "stage": 1,
+      "lesson": 3,
+      "type": "phrase",
+      "jp": "フィリピンからきました",
+      "kanji": "フィリピンから来ました",
+      "romaji": "firipin kara kimashita",
+      "en": "I come from the Philippines",
+      "accept": [
+        "フィリピンからきました",
+        "フィリピンから来ました"
+      ],
+      "hint": "It starts with the country, fi-ri-pi-n",
+      "note": "kara means “from”. The country comes first.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l03-p04",
+      "stage": 1,
+      "lesson": 3,
+      "type": "phrase",
+      "jp": "よろしくおねがいします",
+      "kanji": "よろしくお願いします",
+      "romaji": "yoroshiku onegaishimasu",
+      "en": "Pleased to meet you (said last)",
+      "accept": [
+        "よろしくおねがいします",
+        "よろしくお願いします",
+        "宜しくお願いします"
+      ],
+      "hint": "It starts with yo-ro-shi-ku",
+      "note": "Closes an introduction. It is like saying “please be kind to me”.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l04-p01",
+      "stage": 1,
+      "lesson": 4,
+      "type": "phrase",
+      "jp": "はい",
+      "kanji": null,
+      "romaji": "hai",
+      "en": "Yes",
+      "accept": [
+        "はい"
+      ],
+      "hint": "One short word starting with ha",
+      "note": "Also shows you are listening, like “uh-huh”.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l04-p02",
+      "stage": 1,
+      "lesson": 4,
+      "type": "phrase",
+      "jp": "いいえ",
+      "kanji": null,
+      "romaji": "iie",
+      "en": "No",
+      "accept": [
+        "いいえ"
+      ],
+      "hint": "It starts with a long i",
+      "note": "Hold the first sound for two beats: i-i-e.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l04-p03",
+      "stage": 1,
+      "lesson": 4,
+      "type": "phrase",
+      "jp": "わかりました",
+      "kanji": "分かりました",
+      "romaji": "wakarimashita",
+      "en": "Understood",
+      "accept": [
+        "わかりました",
+        "分かりました"
+      ],
+      "hint": "It starts with wa-ka-ri",
+      "note": "Say it when something has just become clear.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l04-p04",
+      "stage": 1,
+      "lesson": 4,
+      "type": "phrase",
+      "jp": "わかりません",
+      "kanji": "分かりません",
+      "romaji": "wakarimasen",
+      "en": "I don't understand",
+      "accept": [
+        "わかりません",
+        "分かりません"
+      ],
+      "hint": "It starts with wa-ka-ri, and ends in sen",
+      "note": "Very useful when someone speaks too fast.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l04-p05",
+      "stage": 1,
+      "lesson": 4,
+      "type": "phrase",
+      "jp": "もういちどおねがいします",
+      "kanji": "もう一度お願いします",
+      "romaji": "mou ichido onegaishimasu",
+      "en": "Once more, please",
+      "accept": [
+        "もういちどおねがいします",
+        "もう一度お願いします"
+      ],
+      "hint": "It starts with mo-u",
+      "note": "Ask this when you missed what someone said.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l05-p01",
+      "stage": 1,
+      "lesson": 5,
+      "type": "phrase",
+      "jp": "おなまえは？",
+      "kanji": "お名前は",
+      "romaji": "onamae wa?",
+      "en": "What's your name?",
+      "accept": [
+        "おなまえは？",
+        "お名前は"
+      ],
+      "hint": "It starts with o-na-ma",
+      "note": "は is said wa. The rest of the question is left out, because it is obvious.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l05-p02",
+      "stage": 1,
+      "lesson": 5,
+      "type": "phrase",
+      "jp": "これはなんですか",
+      "kanji": "これは何ですか",
+      "romaji": "kore wa nan desu ka",
+      "en": "What is this?",
+      "accept": [
+        "これはなんですか",
+        "これは何ですか"
+      ],
+      "hint": "It starts with ko-re",
+      "note": "Point at the thing while you say it.",
+      "reviewed": true
+    },
+    {
+      "id": "s1-l05-p03",
+      "stage": 1,
+      "lesson": 5,
+      "type": "phrase",
+      "jp": "にほんごで、なんですか",
+      "kanji": "日本語で何ですか",
+      "romaji": "nihongo de, nan desu ka",
+      "en": "What is it in Japanese?",
+      "accept": [
+        "にほんごで、なんですか",
+        "日本語で何ですか"
+      ],
+      "hint": "It starts with ni-ho-n-go",
+      "note": "Point at something to learn a new word. nihongo is the name of the language.",
+      "reviewed": true
+    }
+  ]
+}
