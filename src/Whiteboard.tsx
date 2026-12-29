@@ -3,9 +3,11 @@ import { createContext, useContext, useRef, useState, type PointerEvent, type Re
 
 const OpenBoard = createContext<(reference: string) => void>(() => {});
 
-export function WhiteboardButton({ reference = "" }: { reference?: string }) {
+export function WhiteboardButton({ reference = "", children }: { reference?: string; children?: ReactNode }) {
   const open = useContext(OpenBoard);
-  return <button type="button" onClick={() => open(reference)}><PenLine aria-hidden /> Whiteboard</button>;
+  return <button type="button" aria-label="Whiteboard" aria-haspopup="dialog" onClick={() => open(reference)}>
+    {children ?? <><PenLine aria-hidden /> Whiteboard</>}
+  </button>;
 }
 
 type Tool = "pen" | "eraser";

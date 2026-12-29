@@ -8,7 +8,9 @@ A personal Japanese coach for a laptop and a phone. It works offline. The plan i
 
 1. Open https://lieandesu.github.io/learn-nihonggo/ in the phone's browser.
 2. On an iPhone, choose Share, then Add to Home Screen, and use it from there. The Home Screen app keeps its own data, so do step 3 inside it.
-3. At the bottom of the home screen, open "Use it on all your devices" and follow the steps. Do the same on the laptop.
+3. Open Settings using the gear at the top right. Choose "Use it on all your devices" and follow the steps. Do the same on the laptop.
+
+Tap Lessons at the top left to browse the course. On wider screens the lesson list stays open in the sidebar.
 
 The lessons download on the first visit and then work without internet. When an update has downloaded, the home page offers “Update now”; reloading the page also works.
 

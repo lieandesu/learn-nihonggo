@@ -1,109 +1,240 @@
-import { BookOpen, Check, Ear, Lock, Mic, PenLine } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, CloudCheck,
+  CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, PenLine, Play, RefreshCw, Settings, Sun, X,
+} from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isSynthetic, useLocalVoice } from "./audio";
 import { lessons, reviewedIds, shop, stage1Status } from "./content";
 import type { Progress } from "./db";
 import { lessonStatus, nextLesson } from "./logic/check";
 import { isMastered } from "./logic/schedule";
 import { reviewReason } from "./logic/shop";
-import { Hint, TeaCup } from "./parts";
+import { Hint } from "./parts";
 import type { SyncResult, SyncState } from "./sync";
 import { SyncPanel } from "./SyncPanel";
 import type { Lesson } from "./types";
 import { WhiteboardButton } from "./Whiteboard";
+import "./Home.css";
 
-const SKILLS = [
-  { skill: "speak", label: "Speak", Icon: Mic, tint: "sky" },
-  { skill: "listen", label: "Listen", Icon: Ear, tint: "sky" },
-  { skill: "read", label: "Read", Icon: BookOpen, tint: "lilac" },
-  { skill: "write", label: "Write", Icon: PenLine, tint: "lilac" },
+const skills = [
+  { skill: "speak", label: "Speaking", Icon: Mic, tint: "peach" },
+  { skill: "listen", label: "Listening", Icon: Ear, tint: "sky" },
+  { skill: "read", label: "Reading", Icon: BookOpen, tint: "mint" },
+  { skill: "write", label: "Writing", Icon: PenLine, tint: "lilac" },
 ] as const;
 
 const units = [
-  { title: "Speak", first: 1, last: 15 },
-  { title: "Read hiragana", first: 16, last: 29 },
-  { title: "Read katakana", first: 30, last: 39 },
-  { title: "Write and type", first: 40, last: 50 },
+  { title: "Speak", first: 1, last: 15, icon: <Mic aria-hidden /> },
+  { title: "Hiragana", first: 16, last: 29, icon: <span lang="ja">あ</span> },
+  { title: "Katakana", first: 30, last: 39, icon: <span lang="ja">ア</span> },
+  { title: "Write & type", first: 40, last: 50, icon: <PenLine aria-hidden /> },
+];
+const unitFor = (lesson: Lesson) => units.find(unit => lesson.number <= unit.last)!;
+
+const speakingGoals = [
+  "Learn how to say hello and goodbye at different times of day.",
+  "Thank someone, get their attention and ask politely.",
+  "Introduce yourself and say where you’re from.",
+  "Show you understand or ask someone to repeat a phrase.",
+  "Ask someone’s name and learn what things are called.",
+  "Count from one to ten and recognize numbers by ear.",
+  "Say prices in hundreds, thousands and ten-thousands.",
+  "Ask the price, choose an item and pay by card.",
+  "Order at a restaurant and ask for the bill.",
+  "Use everyday expressions at mealtime and at the door.",
+  "Ask for directions and listen for nearby landmarks.",
+  "Ask the time and tell the hour and half hour.",
+  "Share your interests and ask about someone else’s.",
+  "Talk about what you study and how much Japanese you speak.",
+  "Introduce yourself, then try the speaking and listening checkpoint.",
 ];
 
-function greeting(hour = new Date().getHours()) {
+function goal(lesson: Lesson) {
+  if (lesson.stage === 1) return speakingGoals[lesson.number - 1];
+  if (lesson.number === 39) return "Read a café menu, then check your recall of 30 kana and 10 words.";
+  if (lesson.stage === 2) return "Listen to the sounds and practise reading words aloud.";
+  if (lesson.number <= 47) return "Trace each stroke, then write the characters from memory.";
+  if (lesson.number === 50) return "Write your name, introduce yourself and place a café order.";
+  return "Listen to each word and type it in the correct Japanese script.";
+}
+
+function greeting(hour: number) {
   return hour >= 4 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
 }
 
 interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
 
+function LessonMenu({ today, states, onStart }: {
+  today: Lesson; states: Progress["lessonStates"]; onStart: Props["onStart"];
+}) {
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [mobile, setMobile] = useState(() => matchMedia("(max-width: 860px)").matches);
+  const currentUnit = unitFor(today);
+  const [expanded, setExpanded] = useState<number | null>(currentUnit.first);
+  const active = useRef<HTMLButtonElement>(null);
+  const done = new Set(states.filter(s => s.status === "done").map(s => s.lessonId));
+  const count = lessons.filter(l => done.has(l.id)).length;
+
+  useEffect(() => {
+    const media = matchMedia("(max-width: 860px)");
+    const resize = () => setMobile(media.matches);
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
+  useEffect(() => setExpanded(currentUnit.first), [currentUnit]);
+  useLayoutEffect(() => {
+    if (!mobile) active.current?.scrollIntoView({ block: "nearest" });
+  }, [expanded, today, mobile]);
+
+  const menu = <nav aria-label="Lessons" className="course-menu">
+    <div className="brand">
+      <img src={import.meta.env.BASE_URL + "favicon.svg"} alt="" width="40" height="40" />
+      Nihongo Coach
+      {mobile && <button className="icon-button" aria-label="Close lessons" onClick={() => drawer.current?.close()}><X aria-hidden /></button>}
+    </div>
+    <section className="course-progress">
+      <h2>Foundations <span className="tag">{stage1Status}</span></h2>
+      <div className="progress-caption"><span>{count} of {lessons.length} lessons done</span><b>{Math.round(count / lessons.length * 100)}%</b></div>
+      <span className="bar"><span style={{ width: `${count / lessons.length * 100}%` }} /></span>
+    </section>
+    <div className="unit-list">
+      {units.map(({ first, last, title, icon }) => {
+        const group = lessons.slice(first - 1, last);
+        const open = expanded === first;
+        return <section key={first} className="unit">
+          <h3>
+            <button aria-expanded={open} aria-controls={`unit-${first}`} onClick={() => setExpanded(open ? null : first)}>
+              {icon}{title}
+              <small>{group.filter(l => done.has(l.id)).length}/{group.length}</small>
+              <ChevronDown aria-hidden />
+            </button>
+          </h3>
+          <ol className="path" id={`unit-${first}`} hidden={!open} tabIndex={0} aria-label={`${title} lessons`}>
+            {group.map(lesson => {
+              const status = lessonStatus(lesson, lessons, states);
+              const current = lesson === today;
+              const label = status === "done" ? "completed, practise again" : status === "open" ? "up next" : "locked";
+              return <li key={lesson.id}>
+                <button ref={current ? active : undefined} aria-current={current ? "step" : undefined}
+                  disabled={status === "locked"} aria-label={`Lesson ${lesson.number}, ${lesson.title}, ${label}`}
+                  onClick={() => { drawer.current?.close(); onStart(lesson); }}>
+                  <span>{lesson.number}</span>{lesson.title}
+                  {status === "done" ? <Check aria-hidden /> : status === "locked" ? <LockKeyhole aria-hidden /> : <Play fill="currentColor" aria-hidden />}
+                </button>
+              </li>;
+            })}
+          </ol>
+        </section>;
+      })}
+    </div>
+  </nav>;
+
+  if (!mobile) return <aside>{menu}</aside>;
+  return <>
+    <button className="lessons-trigger" aria-haspopup="dialog" onClick={() => {
+      drawer.current?.showModal();
+      active.current?.scrollIntoView({ block: "nearest" });
+    }}><Menu aria-hidden /> Lessons</button>
+    <dialog ref={drawer} className="lesson-drawer" aria-label="Lessons"
+      onClick={e => { if (e.target === drawer.current) drawer.current?.close(); }}>{menu}</dialog>
+  </>;
+}
+
+function SkillOverview({ progress }: { progress: Progress }) {
+  const [help, setHelp] = useState(false);
+  return <section aria-labelledby="skills-title" className="skill-overview">
+    <h2 id="skills-title">Your skills
+      <button className="icon-button" aria-label="How progress works" aria-expanded={help} onClick={() => setHelp(!help)}>
+        <CircleHelp aria-hidden />
+      </button>
+    </h2>
+    {help && <p className="soft">Speaking shows how often you rated a recording “Matched” without help. The other bars show how many practised items you still knew after at least 11 days. Only reviewed content counts as solid.</p>}
+    <ul className="skills">
+      {skills.map(({ skill, label, Icon, tint }) => {
+        const seen = progress.itemProgress.filter(p => p.skill === skill);
+        const speaking = skill === "speak";
+        const total = speaking ? seen.reduce((n, p) => n + p.seen, 0) : seen.length;
+        const count = speaking ? seen.reduce((n, p) => n + p.correct, 0) : seen.filter(p => isMastered(p, reviewedIds)).length;
+        return <li key={skill}>
+          <div><span className={tint}><Icon aria-hidden /></span>{label}</div>
+          <span className="bar"><span className={tint} style={{ width: `${total ? count / total * 100 : 0}%` }} /></span>
+          <small className="soft">{total ? `${count} of ${total} ${speaking ? "rated Matched" : "solid"}` : "Not started"}</small>
+        </li>;
+      })}
+    </ul>
+  </section>;
+}
+
+const syncStatus = {
+  off: { label: "Saved locally", Icon: Laptop },
+  syncing: { label: "Syncing…", Icon: RefreshCw },
+  synced: { label: "Synced", Icon: CloudCheck },
+  offline: { label: "Offline", Icon: CloudOff },
+  denied: { label: "Reconnect", Icon: CloudOff },
+  outdated: { label: "Update needed", Icon: RefreshCw },
+  failed: { label: "Sync failed", Icon: CloudOff },
+};
+
 export function Home({ progress, onStart, onShop, updated, syncState, onSynced }: Props) {
-  const { name, lessonStates, itemProgress, attempts } = progress;
+  const { name, lessonStates, attempts } = progress;
   const next = nextLesson(lessons, lessonStates);
   const best = (l: Lesson) => lessonStates.find(s => s.lessonId === l.id)?.bestScore ?? 0;
   const today = next ?? [...lessons].sort((a, b) => best(a) - best(b))[0];
+  const settings = useRef<HTMLDialogElement>(null);
+  const { label, Icon: SyncIcon } = syncStatus[syncState];
+  const hour = new Date().getHours();
+  const TimeIcon = hour >= 4 && hour < 18 ? Sun : Moon;
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
-    <div className="screen settle">
-      <TeaCup />
-      {updated && <div role="status"><Hint><p>A new version of the app is ready.</p><button onClick={() => location.reload()}>Update now</button></Hint></div>}
-      {syncState === "denied" && <Hint>Your devices have stopped syncing, because GitHub no longer accepts the access key. Your progress is safe here. Connect again at the bottom of this page.</Hint>}
-      {syncState === "outdated" && <Hint>Another device has a newer version of this app. Close this one and open it again to update.</Hint>}
-      <header>
-        <h1>{greeting()}{name && `, ${name}`}!</h1>
-        {next
-          ? <p>Today: Lesson {today.number}, {today.title}</p>
-          : <p>You have finished every lesson there is so far. Today: another round of Lesson {today.number}, {today.title}.</p>}
-        <p className="soft">Foundations · {lessons.filter(l => lessonStatus(l, lessons, lessonStates) === "done").length} of {lessons.length} lessons done</p>
-      </header>
-      <div className="study-actions">
-        <button className="primary" autoFocus onClick={() => onStart(today)}>Start today's session</button>
-        <WhiteboardButton />
+    <div className="dashboard">
+      <LessonMenu today={today} states={lessonStates} onStart={onStart} />
+      <div className="dashboard-body">
+        <header className="dashboard-header">
+          <h1>{greeting(hour)}{name && `, ${name}`}! <TimeIcon aria-hidden /></h1>
+          <button className="settings-trigger" aria-haspopup="dialog" onClick={() => settings.current?.showModal()}>
+            <SyncIcon aria-hidden />{label}<Settings aria-hidden /><span>Settings</span>
+          </button>
+        </header>
+        {updated && <div role="status"><Hint><p>A new version of the app is ready.</p><button onClick={() => location.reload()}>Update now</button></Hint></div>}
+        {syncState === "denied" && <Hint>Open Settings to reconnect your devices. Your progress is saved here.</Hint>}
+        {syncState === "outdated" && <Hint>Another device has a newer version of this app. Reload to update.</Hint>}
+
+        <section className="today">
+          <div className="lesson-meta">
+            <BookOpen aria-hidden /> {next ? "Lesson" : "Review lesson"} {today.number} <span>·</span> {unitFor(today).title}
+          </div>
+          <h2>{today.title}</h2>
+          <p>{goal(today)}</p>
+          <button className="primary" onClick={() => onStart(today)}>
+            {next ? "Start today's session" : "Practise again"} <ArrowRight aria-hidden />
+          </button>
+        </section>
+
+        <section className="practice">
+          <h2>Practice tools</h2>
+          <div className="tool-grid">
+            <button onClick={onShop}>
+              <span className="tool-icon sky"><Mic aria-hidden /></span>
+              <span><b>Voice practice</b><small>{reviewReason(attempts, shop) ?? `${shop.title} · ${shop.status}`}</small></span>
+              <ChevronRight aria-hidden />
+            </button>
+            <WhiteboardButton>
+              <span className="tool-icon lilac"><PenLine aria-hidden /></span>
+              <span><b>Whiteboard</b><small>Practise writing freely</small></span>
+              <ChevronRight aria-hidden />
+            </WhiteboardButton>
+          </div>
+        </section>
+        <SkillOverview progress={progress} />
       </div>
-
-      <section className="card">
-        <h2>Voice lesson: {shop.title} <span className="tag">{shop.status}</span></h2>
-        <p>{reviewReason(attempts, shop) ?? "Ask what two things cost, then catch the answers."}</p>
-        <button onClick={onShop}><Mic aria-hidden /> Go to the shop</button>
-      </section>
-
-      <section aria-label="Your skills">
-        <ul className="skills">
-          {SKILLS.map(({ skill, label, Icon, tint }) => {
-            const seen = itemProgress.filter(p => p.skill === skill);
-            const solid = seen.filter(p => isMastered(p, reviewedIds)).length;
-            return (
-              <li key={skill}>
-                <span className="skill"><Icon aria-hidden /> {label}</span>
-                <span className="bar"><span className={tint} style={{ width: `${seen.length ? (solid / seen.length) * 100 : 0}%` }} /></span>
-                <small className="soft">{!seen.length ? "not started" : skill === "speak" ? `${seen.length} said, self-rated` : `${solid} of ${seen.length} solid`}</small>
-              </li>
-            );
-          })}
-        </ul>
-        <small className="soft">“Solid” means you still knew it after 11 days or more.</small>
-      </section>
-
-      <nav aria-label="Your path">
-        <h2>Foundations <span className="tag">{stage1Status}</span></h2>
-        {units.map(({ title, first, last }) => (
-          <details key={first} className="unit" open={today.number >= first && today.number <= last}>
-            <summary>{title} <small className="soft">· Lessons {first}–{last}</small></summary>
-            <ol className="path">
-              {lessons.slice(first - 1, last).map(l => {
-                const status = lessonStatus(l, lessons, lessonStates);
-                const label = `Lesson ${l.number}, ${l.title}: ${status === "done" ? "done, practise again" : status === "open" ? "up next" : "opens after the lesson before it"}`;
-                return (
-                  <li key={l.id}>
-                    <button className={`stop ${status}`} disabled={status === "locked"} aria-label={label} title={label} onClick={() => onStart(l)}>
-                      <span>{l.number}</span> {l.title}
-                      {status === "done" ? <Check aria-hidden /> : status === "locked" ? <Lock aria-hidden /> : null}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </details>
-        ))}
-      </nav>
-
-      <SyncPanel state={syncState} onSynced={onSynced} />
-      <ThisDevice synced={syncState !== "off"} />
+      <dialog className="settings-panel" ref={settings} aria-labelledby="settings-title">
+        <header><h2 id="settings-title">Settings</h2>
+          <button className="icon-button" aria-label="Close settings" onClick={() => settings.current?.close()}><X aria-hidden /></button>
+        </header>
+        <SyncPanel state={syncState} onSynced={onSynced} />
+        <ThisDevice synced={syncState !== "off"} />
+      </dialog>
     </div>
   );
 }
