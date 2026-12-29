@@ -30,9 +30,9 @@ function greeting(hour = new Date().getHours()) {
   return hour >= 4 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onShop: () => void; syncState: SyncState; onSynced: (r: SyncResult) => void }
+interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
 
-export function Home({ progress, onStart, onShop, syncState, onSynced }: Props) {
+export function Home({ progress, onStart, onShop, updated, syncState, onSynced }: Props) {
   const { name, lessonStates, itemProgress, attempts } = progress;
   const next = nextLesson(lessons, lessonStates);
   const best = (l: Lesson) => lessonStates.find(s => s.lessonId === l.id)?.bestScore ?? 0;
@@ -41,8 +41,9 @@ export function Home({ progress, onStart, onShop, syncState, onSynced }: Props) 
   return (
     <div className="screen settle">
       <TeaCup />
+      {updated && <div role="status"><Hint><p>A new version of the app is ready.</p><button onClick={() => location.reload()}>Update now</button></Hint></div>}
       {syncState === "denied" && <Hint>Your devices have stopped syncing, because GitHub no longer accepts the access key. Your progress is safe here. Connect again at the bottom of this page.</Hint>}
-      {syncState === "outdated" && <Hint>Another device has a newer version of this app. Close this one completely and open it again to update.</Hint>}
+      {syncState === "outdated" && <Hint>Another device has a newer version of this app. Close this one and open it again to update.</Hint>}
       <header>
         <h1>{greeting()}{name && `, ${name}`}!</h1>
         {next

@@ -14,6 +14,7 @@ export function App() {
   const [shopping, setShopping] = useState(false);
   const [syncState, setSyncState] = useState(startState);
   const [problem, setProblem] = useState("");
+  const [updated, setUpdated] = useState(false);
 
   const load = useCallback(() => {
     loadProgress().then(setProgress, e => {
@@ -56,6 +57,13 @@ export function App() {
     navigator.storage?.persist?.().catch(() => {});
   }, [load]);
 
+  useEffect(() => {
+    // A newer version has finished downloading. Home offers the reload, so it never interrupts a lesson.
+    const ready = () => setUpdated(true);
+    navigator.serviceWorker?.addEventListener("controllerchange", ready);
+    return () => navigator.serviceWorker?.removeEventListener("controllerchange", ready);
+  }, []);
+
   const goHome = () => { setLesson(undefined); setShopping(false); load(); };
   const following = lesson && lessons[lessons.indexOf(lesson) + 1];
 
@@ -67,7 +75,7 @@ export function App() {
             onName={name => { setProgress({ ...progress, name }); save(saveName(name)); }}
             nextTitle={following?.title} onContinue={following && (() => setLesson(following))} onExit={goHome} />
         : shopping ? <ShopTalk attempts={progress.attempts} save={save} onExit={goHome} />
-        : <Home progress={progress} onStart={setLesson} onShop={() => setShopping(true)}
+        : <Home progress={progress} onStart={setLesson} onShop={() => setShopping(true)} updated={updated}
             syncState={syncState} onSynced={r => { setSyncState(r.state); load(); }} />)}
     </main>
   );

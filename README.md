@@ -10,7 +10,7 @@ A personal Japanese coach for a laptop and a phone. It works offline. The plan i
 2. On an iPhone, choose Share, then Add to Home Screen, and use it from there. The Home Screen app keeps its own data, so do step 3 inside it.
 3. At the bottom of the home screen, open "Use it on all your devices" and follow the steps. Do the same on the laptop.
 
-The lessons download on the first visit and then work without internet. An update is used the next time the app is fully closed and opened.
+The lessons download on the first visit and then work without internet. When an update has downloaded, the home page offers “Update now”; reloading the page also works.
 
 ## How syncing works
 

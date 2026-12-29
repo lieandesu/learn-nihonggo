@@ -3,6 +3,7 @@ const FILES = __FILES__;
 const CACHE = "nihongo-coach-__VERSION__";
 
 self.addEventListener("install", e => {
+  self.skipWaiting(); // otherwise reloading keeps showing the old version until every open copy is closed
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))));
 });
 
