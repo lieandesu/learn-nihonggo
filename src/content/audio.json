@@ -35,6 +35,15 @@
       "licence": "CC BY 3.0",
       "url": "https://open-jtalk.sourceforge.net",
       "attribution": "HTS Voice “Mei”, copyright 2009-2013 Nagoya Institute of Technology"
+    },
+    "kana": {
+      "synthetic": true,
+      "engine": "Open JTalk",
+      "voice": "mei_normal",
+      "speed": 0.85,
+      "licence": "CC BY 3.0",
+      "url": "https://open-jtalk.sourceforge.net",
+      "attribution": "HTS Voice “Mei”, copyright 2009-2013 Nagoya Institute of Technology"
     }
   },
   "clips": [
@@ -388,6 +397,2222 @@
       "text": "さんぜんえんです",
       "reading": "さんぜんえんです",
       "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p01.mp3",
+      "speaker": "kana",
+      "text": "いち",
+      "reading": "いち",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p02.mp3",
+      "speaker": "kana",
+      "text": "に",
+      "reading": "ニ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p03.mp3",
+      "speaker": "kana",
+      "text": "さん",
+      "reading": "さん",
+      "seconds": 0.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p04.mp3",
+      "speaker": "kana",
+      "text": "よん",
+      "reading": "よん",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p05.mp3",
+      "speaker": "kana",
+      "text": "ご",
+      "reading": "ゴ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p06.mp3",
+      "speaker": "kana",
+      "text": "ろく",
+      "reading": "ろく",
+      "seconds": 0.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p07.mp3",
+      "speaker": "kana",
+      "text": "なな",
+      "reading": "なな",
+      "seconds": 0.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p08.mp3",
+      "speaker": "kana",
+      "text": "はち",
+      "reading": "はち",
+      "seconds": 0.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p09.mp3",
+      "speaker": "kana",
+      "text": "きゅう",
+      "reading": "きゅう",
+      "seconds": 0.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l06-p10.mp3",
+      "speaker": "kana",
+      "text": "じゅう",
+      "reading": "じゅう",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p01.mp3",
+      "speaker": "kana",
+      "text": "ひゃく",
+      "reading": "ひゃく",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p02.mp3",
+      "speaker": "kana",
+      "text": "さんびゃく",
+      "reading": "さんびゃく",
+      "seconds": 0.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p03.mp3",
+      "speaker": "kana",
+      "text": "ろっぴゃく",
+      "reading": "ろっぴゃく",
+      "seconds": 0.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p04.mp3",
+      "speaker": "kana",
+      "text": "はっぴゃく",
+      "reading": "はっぴゃく",
+      "seconds": 0.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p05.mp3",
+      "speaker": "kana",
+      "text": "せん",
+      "reading": "せん",
+      "seconds": 0.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l07-p06.mp3",
+      "speaker": "kana",
+      "text": "いちまん",
+      "reading": "いちまん",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l08-p02.mp3",
+      "speaker": "kana",
+      "text": "これをください",
+      "reading": "これをください",
+      "seconds": 1.08,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l08-p03.mp3",
+      "speaker": "kana",
+      "text": "ちょっとたかいです",
+      "reading": "ちょっとたかいです",
+      "seconds": 1.2,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l08-p04.mp3",
+      "speaker": "kana",
+      "text": "カードでいいですか",
+      "reading": "カードでいいですか",
+      "seconds": 1.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l09-p01.mp3",
+      "speaker": "kana",
+      "text": "メニューをください",
+      "reading": "メニューをください",
+      "seconds": 1.16,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l09-p02.mp3",
+      "speaker": "kana",
+      "text": "みずをください",
+      "reading": "みずをください",
+      "seconds": 1.1,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l09-p03.mp3",
+      "speaker": "kana",
+      "text": "おいしいです",
+      "reading": "おいしいです",
+      "seconds": 0.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l09-p04.mp3",
+      "speaker": "kana",
+      "text": "おかいけいおねがいします",
+      "reading": "おかいけいおねがいします",
+      "seconds": 1.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l10-p01.mp3",
+      "speaker": "kana",
+      "text": "いただきます",
+      "reading": "いただきます",
+      "seconds": 0.9,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l10-p02.mp3",
+      "speaker": "kana",
+      "text": "ごちそうさまでした",
+      "reading": "ごちそうさまでした",
+      "seconds": 1.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l10-p03.mp3",
+      "speaker": "kana",
+      "text": "いってきます",
+      "reading": "いってきます",
+      "seconds": 0.9,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l10-p04.mp3",
+      "speaker": "kana",
+      "text": "ただいま",
+      "reading": "ただいま",
+      "seconds": 0.72,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l11-p01.mp3",
+      "speaker": "kana",
+      "text": "トイレはどこですか",
+      "reading": "トイレはどこですか",
+      "seconds": 1.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l11-p02.mp3",
+      "speaker": "kana",
+      "text": "えきはどこですか",
+      "reading": "えきはどこですか",
+      "seconds": 1.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l11-p03.mp3",
+      "speaker": "kana",
+      "text": "ここです",
+      "reading": "ここです",
+      "seconds": 0.7,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l11-p04.mp3",
+      "speaker": "kana",
+      "text": "あそこです",
+      "reading": "あそこです",
+      "seconds": 0.8,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p01.mp3",
+      "speaker": "kana",
+      "text": "いまなんじですか",
+      "reading": "いまなんじですか",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p02.mp3",
+      "speaker": "kana",
+      "text": "しちじです",
+      "reading": "しちじです",
+      "seconds": 0.85,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p03.mp3",
+      "speaker": "kana",
+      "text": "くじはんです",
+      "reading": "くじはんです",
+      "seconds": 0.86,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p04.mp3",
+      "speaker": "kana",
+      "text": "よじです",
+      "reading": "よじです",
+      "seconds": 0.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p05.mp3",
+      "speaker": "kana",
+      "text": "きょう",
+      "reading": "きょう",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l12-p06.mp3",
+      "speaker": "kana",
+      "text": "あした",
+      "reading": "あした",
+      "seconds": 0.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l13-p01.mp3",
+      "speaker": "kana",
+      "text": "アニメがすきです",
+      "reading": "アニメがすきです",
+      "seconds": 1.15,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l13-p02.mp3",
+      "speaker": "kana",
+      "text": "なにがすきですか",
+      "reading": "なにがすきですか",
+      "seconds": 1.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l13-p03.mp3",
+      "speaker": "kana",
+      "text": "あまりすきじゃないです",
+      "reading": "あまりすきじゃないです",
+      "seconds": 1.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l14-p01.mp3",
+      "speaker": "kana",
+      "text": "がくせいです",
+      "reading": "がくせいです",
+      "seconds": 0.88,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l14-p02.mp3",
+      "speaker": "kana",
+      "text": "にほんごをべんきょうしています",
+      "reading": "にほんごをべんきょうしています",
+      "seconds": 1.78,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l14-p03.mp3",
+      "speaker": "kana",
+      "text": "すこしはなせます",
+      "reading": "すこしはなせます",
+      "seconds": 1.25,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s1-l15-p03.mp3",
+      "speaker": "kana",
+      "text": "おんがくがすきです",
+      "reading": "おんがくがすきです",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l16-p06.mp3",
+      "speaker": "kana",
+      "text": "あお",
+      "reading": "あお",
+      "seconds": 0.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l16-p07.mp3",
+      "speaker": "kana",
+      "text": "いえ",
+      "reading": "いえ",
+      "seconds": 0.42,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l16-p08.mp3",
+      "speaker": "kana",
+      "text": "うえ",
+      "reading": "うえ",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p01.mp3",
+      "speaker": "kana",
+      "text": "か",
+      "reading": "カ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p02.mp3",
+      "speaker": "kana",
+      "text": "き",
+      "reading": "キ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p03.mp3",
+      "speaker": "kana",
+      "text": "く",
+      "reading": "ク",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p04.mp3",
+      "speaker": "kana",
+      "text": "け",
+      "reading": "ケ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p05.mp3",
+      "speaker": "kana",
+      "text": "こ",
+      "reading": "コ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p06.mp3",
+      "speaker": "kana",
+      "text": "かお",
+      "reading": "かお",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p07.mp3",
+      "speaker": "kana",
+      "text": "ここ",
+      "reading": "ここ",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l17-p08.mp3",
+      "speaker": "kana",
+      "text": "きく",
+      "reading": "きく",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p01.mp3",
+      "speaker": "kana",
+      "text": "さ",
+      "reading": "サ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p02.mp3",
+      "speaker": "kana",
+      "text": "し",
+      "reading": "シ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p03.mp3",
+      "speaker": "kana",
+      "text": "す",
+      "reading": "ス",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p04.mp3",
+      "speaker": "kana",
+      "text": "せ",
+      "reading": "セ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p05.mp3",
+      "speaker": "kana",
+      "text": "そ",
+      "reading": "ソ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p06.mp3",
+      "speaker": "kana",
+      "text": "さけ",
+      "reading": "さけ",
+      "seconds": 0.65,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p07.mp3",
+      "speaker": "kana",
+      "text": "すし",
+      "reading": "すし",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l18-p08.mp3",
+      "speaker": "kana",
+      "text": "そこ",
+      "reading": "そこ",
+      "seconds": 0.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p01.mp3",
+      "speaker": "kana",
+      "text": "た",
+      "reading": "タ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p02.mp3",
+      "speaker": "kana",
+      "text": "ち",
+      "reading": "チ",
+      "seconds": 0.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p03.mp3",
+      "speaker": "kana",
+      "text": "つ",
+      "reading": "ツ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p04.mp3",
+      "speaker": "kana",
+      "text": "て",
+      "reading": "テ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p05.mp3",
+      "speaker": "kana",
+      "text": "と",
+      "reading": "ト",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p06.mp3",
+      "speaker": "kana",
+      "text": "ちかてつ",
+      "reading": "ちかてつ",
+      "seconds": 0.77,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p07.mp3",
+      "speaker": "kana",
+      "text": "くつ",
+      "reading": "くつ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l19-p08.mp3",
+      "speaker": "kana",
+      "text": "した",
+      "reading": "した",
+      "seconds": 0.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p01.mp3",
+      "speaker": "kana",
+      "text": "な",
+      "reading": "ナ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p03.mp3",
+      "speaker": "kana",
+      "text": "ぬ",
+      "reading": "ヌ",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p04.mp3",
+      "speaker": "kana",
+      "text": "ね",
+      "reading": "ネ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p05.mp3",
+      "speaker": "kana",
+      "text": "の",
+      "reading": "ノ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p06.mp3",
+      "speaker": "kana",
+      "text": "いぬ",
+      "reading": "いぬ",
+      "seconds": 0.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p07.mp3",
+      "speaker": "kana",
+      "text": "ねこ",
+      "reading": "ねこ",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l20-p08.mp3",
+      "speaker": "kana",
+      "text": "なつ",
+      "reading": "なつ",
+      "seconds": 0.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p01.mp3",
+      "speaker": "kana",
+      "text": "は",
+      "reading": "ハ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p02.mp3",
+      "speaker": "kana",
+      "text": "ひ",
+      "reading": "ヒ",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p03.mp3",
+      "speaker": "kana",
+      "text": "ふ",
+      "reading": "フ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p04.mp3",
+      "speaker": "kana",
+      "text": "へ",
+      "reading": "ヘ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p05.mp3",
+      "speaker": "kana",
+      "text": "ほ",
+      "reading": "ホ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p06.mp3",
+      "speaker": "kana",
+      "text": "はな",
+      "reading": "はな",
+      "seconds": 0.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p07.mp3",
+      "speaker": "kana",
+      "text": "ほし",
+      "reading": "ほし",
+      "seconds": 0.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l21-p08.mp3",
+      "speaker": "kana",
+      "text": "ふね",
+      "reading": "ふね",
+      "seconds": 0.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p01.mp3",
+      "speaker": "kana",
+      "text": "ま",
+      "reading": "マ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p02.mp3",
+      "speaker": "kana",
+      "text": "み",
+      "reading": "ミ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p03.mp3",
+      "speaker": "kana",
+      "text": "む",
+      "reading": "ム",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p04.mp3",
+      "speaker": "kana",
+      "text": "め",
+      "reading": "メ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p05.mp3",
+      "speaker": "kana",
+      "text": "も",
+      "reading": "モ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p06.mp3",
+      "speaker": "kana",
+      "text": "あめ",
+      "reading": "あめ",
+      "seconds": 0.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p07.mp3",
+      "speaker": "kana",
+      "text": "みみ",
+      "reading": "みみ",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l22-p08.mp3",
+      "speaker": "kana",
+      "text": "くも",
+      "reading": "くも",
+      "seconds": 0.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p01.mp3",
+      "speaker": "kana",
+      "text": "や",
+      "reading": "ヤ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p02.mp3",
+      "speaker": "kana",
+      "text": "ゆ",
+      "reading": "ユ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p03.mp3",
+      "speaker": "kana",
+      "text": "よ",
+      "reading": "ヨ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p04.mp3",
+      "speaker": "kana",
+      "text": "やま",
+      "reading": "やま",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p05.mp3",
+      "speaker": "kana",
+      "text": "ゆき",
+      "reading": "ゆき",
+      "seconds": 0.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l23-p06.mp3",
+      "speaker": "kana",
+      "text": "よこ",
+      "reading": "よこ",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p01.mp3",
+      "speaker": "kana",
+      "text": "ら",
+      "reading": "ラ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p02.mp3",
+      "speaker": "kana",
+      "text": "り",
+      "reading": "リ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p03.mp3",
+      "speaker": "kana",
+      "text": "る",
+      "reading": "ル",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p04.mp3",
+      "speaker": "kana",
+      "text": "れ",
+      "reading": "レ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p05.mp3",
+      "speaker": "kana",
+      "text": "ろ",
+      "reading": "ロ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p06.mp3",
+      "speaker": "kana",
+      "text": "さる",
+      "reading": "さる",
+      "seconds": 0.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p07.mp3",
+      "speaker": "kana",
+      "text": "いろ",
+      "reading": "いろ",
+      "seconds": 0.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l24-p08.mp3",
+      "speaker": "kana",
+      "text": "とり",
+      "reading": "とり",
+      "seconds": 0.4,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p01.mp3",
+      "speaker": "kana",
+      "text": "わ",
+      "reading": "ワ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p02.mp3",
+      "speaker": "kana",
+      "text": "を",
+      "reading": "オ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p03.mp3",
+      "speaker": "kana",
+      "text": "ん",
+      "reading": "ン",
+      "seconds": 0.21,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p04.mp3",
+      "speaker": "kana",
+      "text": "わたし",
+      "reading": "わたし",
+      "seconds": 0.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p05.mp3",
+      "speaker": "kana",
+      "text": "ほん",
+      "reading": "ほん",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p06.mp3",
+      "speaker": "kana",
+      "text": "ほんをよむ",
+      "reading": "ホンオヨム",
+      "seconds": 0.69,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p07.mp3",
+      "speaker": "kana",
+      "text": "わたしは",
+      "reading": "ワタシワ",
+      "seconds": 0.8,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l25-p08.mp3",
+      "speaker": "kana",
+      "text": "えきへ",
+      "reading": "エキエ",
+      "seconds": 0.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p01.mp3",
+      "speaker": "kana",
+      "text": "が",
+      "reading": "ガ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p02.mp3",
+      "speaker": "kana",
+      "text": "ぎ",
+      "reading": "ギ",
+      "seconds": 0.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p03.mp3",
+      "speaker": "kana",
+      "text": "ぐ",
+      "reading": "グ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p04.mp3",
+      "speaker": "kana",
+      "text": "げ",
+      "reading": "ゲ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p06.mp3",
+      "speaker": "kana",
+      "text": "ざ",
+      "reading": "ザ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p07.mp3",
+      "speaker": "kana",
+      "text": "じ",
+      "reading": "ジ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p08.mp3",
+      "speaker": "kana",
+      "text": "ず",
+      "reading": "ズ",
+      "seconds": 0.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p09.mp3",
+      "speaker": "kana",
+      "text": "ぜ",
+      "reading": "ゼ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p10.mp3",
+      "speaker": "kana",
+      "text": "ぞ",
+      "reading": "ゾ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p11.mp3",
+      "speaker": "kana",
+      "text": "だ",
+      "reading": "ダ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p12.mp3",
+      "speaker": "kana",
+      "text": "ぢ",
+      "reading": "ジ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p13.mp3",
+      "speaker": "kana",
+      "text": "づ",
+      "reading": "ズ",
+      "seconds": 0.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p14.mp3",
+      "speaker": "kana",
+      "text": "で",
+      "reading": "デ",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p15.mp3",
+      "speaker": "kana",
+      "text": "ど",
+      "reading": "ド",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p16.mp3",
+      "speaker": "kana",
+      "text": "ば",
+      "reading": "バ",
+      "seconds": 0.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p17.mp3",
+      "speaker": "kana",
+      "text": "び",
+      "reading": "ビ",
+      "seconds": 0.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p18.mp3",
+      "speaker": "kana",
+      "text": "ぶ",
+      "reading": "ブ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p19.mp3",
+      "speaker": "kana",
+      "text": "べ",
+      "reading": "ベ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p20.mp3",
+      "speaker": "kana",
+      "text": "ぼ",
+      "reading": "ボ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p21.mp3",
+      "speaker": "kana",
+      "text": "ぱ",
+      "reading": "パ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p22.mp3",
+      "speaker": "kana",
+      "text": "ぴ",
+      "reading": "ピ",
+      "seconds": 0.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p23.mp3",
+      "speaker": "kana",
+      "text": "ぷ",
+      "reading": "プ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p24.mp3",
+      "speaker": "kana",
+      "text": "ぺ",
+      "reading": "ペ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p25.mp3",
+      "speaker": "kana",
+      "text": "ぽ",
+      "reading": "ポ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p26.mp3",
+      "speaker": "kana",
+      "text": "かぎ",
+      "reading": "かぎ",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p27.mp3",
+      "speaker": "kana",
+      "text": "えんぴつ",
+      "reading": "えんぴつ",
+      "seconds": 0.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p28.mp3",
+      "speaker": "kana",
+      "text": "みず",
+      "reading": "みず",
+      "seconds": 0.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l26-p29.mp3",
+      "speaker": "kana",
+      "text": "かばん",
+      "reading": "かばん",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l27-p01.mp3",
+      "speaker": "kana",
+      "text": "きて",
+      "reading": "きて",
+      "seconds": 0.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l27-p02.mp3",
+      "speaker": "kana",
+      "text": "きって",
+      "reading": "きって",
+      "seconds": 0.61,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l27-p03.mp3",
+      "speaker": "kana",
+      "text": "がっこう",
+      "reading": "がっこう",
+      "seconds": 0.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l27-p04.mp3",
+      "speaker": "kana",
+      "text": "ざっし",
+      "reading": "ざっし",
+      "seconds": 0.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l28-p01.mp3",
+      "speaker": "kana",
+      "text": "きゃく",
+      "reading": "きゃく",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l28-p02.mp3",
+      "speaker": "kana",
+      "text": "しゅみ",
+      "reading": "しゅみ",
+      "seconds": 0.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l28-p04.mp3",
+      "speaker": "kana",
+      "text": "おちゃ",
+      "reading": "おちゃ",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l29-p03.mp3",
+      "speaker": "kana",
+      "text": "おじさん",
+      "reading": "おじさん",
+      "seconds": 0.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l29-p04.mp3",
+      "speaker": "kana",
+      "text": "おじいさん",
+      "reading": "おじいさん",
+      "seconds": 0.74,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l29-p05.mp3",
+      "speaker": "kana",
+      "text": "せんせい",
+      "reading": "せんせい",
+      "seconds": 0.72,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p01.mp3",
+      "speaker": "kana",
+      "text": "ア",
+      "reading": "ア",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p02.mp3",
+      "speaker": "kana",
+      "text": "イ",
+      "reading": "イ",
+      "seconds": 0.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p03.mp3",
+      "speaker": "kana",
+      "text": "ウ",
+      "reading": "ウ",
+      "seconds": 0.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p04.mp3",
+      "speaker": "kana",
+      "text": "エ",
+      "reading": "エ",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p05.mp3",
+      "speaker": "kana",
+      "text": "オ",
+      "reading": "オ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p06.mp3",
+      "speaker": "kana",
+      "text": "カ",
+      "reading": "カ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p07.mp3",
+      "speaker": "kana",
+      "text": "キ",
+      "reading": "キ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p08.mp3",
+      "speaker": "kana",
+      "text": "ク",
+      "reading": "ク",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p09.mp3",
+      "speaker": "kana",
+      "text": "ケ",
+      "reading": "ケ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p10.mp3",
+      "speaker": "kana",
+      "text": "コ",
+      "reading": "コ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p11.mp3",
+      "speaker": "kana",
+      "text": "ココア",
+      "reading": "ココア",
+      "seconds": 0.68,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p12.mp3",
+      "speaker": "kana",
+      "text": "カキ",
+      "reading": "カキ",
+      "seconds": 0.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l30-p13.mp3",
+      "speaker": "kana",
+      "text": "イカ",
+      "reading": "イカ",
+      "seconds": 0.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p01.mp3",
+      "speaker": "kana",
+      "text": "サ",
+      "reading": "サ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p02.mp3",
+      "speaker": "kana",
+      "text": "シ",
+      "reading": "シ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p03.mp3",
+      "speaker": "kana",
+      "text": "ス",
+      "reading": "ス",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p04.mp3",
+      "speaker": "kana",
+      "text": "セ",
+      "reading": "セ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p05.mp3",
+      "speaker": "kana",
+      "text": "ソ",
+      "reading": "ソ",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p06.mp3",
+      "speaker": "kana",
+      "text": "タ",
+      "reading": "タ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p07.mp3",
+      "speaker": "kana",
+      "text": "チ",
+      "reading": "チ",
+      "seconds": 0.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p08.mp3",
+      "speaker": "kana",
+      "text": "ツ",
+      "reading": "ツ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p09.mp3",
+      "speaker": "kana",
+      "text": "テ",
+      "reading": "テ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p10.mp3",
+      "speaker": "kana",
+      "text": "ト",
+      "reading": "ト",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p11.mp3",
+      "speaker": "kana",
+      "text": "スシ",
+      "reading": "スシ",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p12.mp3",
+      "speaker": "kana",
+      "text": "テスト",
+      "reading": "テスト",
+      "seconds": 0.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p13.mp3",
+      "speaker": "kana",
+      "text": "アイス",
+      "reading": "アイス",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l31-p14.mp3",
+      "speaker": "kana",
+      "text": "ツキ",
+      "reading": "ツキ",
+      "seconds": 0.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p01.mp3",
+      "speaker": "kana",
+      "text": "ナ",
+      "reading": "ナ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p02.mp3",
+      "speaker": "kana",
+      "text": "ニ",
+      "reading": "ニ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p03.mp3",
+      "speaker": "kana",
+      "text": "ヌ",
+      "reading": "ヌ",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p04.mp3",
+      "speaker": "kana",
+      "text": "ネ",
+      "reading": "ネ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p05.mp3",
+      "speaker": "kana",
+      "text": "ノ",
+      "reading": "ノ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p06.mp3",
+      "speaker": "kana",
+      "text": "ハ",
+      "reading": "ハ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p07.mp3",
+      "speaker": "kana",
+      "text": "ヒ",
+      "reading": "ヒ",
+      "seconds": 0.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p08.mp3",
+      "speaker": "kana",
+      "text": "フ",
+      "reading": "フ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p09.mp3",
+      "speaker": "kana",
+      "text": "ヘ",
+      "reading": "ヘ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p10.mp3",
+      "speaker": "kana",
+      "text": "ホ",
+      "reading": "ホ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p11.mp3",
+      "speaker": "kana",
+      "text": "ナイフ",
+      "reading": "ナイフ",
+      "seconds": 0.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p12.mp3",
+      "speaker": "kana",
+      "text": "テニス",
+      "reading": "テニス",
+      "seconds": 0.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p13.mp3",
+      "speaker": "kana",
+      "text": "ホテル",
+      "reading": "ホテル",
+      "seconds": 0.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l32-p14.mp3",
+      "speaker": "kana",
+      "text": "ハチ",
+      "reading": "ハチ",
+      "seconds": 0.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p01.mp3",
+      "speaker": "kana",
+      "text": "マ",
+      "reading": "マ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p02.mp3",
+      "speaker": "kana",
+      "text": "ミ",
+      "reading": "ミ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p03.mp3",
+      "speaker": "kana",
+      "text": "ム",
+      "reading": "ム",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p04.mp3",
+      "speaker": "kana",
+      "text": "メ",
+      "reading": "メ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p05.mp3",
+      "speaker": "kana",
+      "text": "モ",
+      "reading": "モ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p06.mp3",
+      "speaker": "kana",
+      "text": "ヤ",
+      "reading": "ヤ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p07.mp3",
+      "speaker": "kana",
+      "text": "ユ",
+      "reading": "ユ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p08.mp3",
+      "speaker": "kana",
+      "text": "ヨ",
+      "reading": "ヨ",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p09.mp3",
+      "speaker": "kana",
+      "text": "メモ",
+      "reading": "メモ",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p10.mp3",
+      "speaker": "kana",
+      "text": "タイヤ",
+      "reading": "タイヤ",
+      "seconds": 0.58,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l33-p11.mp3",
+      "speaker": "kana",
+      "text": "ハム",
+      "reading": "ハム",
+      "seconds": 0.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p01.mp3",
+      "speaker": "kana",
+      "text": "ラ",
+      "reading": "ラ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p02.mp3",
+      "speaker": "kana",
+      "text": "リ",
+      "reading": "リ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p03.mp3",
+      "speaker": "kana",
+      "text": "ル",
+      "reading": "ル",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p04.mp3",
+      "speaker": "kana",
+      "text": "レ",
+      "reading": "レ",
+      "seconds": 0.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p05.mp3",
+      "speaker": "kana",
+      "text": "ロ",
+      "reading": "ロ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p06.mp3",
+      "speaker": "kana",
+      "text": "ワ",
+      "reading": "ワ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p07.mp3",
+      "speaker": "kana",
+      "text": "ヲ",
+      "reading": "オ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p08.mp3",
+      "speaker": "kana",
+      "text": "ン",
+      "reading": "ン",
+      "seconds": 0.21,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p09.mp3",
+      "speaker": "kana",
+      "text": "レストラン",
+      "reading": "レストラン",
+      "seconds": 0.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p10.mp3",
+      "speaker": "kana",
+      "text": "ソフト",
+      "reading": "ソフト",
+      "seconds": 0.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l34-p11.mp3",
+      "speaker": "kana",
+      "text": "ワイン",
+      "reading": "ワイン",
+      "seconds": 0.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p01.mp3",
+      "speaker": "kana",
+      "text": "ガ",
+      "reading": "ガ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p02.mp3",
+      "speaker": "kana",
+      "text": "ギ",
+      "reading": "ギ",
+      "seconds": 0.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p03.mp3",
+      "speaker": "kana",
+      "text": "グ",
+      "reading": "グ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p04.mp3",
+      "speaker": "kana",
+      "text": "ゲ",
+      "reading": "ゲ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p05.mp3",
+      "speaker": "kana",
+      "text": "ゴ",
+      "reading": "ゴ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p06.mp3",
+      "speaker": "kana",
+      "text": "ザ",
+      "reading": "ザ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p07.mp3",
+      "speaker": "kana",
+      "text": "ジ",
+      "reading": "ジ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p08.mp3",
+      "speaker": "kana",
+      "text": "ズ",
+      "reading": "ズ",
+      "seconds": 0.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p09.mp3",
+      "speaker": "kana",
+      "text": "ゼ",
+      "reading": "ゼ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p10.mp3",
+      "speaker": "kana",
+      "text": "ゾ",
+      "reading": "ゾ",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p11.mp3",
+      "speaker": "kana",
+      "text": "ダ",
+      "reading": "ダ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p12.mp3",
+      "speaker": "kana",
+      "text": "ヂ",
+      "reading": "ジ",
+      "seconds": 0.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p13.mp3",
+      "speaker": "kana",
+      "text": "ヅ",
+      "reading": "ズ",
+      "seconds": 0.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p14.mp3",
+      "speaker": "kana",
+      "text": "デ",
+      "reading": "デ",
+      "seconds": 0.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p15.mp3",
+      "speaker": "kana",
+      "text": "ド",
+      "reading": "ド",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p16.mp3",
+      "speaker": "kana",
+      "text": "バ",
+      "reading": "バ",
+      "seconds": 0.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p17.mp3",
+      "speaker": "kana",
+      "text": "ビ",
+      "reading": "ビ",
+      "seconds": 0.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p18.mp3",
+      "speaker": "kana",
+      "text": "ブ",
+      "reading": "ブ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p19.mp3",
+      "speaker": "kana",
+      "text": "ベ",
+      "reading": "ベ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p20.mp3",
+      "speaker": "kana",
+      "text": "ボ",
+      "reading": "ボ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p21.mp3",
+      "speaker": "kana",
+      "text": "パ",
+      "reading": "パ",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p22.mp3",
+      "speaker": "kana",
+      "text": "ピ",
+      "reading": "ピ",
+      "seconds": 0.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p23.mp3",
+      "speaker": "kana",
+      "text": "プ",
+      "reading": "プ",
+      "seconds": 0.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p24.mp3",
+      "speaker": "kana",
+      "text": "ペ",
+      "reading": "ペ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p25.mp3",
+      "speaker": "kana",
+      "text": "ポ",
+      "reading": "ポ",
+      "seconds": 0.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p26.mp3",
+      "speaker": "kana",
+      "text": "バス",
+      "reading": "バス",
+      "seconds": 0.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p27.mp3",
+      "speaker": "kana",
+      "text": "ピザ",
+      "reading": "ピザ",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p28.mp3",
+      "speaker": "kana",
+      "text": "ドア",
+      "reading": "ドア",
+      "seconds": 0.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l35-p29.mp3",
+      "speaker": "kana",
+      "text": "パン",
+      "reading": "パン",
+      "seconds": 0.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l36-p01.mp3",
+      "speaker": "kana",
+      "text": "バッグ",
+      "reading": "バッグ",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l36-p02.mp3",
+      "speaker": "kana",
+      "text": "カップ",
+      "reading": "カップ",
+      "seconds": 0.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l36-p03.mp3",
+      "speaker": "kana",
+      "text": "ベッド",
+      "reading": "ベッド",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l36-p04.mp3",
+      "speaker": "kana",
+      "text": "チケット",
+      "reading": "チケット",
+      "seconds": 0.84,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l37-p01.mp3",
+      "speaker": "kana",
+      "text": "シャツ",
+      "reading": "シャツ",
+      "seconds": 0.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l37-p02.mp3",
+      "speaker": "kana",
+      "text": "チョコ",
+      "reading": "チョコ",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l37-p03.mp3",
+      "speaker": "kana",
+      "text": "ジャム",
+      "reading": "ジャム",
+      "seconds": 0.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l37-p04.mp3",
+      "speaker": "kana",
+      "text": "ファン",
+      "reading": "ファン",
+      "seconds": 0.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l38-p01.mp3",
+      "speaker": "kana",
+      "text": "コーヒー",
+      "reading": "コーヒー",
+      "seconds": 0.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l38-p02.mp3",
+      "speaker": "kana",
+      "text": "ケーキ",
+      "reading": "ケーキ",
+      "seconds": 0.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l38-p03.mp3",
+      "speaker": "kana",
+      "text": "チーズ",
+      "reading": "チーズ",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l38-p04.mp3",
+      "speaker": "kana",
+      "text": "ジュース",
+      "reading": "ジュース",
+      "seconds": 0.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l39-p01.mp3",
+      "speaker": "kana",
+      "text": "トースト",
+      "reading": "トースト",
+      "seconds": 0.69,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l39-p02.mp3",
+      "speaker": "kana",
+      "text": "カフェラテ",
+      "reading": "カフェラテ",
+      "seconds": 0.78,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l39-p03.mp3",
+      "speaker": "kana",
+      "text": "サンドイッチ",
+      "reading": "サンドイッチ",
+      "seconds": 0.94,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l39-p04.mp3",
+      "speaker": "kana",
+      "text": "ミルク",
+      "reading": "ミルク",
+      "seconds": 0.6,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s2-l39-p05.mp3",
+      "speaker": "kana",
+      "text": "レモンティー",
+      "reading": "レモンティー",
+      "seconds": 0.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l40-p16.mp3",
+      "speaker": "kana",
+      "text": "あさ",
+      "reading": "あさ",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l40-p17.mp3",
+      "speaker": "kana",
+      "text": "いけ",
+      "reading": "いけ",
+      "seconds": 0.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l42-p17.mp3",
+      "speaker": "kana",
+      "text": "よる",
+      "reading": "よる",
+      "seconds": 0.42,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l45-p17.mp3",
+      "speaker": "kana",
+      "text": "ツナ",
+      "reading": "ツナ",
+      "seconds": 0.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l46-p17.mp3",
+      "speaker": "kana",
+      "text": "メロン",
+      "reading": "メロン",
+      "seconds": 0.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l48-p05.mp3",
+      "speaker": "kana",
+      "text": "てんいん",
+      "reading": "てんいん",
+      "seconds": 0.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l49-p02.mp3",
+      "speaker": "kana",
+      "text": "ネクタイ",
+      "reading": "ネクタイ",
+      "seconds": 0.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l49-p04.mp3",
+      "speaker": "kana",
+      "text": "カード",
+      "reading": "カード",
+      "seconds": 0.61,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l49-p05.mp3",
+      "speaker": "kana",
+      "text": "コップ",
+      "reading": "コップ",
+      "seconds": 0.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l50-p01.mp3",
+      "speaker": "kana",
+      "text": "マリア",
+      "reading": "マリア",
+      "seconds": 0.58,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l50-p02.mp3",
+      "speaker": "kana",
+      "text": "アンナ",
+      "reading": "アンナ",
+      "seconds": 0.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l50-p03.mp3",
+      "speaker": "kana",
+      "text": "ジョン",
+      "reading": "ジョン",
+      "seconds": 0.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l50-p04.mp3",
+      "speaker": "kana",
+      "text": "ミカ",
+      "reading": "ミカ",
+      "seconds": 0.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s3-l50-p05.mp3",
+      "speaker": "kana",
+      "text": "ルイ",
+      "reading": "ルイ",
+      "seconds": 0.41,
       "reviewed": false
     }
   ]

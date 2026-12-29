@@ -1,4 +1,4 @@
-import { toHiragana } from "wanakana";
+import { toHiragana, toKatakana } from "wanakana";
 import type { Item } from "../types";
 
 const normalise = (s: string) =>
@@ -10,4 +10,17 @@ export function matchTyped(typed: string, item: Item) {
   // Romaji is compared too: は, へ and を sound different from how they are spelled.
   return [...item.accept, item.romaji].some(a =>
     new RegExp(`^${a.split("[name]").map(normalise).join(".+")}$`).test(said));
+}
+
+export function matchReading(typed: string, item: Item) {
+  const answer = typed.normalize("NFKC").toLowerCase().trim();
+  if (!/^[a-z][a-z '-]*$/.test(answer)) return false;
+  if (answer.replaceAll(" ", "") === item.romaji.replaceAll(" ", "")) return true;
+  if (item.jp === "を" || item.jp === "ヲ") return answer === "o" || answer === "wo";
+  return normalise(answer) === normalise(item.romaji) || toKatakana(answer) === item.jp;
+}
+
+export function convertKana(text: string, katakana: boolean) {
+  const input = text.trim().toLowerCase().replaceAll("’", "'");
+  return katakana ? toKatakana(input) : toHiragana(input);
 }

@@ -3,7 +3,7 @@ import manifest from "./content/audio.json";
 
 export const isSynthetic = Object.values(manifest.voices).some(v => v.synthetic);
 const clipFor = (text: string, speaker = "teacher") =>
-  manifest.clips.find(c => c.text === text && c.speaker === speaker);
+  manifest.clips.find(c => c.text === text && (c.speaker === speaker || (speaker === "teacher" && c.speaker === "kana")));
 
 // Only voices installed on this computer: a remote one would send the text to an online service.
 const localVoice = () =>

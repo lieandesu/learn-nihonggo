@@ -1,6 +1,10 @@
 import { X } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Ask } from "./Ask";
+import { DrawCheck } from "./Handwriting";
+import { WhiteboardButton } from "./Whiteboard";
+import { CafeOrder, NamePractice, ReadCards, ScriptCheck, WriteCard } from "./ScriptPractice";
+import { SpeakTurn, type TurnAttempt } from "./SpeakTurn";
 import { hasSound, play, stopSound, useLocalVoice } from "./audio";
 import { items, stage1Version } from "./content";
 import { recordAttempt, saveRound } from "./db";
@@ -26,7 +30,15 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   const fill: Fill = text => text.replace("[name]", name.trim() || "Maria");
   useLocalVoice(); // an installed voice may turn up late
 
-  const learn = [...(lesson.number === 1 ? ["sounds" as const] : []), ...lessonItems, "pattern" as const];
+  const learn: (Item | "sounds" | "read" | "name" | "pattern" | "intro" | "cafe" | "order" | "reply")[] = [];
+  if (lesson.number === 1) learn.push("sounds");
+  if (lesson.stage === 2) learn.push("read");
+  else learn.push(...lessonItems);
+  if (lesson.number === 15) learn.push("intro");
+  if (lesson.number === 50) learn.push("name", "intro", "reply", "cafe", "order");
+  const [signature, setSignature] = useState("");
+  const [drink, setDrink] = useState("");
+  learn.push("pattern");
   const [step, setStep] = useState(0);
   const [session] = useState(() => ({ sessionId: crypto.randomUUID(), startedAt: new Date() }));
   const [questions, setQuestions] = useState<Question[]>([]); // the whole check
@@ -47,14 +59,19 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
     setOutcomes({});
     setStep(learn.length);
   };
-  const next = () => step === learn.length - 1 ? startCheck() : setStep(step + 1);
+  const next = () => {
+    stopSound();
+    if (step === learn.length - 1) startCheck();
+    else setStep(step + 1);
+  };
 
   const answered = (q: Question, outcome: Outcome, help: number) => {
     const all = { ...outcomes, [q.id]: outcome };
     setOutcomes(all);
-    save(recordAttempt({
-      itemId: q.item.id, promptVersion: stage1Version, skill: SKILL[q.kind], help, result: outcome, source: "checked",
-      mode: q.kind === "type" || q.kind === "dictation" ? "typed" : "choice",
+    if (q.kind !== "speak") save(recordAttempt({
+      itemId: q.item.id, promptVersion: stage1Version, skill: SKILL[q.kind], help, result: outcome,
+      source: q.kind === "draw" ? "self-rated" : "checked",
+      mode: q.kind === "draw" ? "handwriting" : q.options.length ? "choice" : "typed",
     }));
     if (at === round.length - 1)
       save(saveRound({ ...session, lessonId: lesson.id, score: score(questions.map(x => all[x.id])) }));
@@ -64,6 +81,14 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   const asking = !learning && at < round.length;
   const [part, n, of] = learning ? ["Learn", step + 1, learn.length] : ["Check", at + 1, round.length];
   const current = learn[step];
+  const question = round[at];
+  const practice = current === "intro" ? items.find(i => i.id === "s1-l13-p02") :
+    current === "cafe" ? items.find(i => i.id === "s1-l08-p01") : undefined;
+  const checkProps = {
+    question, item: question?.item,
+    onAnswered: (o: Outcome, help: number) => answered(question, o, help),
+    onNext: () => { stopSound(); setAt(at + 1); },
+  };
 
   return (
     <div className="screen">
@@ -74,17 +99,68 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
           <button className="quiet" onClick={onExit}><X aria-hidden /> Stop for now</button>
         </div>
       )}
-      {learning && (current === "sounds" ? <Sounds onNext={next} />
-        : current === "pattern" ? <Pattern lesson={lesson} fill={fill} onNext={next} />
+      {current === "sounds" && <Sounds onNext={next} />}
+      {current === "read" && <section className="card">
+        <h1>{lesson.title}</h1><ReadCards cards={lessonItems} onNext={next} />
+      </section>}
+      {current === "name" && <NamePractice onNext={word => { setSignature(word); next(); }} />}
+      {current === "order" && <CafeOrder name={signature} drink={drink} onNext={next} />}
+      {current === "reply" && <Ask question={{
+        id: 0, kind: "listen", item: items.find(i => i.id === "s1-l15-p03")!,
+        options: ["I like anime", "I like music", "I’m a student", "I can speak a little"],
+      }} fill={fill} sample="おんがくがすきです" onNext={next}
+        onAnswered={(result, help) => save(recordAttempt({
+          itemId: "s1-l15-p03", promptVersion: stage1Version, skill: "listen", help, result, source: "checked", mode: "choice",
+        }))} />}
+      {practice && <section className="card">
+        {current === "intro" ? <>
+          <h1>One minute about you</h1>
+          <p>Speak for a minute. Greet someone, introduce yourself, and describe your home, studies and interests. Then record just your follow-up question.</p>
+        </> : <>
+          <h1>At the café</h1>
+          <p>Read the menu aloud. Choose a drink.</p>
+          <div className="row">{["コーヒー", "ジュース", "ミルク"].map(word =>
+            <button key={word} lang="ja" aria-pressed={drink === word} onClick={() => setDrink(word)}>{word}</button>)}</div>
+        </>}
+        {(current === "intro" || drink) && <SpeakTurn item={practice} others={items.slice(0, 2)} onNext={next}
+          prompt={current === "intro" ? "Ask what they like." : "Ask how much your drink costs."}
+          onAttempt={a => save(recordAttempt({ ...a, itemId: practice.id, promptVersion: stage1Version }))} />}
+      </section>}
+      {current === "pattern" && <Pattern lesson={lesson} fill={fill} onNext={next} />}
+      {typeof current === "object" && (lesson.stage === 3
+        ? <WriteCard key={current.id} item={current} onNext={next} />
         : <Card key={current.id} item={current} fill={fill} name={name} onName={onName} onNext={next} />)}
-      {asking && <Ask key={`${round.length}-${round[at].id}`} question={round[at]} fill={fill} sample={sample(round[at].item.jp)}
-        onAnswered={(o, help) => answered(round[at], o, help)} onNext={() => setAt(at + 1)} />}
+      {asking && (question.kind === "speak" ? <OralCheck key={question.id} {...checkProps} save={save} />
+        : question.kind === "draw" ? <DrawCheck key={question.id} {...checkProps} />
+        : question.item.stage > 1 ? <ScriptCheck key={question.id} {...checkProps} />
+        : <Ask key={question.id} {...checkProps} fill={fill} sample={sample(question.item.jp)} />)}
       {!learning && !asking && (
         <Result questions={questions} outcomes={outcomes} fill={fill} nextTitle={nextTitle} onExit={onExit} onContinue={onContinue} onMore={startCheck}
           onRetry={() => { setRound(missed(questions, outcomes)); setAt(0); }} />
       )}
     </div>
   );
+}
+
+function OralCheck({ question, save, onAnswered, onNext }: {
+  question: Question; save: Props["save"]; onAnswered: (outcome: Outcome, help: number) => void; onNext: () => void;
+}) {
+  const [answer, setAnswer] = useState<TurnAttempt>();
+  const { item, options } = question;
+  return <section className="card">
+    <h1>Say this in Japanese</h1>
+    <SpeakTurn item={item} prompt={item.en} others={items.filter(i => i.stage === 1 && i.lesson < 15 && options.includes(i.jp))}
+      onAttempt={attempt => {
+        setAnswer(attempt);
+        save(recordAttempt({ ...attempt, itemId: item.id, promptVersion: stage1Version }));
+      }}
+      onNext={() => {
+        if (!answer) return;
+        const result = answer.result;
+        onAnswered(result === "correct" || result === "hinted" ? result : "wrong", answer.help);
+        onNext();
+      }} />
+  </section>;
 }
 
 function Sounds({ onNext }: { onNext: () => void }) {
@@ -133,6 +209,7 @@ function Card({ item, fill, name, onName, onNext }: CardProps) {
     <section className="card settle">
       <PhraseView phrase={phrase} />
       <Sound text={phrase.jp} sample={sample(item.jp)} />
+      <WhiteboardButton reference={phrase.jp} />
       <p>{item.note}</p>
       {item.jp.includes("[name]") && (
         <label>Your name, so this phrase is about you
@@ -145,7 +222,7 @@ function Card({ item, fill, name, onName, onNext }: CardProps) {
   );
 }
 
-function Pattern({ lesson: { pattern }, fill, onNext }: { lesson: Lesson; fill: Fill; onNext: () => void }) {
+function Pattern({ lesson: { pattern, stage, number }, fill, onNext }: { lesson: Lesson; fill: Fill; onNext: () => void }) {
   const [picked, setPicked] = useState<string[]>([]);
   const answer = pattern.options[pattern.answer];
   const found = picked.includes(answer);
@@ -153,13 +230,16 @@ function Pattern({ lesson: { pattern }, fill, onNext }: { lesson: Lesson; fill: 
   return (
     <section className="card settle">
       <h1>Spot the pattern</h1>
-      {pattern.examples.map((e, i) => <PhraseView key={i} phrase={fillPhrase(e, fill)} />)}
+      {pattern.examples.map((e, i) => <PhraseView key={i} phrase={fillPhrase(stage === 1 ? e : { ...e, romaji: "" }, fill)} />)}
       <p><b>{pattern.question}</b> Take a guess.</p>
       <Choices options={pattern.options} picked={picked} answer={answer} solved={solved} onPick={o => setPicked([...picked, o])} />
       <div role="status">
         {!solved && picked.length > 0 && <Hint>Not quite. {pattern.hint}</Hint>}
         {solved && <Good><p>{found ? "Yes, that's it." : `It's “${answer}”.`}</p><p><b>{pattern.title}.</b> {pattern.rule}</p></Good>}
       </div>
+      {solved && number === 15 && <p>Speaking checkpoint · 12 prompts and 8 listening questions. Rate your recordings or practise quietly for reading credit. Aim for 16 of 20 without help.</p>}
+      {solved && number === 39 && <p>Reading checkpoint · Read 30 kana and 10 words from both scripts. Aim for 32 of 40 without help.</p>}
+      {solved && number === 50 && <p>Final check · Listen to five names and type them in katakana. Aim for four without help.</p>}
       {solved && <button className="primary" autoFocus onClick={onNext}>Start the check</button>}
     </section>
   );
@@ -179,9 +259,11 @@ function Result({ questions, outcomes, fill, nextTitle, onRetry, onMore, onConti
   return (
     <section className="card settle">
       {done ? <PaperCrane /> : <Notebook />}
-      <h1>{done ? "Lesson done" : "Nearly there"}</h1>
+      <h1>{done ? nextTitle ? "Lesson done" : "Foundations complete" : "Nearly there"}</h1>
       <p>You got {right} of {questions.length} without help.</p>
-      {!done && <p>{stuck} {stuck === 1 ? "phrase" : "phrases"} stuck, {weak.length} {weak.length === 1 ? "needs" : "need"} another round. Look at {weak.length === 1 ? "it" : "these"} first.</p>}
+      {questions.some(q => q.kind === "speak") && <p>Recordings use your own ratings. Quiet answers count as reading practice.</p>}
+      {questions.some(q => q.kind === "draw") && <p>Handwriting results use your own ratings.</p>}
+      {!done && <p>{stuck} items correct. Review the {weak.length} below before another round.</p>}
       {done && weak.length > 0 && <p>Still a little shaky:</p>}
       {weak.map(item => (
         <div key={item.id} className="weak">

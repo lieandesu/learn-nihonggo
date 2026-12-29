@@ -10,7 +10,7 @@ Delete a clip to have it made again.
 Model files: https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 The clips are synthetic. To use a human recording instead, replace the file and edit its manifest entry.
 """
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 import numpy as np
@@ -45,12 +45,31 @@ lines += [("beats", "きて", "きて", "kite"), ("beats", "きって", "きっ�
 lines += [("teacher", i["jp"].replace("[name]", "Maria"), {"いいえ": "いいえ。"}.get(i["jp"], i["jp"]).replace("[name]", "マリア"), i["romaji"].replace("[name]", "maria")) for i in stage1["items"] + [shop["ask"]]]
 lines += [(who, p["jp"], p["jp"], p["romaji"]) for who in ("shopkeeper-1", "shopkeeper-2") for p in shop["prices"]]
 
+# Use the app's expanded rows, including individual kana, without maintaining a second word list.
+extra = json.loads(subprocess.check_output([
+    "node", "--input-type=module", "-e",
+    "import {foundationItems} from './src/content/foundations.ts'; console.log(JSON.stringify(foundationItems))"
+], cwd=ROOT))
+VOICES["kana"] = dict(VOICES["beats"])
+known = {text for speaker, text, *_ in lines if speaker == "teacher"}
+for card in extra:
+    text = card["jp"]
+    if text in known:
+        continue
+    known.add(text)
+    reading = {"わたしは": "ワタシワ", "えきへ": "エキエ", "ほんをよむ": "ホンオヨム"}.get(text, text)
+    if len(text) == 1:
+        reading = chr(ord(text) + 96) if "ぁ" <= text <= "ん" else text
+        reading = {"ヲ": "オ", "ヂ": "ジ", "ヅ": "ズ"}.get(reading, reading)
+    lines.append(("kana", text, reading, card["id"]))
+
 tts, g2p, clips = Kokoro(f"{sys.argv[1]}/kokoro-v1.0.onnx", f"{sys.argv[1]}/voices-v1.0.bin"), ja.JAG2P("pyopenjtalk"), []
 for speaker, text, reading, romaji in lines:
-    file = f"{speaker}/{re.sub(r'[^a-z]+', '-', romaji.lower()).strip('-')}.mp3"
+    stem = romaji if speaker == "kana" else re.sub(r'[^a-z]+', '-', romaji.lower()).strip('-')
+    file = f"{speaker}/{stem}.mp3"
     out, voice = ROOT / "public/audio" / file, VOICES[speaker]
     if not out.exists():
-        if speaker == "beats":
+        if speaker in ("beats", "kana"):
             audio, rate = pyopenjtalk.tts(reading, speed=voice["speed"])
         else:
             phonemes = g2p(reading)[0]

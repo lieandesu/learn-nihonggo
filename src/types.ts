@@ -65,7 +65,7 @@ export interface Attempt {
   itemId: string;
   promptVersion: number;
   skill: Skill;
-  mode: "recording" | "typed" | "choice" | "none";
+  mode: "recording" | "typed" | "choice" | "handwriting" | "none";
   help: number; // 0 none, 1 or 2 hints, 3 the words or the answer were shown
   result: Outcome | "skipped" | "unavailable" | "unassessed";
   source: "checked" | "self-rated" | "none"; // who judged it: the app, the learner, or nobody

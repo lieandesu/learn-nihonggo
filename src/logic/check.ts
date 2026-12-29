@@ -1,9 +1,12 @@
 import type { Item, Lesson, LessonState, Outcome, Skill } from "../types";
 
-export type Kind = "type" | "dictation" | "listen" | "read";
+export type Kind = "type" | "dictation" | "listen" | "read" | "decode" | "hearKana" | "spell" | "draw" | "speak";
 export interface Question { id: number; kind: Kind; item: Item; options: string[] }
 
-export const SKILL: Record<Kind, Skill> = { type: "write", dictation: "listen", listen: "listen", read: "read" };
+export const SKILL: Record<Kind, Skill> = {
+  type: "write", dictation: "listen", listen: "listen", read: "read",
+  decode: "read", hearKana: "listen", spell: "write", draw: "write", speak: "speak",
+};
 
 export function shuffle<T>(list: readonly T[]): T[] {
   const a = [...list];
@@ -14,16 +17,57 @@ export function shuffle<T>(list: readonly T[]): T[] {
   return a;
 }
 
-/** Eight questions: four need recall (type or dictation), four are multiple choice. */
+function scriptCheck(cards: Item[], all: Item[], hasSound: (item: Item) => boolean): Question[] {
+  const order = shuffle(cards);
+  const others = all.filter(i => i.stage === 2 && i.lesson <= cards[0].lesson);
+  if (cards[0].lesson === 39) {
+    const symbols = shuffle(others.filter(i => i.jp.length === 1)).slice(0, 30);
+    const words = shuffle(others.filter(i => i.jp.length > 1 && i.lesson < 39)).slice(0, 10 - cards.length);
+    return shuffle([...symbols, ...words, ...cards]).map((item, id) => ({ id, item, kind: "decode", options: [] }));
+  }
+  const extra = cards[0].stage === 2 ? Math.min(4, cards.length) : 0;
+  return Array.from({ length: order.length + extra }, (_, id) => {
+    const item = order[id % order.length];
+    if (item.stage === 3) {
+      const draw = item.lesson <= 47;
+      return { id, item, kind: draw ? "draw" : "spell", options: [] };
+    }
+    if (id < order.length || !hasSound(item))
+      return { id, item, kind: "decode", options: [] };
+    const choices = new Map([[item.romaji, item.jp]]);
+    for (const other of [...shuffle(cards), ...shuffle(others)]) {
+      if (!choices.has(other.romaji)) choices.set(other.romaji, other.jp);
+      if (choices.size === 4) break;
+    }
+    return { id, item, kind: "hearKana", options: shuffle([...choices.values()]) };
+  });
+}
+
+function speakingCheck(cards: Item[], all: Item[]): Question[] {
+  // The last lesson repeats three earlier phrases. Keep one prompt per Japanese phrase.
+  const pool = shuffle(all.filter(i => i.stage === 1 && i.lesson < 15 &&
+    !i.jp.includes("[name]") && !cards.some(card => card.jp === i.jp)));
+  const prompts = [...shuffle([...cards, ...pool.slice(0, 12 - cards.length)]), ...pool.slice(-8)];
+  return prompts.map((item, id) => {
+    const alternatives = shuffle(pool.filter(i => i !== item)).slice(0, 3);
+    if (id < 12) return { id, item, kind: "speak", options: alternatives.map(i => i.jp) };
+    return { id, item, kind: "listen", options: shuffle([item, ...alternatives]).map(i => i.en) };
+  });
+}
+
 export function buildCheck(lessonItems: Item[], allItems: Item[], hasSound: (item: Item) => boolean): Question[] {
+  if (lessonItems[0].lesson === 15) return speakingCheck(lessonItems, allItems);
+  if (lessonItems[0].stage > 1) return scriptCheck(lessonItems, allItems, hasSound);
   const typed = Math.min(4, lessonItems.length);
-  const kinds: Kind[] = Array.from({ length: 8 }, (_, i) =>
+  const kinds: Kind[] = Array.from({ length: Math.max(8, lessonItems.length) }, (_, i) =>
     i < typed ? "type" : i < 4 ? "dictation" : i < 6 ? "listen" : "read");
   const order = shuffle(lessonItems);
   return shuffle(kinds.map((kind, id) => {
     const item = order[id % order.length];
     if (!hasSound(item)) kind = kind === "listen" ? "read" : kind === "dictation" ? "type" : kind;
-    const others = [...shuffle(lessonItems), ...shuffle(allItems)].map(i => i.en).filter(en => en !== item.en);
+    if (kind === "type" || kind === "dictation") return { id, kind, item, options: [] };
+    const earlier = allItems.filter(i => i.stage === 1 && i.lesson < item.lesson);
+    const others = [...shuffle(lessonItems), ...shuffle(earlier)].map(i => i.en).filter(en => en !== item.en);
     return { id, kind, item, options: shuffle([item.en, ...[...new Set(others)].slice(0, 3)]) };
   }));
 }

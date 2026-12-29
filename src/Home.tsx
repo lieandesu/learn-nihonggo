@@ -10,6 +10,7 @@ import { Hint, TeaCup } from "./parts";
 import type { SyncResult, SyncState } from "./sync";
 import { SyncPanel } from "./SyncPanel";
 import type { Lesson } from "./types";
+import { WhiteboardButton } from "./Whiteboard";
 
 const SKILLS = [
   { skill: "speak", label: "Speak", Icon: Mic, tint: "sky" },
@@ -17,6 +18,13 @@ const SKILLS = [
   { skill: "read", label: "Read", Icon: BookOpen, tint: "lilac" },
   { skill: "write", label: "Write", Icon: PenLine, tint: "lilac" },
 ] as const;
+
+const units = [
+  { title: "Speak", first: 1, last: 15 },
+  { title: "Read hiragana", first: 16, last: 29 },
+  { title: "Read katakana", first: 30, last: 39 },
+  { title: "Write and type", first: 40, last: 50 },
+];
 
 function greeting(hour = new Date().getHours()) {
   return hour >= 4 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
@@ -40,9 +48,12 @@ export function Home({ progress, onStart, onShop, syncState, onSynced }: Props) 
         {next
           ? <p>Today: Lesson {today.number}, {today.title}</p>
           : <p>You have finished every lesson there is so far. Today: another round of Lesson {today.number}, {today.title}.</p>}
-        <p className="soft">About 10 minutes</p>
+        <p className="soft">Foundations · {lessons.filter(l => lessonStatus(l, lessons, lessonStates) === "done").length} of {lessons.length} lessons done</p>
       </header>
-      <button className="primary" autoFocus onClick={() => onStart(today)}>Start today's session</button>
+      <div className="study-actions">
+        <button className="primary" autoFocus onClick={() => onStart(today)}>Start today's session</button>
+        <WhiteboardButton />
+      </div>
 
       <section className="card">
         <h2>Voice lesson: {shop.title} <span className="tag">{shop.status}</span></h2>
@@ -68,20 +79,26 @@ export function Home({ progress, onStart, onShop, syncState, onSynced }: Props) 
       </section>
 
       <nav aria-label="Your path">
-        <h2>Your path: Speak <span className="tag">{stage1Status}</span></h2>
-        <ol className="path">
-          {lessons.map(l => {
-            const status = lessonStatus(l, lessons, lessonStates);
-            const label = `Lesson ${l.number}, ${l.title}: ${status === "done" ? "done, practise again" : status === "open" ? "up next" : "opens after the lesson before it"}`;
-            return (
-              <li key={l.id}>
-                <button className={`stop ${status}`} disabled={status === "locked"} aria-label={label} title={label} onClick={() => onStart(l)}>
-                  {status === "done" ? <Check aria-hidden /> : status === "locked" ? <Lock aria-hidden /> : l.number}
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <h2>Foundations <span className="tag">{stage1Status}</span></h2>
+        {units.map(({ title, first, last }) => (
+          <details key={first} className="unit" open={today.number >= first && today.number <= last}>
+            <summary>{title} <small className="soft">· Lessons {first}–{last}</small></summary>
+            <ol className="path">
+              {lessons.slice(first - 1, last).map(l => {
+                const status = lessonStatus(l, lessons, lessonStates);
+                const label = `Lesson ${l.number}, ${l.title}: ${status === "done" ? "done, practise again" : status === "open" ? "up next" : "opens after the lesson before it"}`;
+                return (
+                  <li key={l.id}>
+                    <button className={`stop ${status}`} disabled={status === "locked"} aria-label={label} title={label} onClick={() => onStart(l)}>
+                      <span>{l.number}</span> {l.title}
+                      {status === "done" ? <Check aria-hidden /> : status === "locked" ? <Lock aria-hidden /> : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ))}
       </nav>
 
       <SyncPanel state={syncState} onSynced={onSynced} />

@@ -41,5 +41,6 @@ export default defineConfig({
   plugins: [react(), offline],
   // Fixed address: browser storage belongs to one origin, so another port would look like lost progress.
   server: { port: 5173, strictPort: true },
-  preview: { port: 5173, strictPort: true },
+  // Vary: Origin prevents a precached script from matching its module request offline.
+  preview: { port: 5173, strictPort: true, cors: false },
 });

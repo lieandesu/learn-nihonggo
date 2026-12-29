@@ -36,11 +36,16 @@ Open http://localhost:5173. Always use this exact address and the same browser, 
 |---|---|
 | Typed answers, choosing a meaning, choosing the price you heard | The app, against the lesson content |
 | Recordings of your voice | You. The app only checks that the recording is not silent |
+| Handwriting | You compare your work with the model after writing from memory |
 | Pronunciation, pitch, fluency | Nobody. The app makes no claim about them |
 
 Skipping the microphone, a blocked microphone or a silent recording never counts as speaking. Self-rated speaking never counts as mastered. Each answer is saved with who judged it (`source` in `src/types.ts`).
 
 ## For development
+
+The [study checklist](LESSON-CHECKLIST.md) covers the full plan. Foundations includes lessons 1–50. New lessons are previews pending language and audio review.
+
+The offline handwriting guides in `src/content/strokes.json` contain ordered paths extracted from [KanjiVG](https://github.com/KanjiVG/kanjivg) by Ulrich Apel and contributors. The converted data retains the [CC BY-SA 3.0 licence](https://creativecommons.org/licenses/by-sa/3.0/).
 
 `npm run dev` starts it with live reload on the same address, so stop `npm start` first. `npm test` runs the tests and `npm run typecheck` checks the types.
 

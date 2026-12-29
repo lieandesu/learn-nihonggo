@@ -43,7 +43,7 @@ export function Ask({ question: { kind, item, options }, fill, sample, onAnswere
 
   return (
     <section className="card settle">
-      <h1 className="ask">{ASK[kind]}</h1>
+      <h1 className="ask">{typing ? ASK[kind] : heard ? ASK.listen : ASK.read}</h1>
       {kind === "type" && <p className="prompt">{phrase.en}</p>}
       {!outcome && (kind === "read" || (kind === "listen" && misses > 0)) && <PhraseView phrase={{ ...phrase, en: "" }} />}
       {!outcome && (heard || (kind === "read" && misses > 0)) && <Sound text={jp} sample={sample} />}

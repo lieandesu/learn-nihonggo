@@ -1,4 +1,10 @@
-# Release report: Windows voice pilot
+# Foundations preview
+
+The local build now includes lessons 001–050 from the [study checklist](LESSON-CHECKLIST.md). Lessons 006–015 cover everyday exchanges, 016–039 teach kana reading, and 040–050 cover handwriting, typing and names. The new Japanese content and 277 additional synthetic Open JTalk clips await language and audio review.
+
+Type checking, the production build and 81 automated tests passed. An isolated Chrome profile with a phone-sized viewport and preloaded lesson access opened every new lesson offline. The browser run included the reading checkpoint, tracing and memory writing, script conversion, the café activity, and retrying the final check. A learner rates their own recordings and handwriting. Quiet practice records reading answers.
+
+## Earlier Windows voice pilot
 
 Milestone 1 of [SPEC-CONTINUATION.md](SPEC-CONTINUATION.md), section 16. Checked on 28 December 2026.
 
