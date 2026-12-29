@@ -10,6 +10,7 @@ import { lessonStatus, nextLesson } from "./logic/check";
 import { isMastered } from "./logic/schedule";
 import { reviewReason } from "./logic/shop";
 import { Hint } from "./parts";
+import { Resources } from "./Resources";
 import type { SyncResult, SyncState } from "./sync";
 import { SyncPanel } from "./SyncPanel";
 import type { Lesson } from "./types";
@@ -127,6 +128,7 @@ function LessonMenu({ today, states, onStart }: {
         </section>;
       })}
     </div>
+    <Resources />
   </nav>;
 
   if (!mobile) return <aside>{menu}</aside>;

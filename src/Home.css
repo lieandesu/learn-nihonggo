@@ -24,7 +24,8 @@ main:has(.dashboard) { max-width: none; padding: 0; }
 .course-progress .tag { background: var(--bg); border-width: 1px; }
 .progress-caption { margin: 10px 0; font-size: 15px; color: var(--ink-soft); }
 .course-progress .bar > span { background: var(--peach); }
-.unit-list { display: flex; flex-direction: column; padding: 0 14px 14px; min-height: 374px; overflow-y: auto; }
+.unit-list { display: flex; flex-direction: column; padding: 0 14px; min-height: 220px; overflow-y: auto; }
+.unit-list:has([aria-expanded=true]) { min-height: 359px; }
 .unit { border-top: 1px solid var(--line); display: flex; flex-direction: column; min-height: 55px; }
 .unit:has([aria-expanded=true]) { min-height: 194px; }
 .unit button { padding: 8px 10px; width: 100%; background: none; border: 0; border-radius: 12px; font-size: 16px; text-align: left; }
@@ -121,6 +122,34 @@ body:has(.dashboard dialog[open]) { overflow: hidden; }
 .settings-panel summary { font-weight: 700; }
 .settings-panel p { margin-top: 12px; }
 .lesson-drawer { margin: 0; padding: 0; width: min(350px, 92vw); height: 100dvh; }
+.resources-trigger {
+  flex: none; justify-content: start; gap: 12px; margin: 0 14px 14px; padding: 8px 10px;
+  min-height: 56px; border: 0; border-radius: 0; box-shadow: inset 0 1px var(--line); font-weight: 700;
+}
+.resources-trigger:hover { background: var(--bg); }
+.resources-trigger svg:last-child { margin-left: auto; width: 18px; }
+.dashboard .resources-panel {
+  --inset: clamp(18px, 4vw, 32px);
+  margin: auto; width: min(740px, 94vw); max-height: 92dvh; border-radius: 20px;
+  padding: 0 var(--inset) var(--inset); background: var(--bg);
+}
+.resources-panel header {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  position: sticky; top: 0; background: var(--bg); padding: 16px 0 6px;
+}
+.resources-panel header button { flex: none; }
+.resources-panel h2 { font-size: 23px; }
+.resources-panel p { font-size: 16px; }
+.resources-panel h3 { display: flex; align-items: center; gap: 10px; margin: 20px 0 10px; font-size: 18px; }
+.resources-panel h3 span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; }
+.resource-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.resource-links a {
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  text-decoration: none; scroll-margin-top: 96px;
+}
+.resource-links a:hover { border-color: var(--ink-soft); }
+.resource-links b { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.resource-links small { display: block; font-weight: 500; margin-top: 4px; color: var(--ink-soft); line-height: 1.5; }
 @media (max-width: 1090px) {
   .dashboard { --gutter: 26px; }
   .today::before { left: 39%; }
