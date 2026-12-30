@@ -17,6 +17,23 @@ export function shuffle<T>(list: readonly T[]): T[] {
   return a;
 }
 
+/** The right meaning and three others, from the same lesson first, then from earlier ones. */
+export function meaningOptions(item: Item, nearby: Item[], all: Item[]) {
+  const earlier = all.filter(i => i.stage === 1 && i.lesson < item.lesson);
+  const others = [...shuffle(nearby), ...shuffle(earlier)].map(i => i.en).filter(en => en !== item.en);
+  return shuffle([item.en, ...[...new Set(others)].slice(0, 3)]);
+}
+
+/** Four kana that sound different, the right one among them. */
+export function kanaOptions(item: Item, nearby: Item[], all: Item[]) {
+  const choices = new Map([[item.romaji, item.jp]]);
+  for (const other of [...shuffle(nearby), ...shuffle(all.filter(i => i.stage === 2 && i.lesson <= item.lesson))]) {
+    if (!choices.has(other.romaji)) choices.set(other.romaji, other.jp);
+    if (choices.size === 4) break;
+  }
+  return shuffle([...choices.values()]);
+}
+
 function scriptCheck(cards: Item[], all: Item[], hasSound: (item: Item) => boolean): Question[] {
   const order = shuffle(cards);
   const others = all.filter(i => i.stage === 2 && i.lesson <= cards[0].lesson);
@@ -26,7 +43,7 @@ function scriptCheck(cards: Item[], all: Item[], hasSound: (item: Item) => boole
     return shuffle([...symbols, ...words, ...cards]).map((item, id) => ({ id, item, kind: "decode", options: [] }));
   }
   const extra = cards[0].stage === 2 ? Math.min(4, cards.length) : 0;
-  return Array.from({ length: order.length + extra }, (_, id) => {
+  return shuffle(Array.from({ length: order.length + extra }, (_, id): Question => {
     const item = order[id % order.length];
     if (item.stage === 3) {
       const draw = item.lesson <= 47;
@@ -34,13 +51,8 @@ function scriptCheck(cards: Item[], all: Item[], hasSound: (item: Item) => boole
     }
     if (id < order.length || !hasSound(item))
       return { id, item, kind: "decode", options: [] };
-    const choices = new Map([[item.romaji, item.jp]]);
-    for (const other of [...shuffle(cards), ...shuffle(others)]) {
-      if (!choices.has(other.romaji)) choices.set(other.romaji, other.jp);
-      if (choices.size === 4) break;
-    }
-    return { id, item, kind: "hearKana", options: shuffle([...choices.values()]) };
-  });
+    return { id, item, kind: "hearKana", options: kanaOptions(item, cards, all) };
+  }));
 }
 
 function speakingCheck(cards: Item[], all: Item[]): Question[] {
@@ -58,17 +70,17 @@ function speakingCheck(cards: Item[], all: Item[]): Question[] {
 export function buildCheck(lessonItems: Item[], allItems: Item[], hasSound: (item: Item) => boolean): Question[] {
   if (lessonItems[0].lesson === 15) return speakingCheck(lessonItems, allItems);
   if (lessonItems[0].stage > 1) return scriptCheck(lessonItems, allItems, hasSound);
-  const typed = Math.min(4, lessonItems.length);
-  const kinds: Kind[] = Array.from({ length: Math.max(8, lessonItems.length) }, (_, i) =>
-    i < typed ? "type" : i < 4 ? "dictation" : i < 6 ? "listen" : "read");
   const order = shuffle(lessonItems);
+  // Four to type, the rest to choose. Half of each are heard, and a phrase that comes round again changes kind.
+  const kinds: Kind[] = Array.from({ length: Math.max(8, order.length) }, (_, i) => {
+    const heard = (i % order.length + Math.floor(i / order.length)) % 2;
+    return i < 4 ? heard ? "dictation" : "type" : heard ? "listen" : "read";
+  });
   return shuffle(kinds.map((kind, id) => {
     const item = order[id % order.length];
     if (!hasSound(item)) kind = kind === "listen" ? "read" : kind === "dictation" ? "type" : kind;
     if (kind === "type" || kind === "dictation") return { id, kind, item, options: [] };
-    const earlier = allItems.filter(i => i.stage === 1 && i.lesson < item.lesson);
-    const others = [...shuffle(lessonItems), ...shuffle(earlier)].map(i => i.en).filter(en => en !== item.en);
-    return { id, kind, item, options: shuffle([item.en, ...[...new Set(others)].slice(0, 3)]) };
+    return { id, kind, item, options: meaningOptions(item, lessonItems, allItems) };
   }));
 }
 

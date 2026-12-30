@@ -124,3 +124,16 @@ test("only the phrases that have sound get listening questions", () => {
     expect(listening.map(q => q.item)).not.toContain(silent);
   }
 });
+
+test("speaking checks mix all four kinds of question, and which phrase gets which kind varies", () => {
+  for (const n of [1, 3, 6]) {
+    const rounds = Array.from({ length: 30 }, () => buildCheck(inLesson(n), items, () => true));
+    for (const qs of rounds) expect(new Set(qs.map(q => q.kind))).toEqual(new Set(["type", "dictation", "listen", "read"]));
+    expect(new Set(rounds.map(qs => qs.find(q => q.kind === "dictation")!.item.id)).size).toBeGreaterThan(1);
+  }
+});
+
+test("listening is not always at the end of a reading check", () => {
+  const lastKinds = Array.from({ length: 60 }, () => buildCheck(inLesson(17), items, () => true).at(-1)!.kind);
+  expect(new Set(lastKinds)).toEqual(new Set(["decode", "hearKana"]));
+});

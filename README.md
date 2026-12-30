@@ -45,6 +45,8 @@ Skipping the microphone, a blocked microphone or a silent recording never counts
 
 ## For development
 
+Every answer sets when that phrase comes back: after 1, 3, 7, 14, then 30 days, or the next day if it was wrong. **Review today** on the home page asks up to 20 of the ones that are due.
+
 The [study checklist](LESSON-CHECKLIST.md) covers the full plan. Foundations includes lessons 1–50. New lessons are previews pending language and audio review.
 
 The offline handwriting guides in `src/content/strokes.json` contain ordered paths extracted from [KanjiVG](https://github.com/KanjiVG/kanjivg) by Ulrich Apel and contributors. The converted data retains the [CC BY-SA 3.0 licence](https://creativecommons.org/licenses/by-sa/3.0/).

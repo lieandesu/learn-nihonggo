@@ -9,7 +9,7 @@ import { SpeakTurn, type TurnAttempt } from "./SpeakTurn";
 import { hasSound, play, stopSound, useLocalVoice } from "./audio";
 import { items, stage1Version } from "./content";
 import { recordAttempt, saveRound } from "./db";
-import { buildCheck, missed, passed, score, SKILL, type Question } from "./logic/check";
+import { buildCheck, missed, passed, score, shuffle, SKILL, type Question } from "./logic/check";
 import { Choices, Good, Hint, Ja, Notebook, PaperCrane, PhraseView, Sound } from "./parts";
 import type { Item, Lesson, Outcome, Phrase } from "./types";
 
@@ -26,9 +26,11 @@ type Fill = (text: string) => string;
 const sample: Fill = text => text.replace("[name]", "Maria"); // what the bundled recording says
 const fillPhrase = (p: Phrase, fill: Fill): Phrase => ({ jp: fill(p.jp), romaji: fill(p.romaji), en: fill(p.en) });
 
+export const withName = (name: string): Fill => text => text.replace("[name]", name.trim() || "Maria");
+
 export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue, save }: Props) {
   const lessonItems = items.filter(i => i.lesson === lesson.number);
-  const fill: Fill = text => text.replace("[name]", name.trim() || "Maria");
+  const fill = withName(name);
   useLocalVoice(); // an installed voice may turn up late
 
   const learn: (Item | "sounds" | "read" | "name" | "pattern" | "intro" | "cafe" | "order" | "reply")[] = [];
@@ -73,14 +75,9 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
     startCheck();
   };
 
-  const answered = (q: Question, outcome: Outcome, help: number) => {
+  const answered = (q: Question, outcome: Outcome) => {
     const all = { ...outcomes, [q.id]: outcome };
     setOutcomes(all);
-    if (q.kind !== "speak") save(recordAttempt({
-      itemId: q.item.id, promptVersion: stage1Version, skill: SKILL[q.kind], help, result: outcome,
-      source: q.kind === "draw" ? "self-rated" : "checked",
-      mode: q.kind === "draw" ? "handwriting" : q.options.length ? "choice" : "typed",
-    }));
     if (at === round.length - 1)
       save(saveRound({ ...session, activeMs: studyClock.elapsed() - startTime,
         lessonId: lesson.id, score: score(questions.map(x => all[x.id])) }));
@@ -93,11 +90,6 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   const question = round[at];
   const practice = current === "intro" ? items.find(i => i.id === "s1-l13-p02") :
     current === "cafe" ? items.find(i => i.id === "s1-l08-p01") : undefined;
-  const checkProps = {
-    question, item: question?.item,
-    onAnswered: (o: Outcome, help: number) => answered(question, o, help),
-    onNext: () => { stopSound(); setAt(at + 1); },
-  };
 
   return (
     <div className="screen">
@@ -146,17 +138,45 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
       {typeof current === "object" && (lesson.stage === 3
         ? <WriteCard key={current.id} item={current} onNext={next} />
         : <Card key={current.id} item={current} fill={fill} name={name} onName={onName} onNext={next} />)}
-      {asking && (question.kind === "speak" ? <OralCheck key={question.id} {...checkProps} save={save} />
-        : question.kind === "draw" ? <DrawCheck key={question.id} {...checkProps} />
-        : question.item.stage > 1 ? <ScriptCheck key={question.id} {...checkProps} />
-        : <Ask key={question.id} {...checkProps} fill={fill} sample={sample(question.item.jp)} />)}
+      {asking && <QuestionView key={question.id} question={question} fill={fill} save={save}
+        onAnswered={o => answered(question, o)} onNext={() => { stopSound(); setAt(at + 1); }} />}
       {!learning && !asking && (
         <Result questions={questions} outcomes={outcomes} fill={fill} nextTitle={nextTitle} onExit={onExit} onContinue={onContinue} onMore={startCheck}
-          onRetry={() => { setRound(missed(questions, outcomes)); setAt(0); }} />
+          onRetry={() => { setRound(shuffle(missed(questions, outcomes))); setAt(0); }} />
       )}
     </div>
   );
 }
+
+interface QuestionProps { question: Question; fill: Fill; save: Props["save"]; onAnswered: (outcome: Outcome) => void; onNext: () => void }
+
+/** Asks any kind of question and keeps the answer, for lesson checks and daily review alike. */
+export function QuestionView({ question, fill, save, onAnswered, onNext }: QuestionProps) {
+  const { item, kind, options } = question;
+  const props = {
+    question, item, onNext,
+    onAnswered: (result: Outcome, help: number) => {
+      if (kind !== "speak") save(recordAttempt({ // speaking turns save their own
+        itemId: item.id, promptVersion: stage1Version, skill: SKILL[kind], help, result,
+        source: kind === "draw" ? "self-rated" : "checked",
+        mode: kind === "draw" ? "handwriting" : options.length ? "choice" : "typed",
+      }));
+      onAnswered(result);
+    },
+  };
+  return kind === "speak" ? <OralCheck {...props} save={save} />
+    : kind === "draw" ? <DrawCheck {...props} />
+    : item.stage > 1 ? <ScriptCheck {...props} />
+    : <Ask {...props} fill={fill} sample={sample(item.jp)} />;
+}
+
+export const Weak = ({ item, fill, hint }: { item: Item; fill: Fill; hint?: boolean }) => (
+  <div className="weak">
+    <PhraseView phrase={fillPhrase(item, fill)} />
+    <Sound text={fill(item.jp)} sample={sample(item.jp)} />
+    {hint && <Hint>{item.hint}.</Hint>}
+  </div>
+);
 
 function OralCheck({ question, save, onAnswered, onNext }: {
   question: Question; save: Props["save"]; onAnswered: (outcome: Outcome, help: number) => void; onNext: () => void;
@@ -281,13 +301,7 @@ function Result({ questions, outcomes, fill, nextTitle, onRetry, onMore, onConti
       {questions.some(q => q.kind === "draw") && <p>Handwriting results use your own ratings.</p>}
       {!done && <p>{stuck} items correct. Review the {weak.length} below before another round.</p>}
       {done && weak.length > 0 && <p>Still a little shaky:</p>}
-      {weak.map(item => (
-        <div key={item.id} className="weak">
-          <PhraseView phrase={fillPhrase(item, fill)} />
-          <Sound text={fill(item.jp)} sample={sample(item.jp)} />
-          {!done && <Hint>{item.hint}.</Hint>}
-        </div>
-      ))}
+      {weak.map(item => <Weak key={item.id} item={item} fill={fill} hint={!done} />)}
       {done
         ? <>{onContinue && <button className="primary" autoFocus onClick={onContinue}>Continue: {nextTitle}</button>}
             <button className={onContinue ? "" : "primary"} autoFocus={!onContinue} onClick={onMore}>Practise more</button>

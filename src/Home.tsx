@@ -1,13 +1,14 @@
 import {
   ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, CloudCheck,
-  CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, PenLine, Play, RefreshCw, Settings, Sun, X,
+  CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, PenLine, Play, RefreshCw, Repeat2, Settings, Sun, X,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isSynthetic, useLocalVoice } from "./audio";
-import { lessons, reviewedIds, shop, stage1Status } from "./content";
+import { items, lessons, reviewedIds, shop, stage1Status } from "./content";
 import type { Progress } from "./db";
 import { lessonStatus, nextLesson } from "./logic/check";
-import { isMastered } from "./logic/schedule";
+import { dueItems, REVIEW_SIZE } from "./logic/review";
+import { addDays, isMastered, localDate } from "./logic/schedule";
 import { reviewReason } from "./logic/shop";
 import { Hint } from "./parts";
 import { Resources } from "./Resources";
@@ -64,7 +65,7 @@ function greeting(hour: number) {
   return hour >= 4 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
+interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onReview: () => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
 
 function LessonMenu({ today, states, onStart }: {
   today: Lesson; states: Progress["lessonStates"]; onStart: Props["onStart"];
@@ -178,7 +179,26 @@ const syncStatus = {
   failed: { label: "Sync failed", Icon: CloudOff },
 };
 
-export function Home({ progress, onStart, onShop, updated, syncState, onSynced }: Props) {
+function ReviewCard({ progress: { itemProgress, attempts }, onReview }: { progress: Progress; onReview: () => void }) {
+  const day = localDate();
+  const due = dueItems(itemProgress, attempts, items, day).length;
+  const later = itemProgress.filter(p => p.due > day && items.some(i => i.id === p.itemId)).map(p => p.due).sort()[0];
+  if (!due && !later) return null;
+  const when = later === addDays(day, 1) ? "tomorrow"
+    : later && `on ${new Date(`${later}T00:00`).toLocaleDateString("en", { weekday: "long", day: "numeric", month: "long" })}`;
+  return <section className="review-card">
+    <span className="tool-icon mint"><Repeat2 aria-hidden /></span>
+    <div>
+      <h2>{due ? "Review today" : "Nothing to review today"}</h2>
+      <small>{!due ? `Your next review is ${when}.`
+        : due > 2 * REVIEW_SIZE ? `${due} questions are waiting, so try a few rounds of these before a new lesson.`
+        : `${due} ${due === 1 ? "question" : "questions"} from lessons you’ve studied, before you forget them.`}</small>
+    </div>
+    {due > 0 && <button onClick={onReview}>Start review <ArrowRight aria-hidden /></button>}
+  </section>;
+}
+
+export function Home({ progress, onStart, onReview, onShop, updated, syncState, onSynced }: Props) {
   const { name, lessonStates, attempts } = progress;
   const next = nextLesson(lessons, lessonStates);
   const best = (l: Lesson) => lessonStates.find(s => s.lessonId === l.id)?.bestScore ?? 0;
@@ -206,6 +226,7 @@ export function Home({ progress, onStart, onShop, updated, syncState, onSynced }
         {syncState === "denied" && <Hint>Open Settings to reconnect your devices. Your progress is saved here.</Hint>}
         {syncState === "outdated" && <Hint>Another device has a newer version of this app. Reload to update.</Hint>}
 
+        <ReviewCard progress={progress} onReview={onReview} />
         <section className="today">
           <div className="lesson-meta">
             <BookOpen aria-hidden /> {next ? "Lesson" : "Review lesson"} {today.number} <span>·</span> {unitFor(today).title}

@@ -1,5 +1,6 @@
 import { Check, Lightbulb, Turtle, Volume2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { shuffle } from "./logic/check";
 import { hasSound, play, useLocalVoice } from "./audio";
 import type { Phrase } from "./types";
 
@@ -61,9 +62,10 @@ export const Hint = ({ children }: { children: ReactNode }) =>
 
 interface ChoicesProps { options: string[]; picked: string[]; answer: string; solved: boolean; onPick: (option: string) => void; lang?: string }
 
-export const Choices = ({ options, picked, answer, solved, onPick, lang }: ChoicesProps) => (
-  <div className="choices">
-    {options.map(o => {
+export function Choices({ options, picked, answer, solved, onPick, lang }: ChoicesProps) {
+  const [mixed] = useState(() => shuffle(options)); // a new arrangement each time the question is shown
+  return <div className="choices">
+    {mixed.map(o => {
       const right = solved && o === answer;
       const out = !right && (solved || picked.includes(o));
       // aria-disabled instead of disabled, so keyboard focus is not lost after a wrong pick
@@ -74,8 +76,8 @@ export const Choices = ({ options, picked, answer, solved, onPick, lang }: Choic
         </button>
       );
     })}
-  </div>
-);
+  </div>;
+}
 
 const art = { viewBox: "0 0 120 90", className: "art", "aria-hidden": true, stroke: "var(--ink)", strokeWidth: 2.5,
   strokeLinecap: "round", strokeLinejoin: "round", fill: "none" } as const;

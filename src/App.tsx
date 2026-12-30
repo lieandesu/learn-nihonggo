@@ -4,6 +4,7 @@ import { loadProgress, saveName, type Progress } from "./db";
 import { Home } from "./Home";
 import { LessonFlow } from "./LessonFlow";
 import { Hint } from "./parts";
+import { Review } from "./Review";
 import { ShopTalk } from "./ShopTalk";
 import { startState, syncNow } from "./sync";
 import type { Lesson } from "./types";
@@ -12,6 +13,7 @@ export function App() {
   const [progress, setProgress] = useState<Progress>();
   const [lesson, setLesson] = useState<Lesson>();
   const [shopping, setShopping] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
   const [syncState, setSyncState] = useState(startState);
   const [problem, setProblem] = useState("");
   const [updated, setUpdated] = useState(false);
@@ -64,7 +66,7 @@ export function App() {
     return () => navigator.serviceWorker?.removeEventListener("controllerchange", ready);
   }, []);
 
-  const goHome = () => { setLesson(undefined); setShopping(false); load(); };
+  const goHome = () => { setLesson(undefined); setShopping(false); setReviewing(false); load(); };
   const following = lesson && lessons[lessons.indexOf(lesson) + 1];
 
   return (
@@ -75,7 +77,8 @@ export function App() {
             onName={name => { setProgress({ ...progress, name }); save(saveName(name)); }}
             nextTitle={following?.title} onContinue={following && (() => setLesson(following))} onExit={goHome} />
         : shopping ? <ShopTalk attempts={progress.attempts} save={save} onExit={goHome} />
-        : <Home progress={progress} onStart={setLesson} onShop={() => setShopping(true)} updated={updated}
+        : reviewing ? <Review progress={progress} save={save} onExit={goHome} />
+        : <Home progress={progress} onStart={setLesson} onReview={() => setReviewing(true)} onShop={() => setShopping(true)} updated={updated}
             syncState={syncState} onSynced={r => { setSyncState(r.state); load(); }} />)}
     </main>
   );
