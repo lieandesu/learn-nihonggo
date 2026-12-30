@@ -76,6 +76,7 @@ export function App() {
       {problem && <div role="alert"><Hint>{problem}</Hint></div>}
       {progress && (lesson
         ? <LessonFlow key={lesson.id} lesson={lesson} name={progress.name} save={save}
+            done={progress.lessonStates.some(s => s.lessonId === lesson.id && s.status === "done")}
             onName={name => { setProgress({ ...progress, name }); save(saveName(name)); }}
             nextTitle={following?.title} onContinue={following && (() => setLesson(following))} onExit={goHome} />
         : shopping ? <ShopTalk attempts={progress.attempts} save={save} onExit={goHome} />

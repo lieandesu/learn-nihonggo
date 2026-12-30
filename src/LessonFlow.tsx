@@ -10,12 +10,14 @@ import { hasSound, play, stopSound, useLocalVoice } from "./audio";
 import { items, stage1Version } from "./content";
 import { recordAttempt, saveRound } from "./db";
 import { buildCheck, missed, passed, score, shuffle, SKILL, type Question } from "./logic/check";
+import { clearPlace, loadPlace, savePlace } from "./logic/place";
 import { Choices, Good, Hint, Ja, Notebook, PaperCrane, PhraseView, Sound } from "./parts";
 import type { Item, Lesson, Outcome, Phrase } from "./types";
 
 interface Props {
   lesson: Lesson;
   name: string;
+  done: boolean; // passed before, so every card is open from the start
   nextTitle?: string;
   onName: (name: string) => void;
   onExit: () => void;
@@ -28,7 +30,7 @@ const fillPhrase = (p: Phrase, fill: Fill): Phrase => ({ jp: fill(p.jp), romaji:
 
 export const withName = (name: string): Fill => text => text.replace("[name]", name.trim() || "Maria");
 
-export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue, save }: Props) {
+export function LessonFlow({ lesson, name, done, nextTitle, onName, onExit, onContinue, save }: Props) {
   const lessonItems = items.filter(i => i.lesson === lesson.number);
   const fill = withName(name);
   useLocalVoice(); // an installed voice may turn up late
@@ -39,22 +41,32 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   else learn.push(...lessonItems);
   if (lesson.number === 15) learn.push("intro");
   if (lesson.number === 50) learn.push("name", "intro", "reply", "cafe", "order");
-  const [signature, setSignature] = useState("");
-  const [drink, setDrink] = useState("");
   learn.push("pattern");
-  const [step, setStep] = useState(0);
-  const [reached, setReached] = useState(0); // the furthest step opened, so going back never means redoing steps
+  const [saved] = useState(() => loadPlace(lesson.id, items, learn.length));
+  const [resumed, setResumed] = useState(!!saved && saved.step > 0);
+  const [signature, setSignature] = useState(saved?.signature ?? "");
+  const [drink, setDrink] = useState(saved?.drink ?? "");
+  const [step, setStep] = useState(saved?.step ?? 0);
+  const [reached, setReached] = useState(done ? learn.length - 1 : saved?.reached ?? 0); // the furthest step opened, so going back never means redoing steps
   const [session] = useState(() => ({ sessionId: crypto.randomUUID(), startedAt: new Date() }));
   const [startTime] = useState(studyClock.elapsed);
-  const [questions, setQuestions] = useState<Question[]>([]); // the whole check
-  const [round, setRound] = useState<Question[]>([]); // the questions being asked now
-  const [at, setAt] = useState(0);
-  const [outcomes, setOutcomes] = useState<Record<number, Outcome>>({});
+  const [questions, setQuestions] = useState(saved?.questions ?? []); // the whole check
+  const [round, setRound] = useState(saved?.round ?? []); // the questions being asked now
+  const [at, setAt] = useState(saved?.at ?? 0);
+  const [settled, setSettled] = useState(false); // the question on screen has been answered
+  const [outcomes, setOutcomes] = useState<Record<number, Outcome>>(saved?.outcomes ?? {});
 
   // Focusing the main button scrolls a long screen to its end, so start each step from the top.
   useLayoutEffect(() => { scrollTo(0, 0); }, [step, at]);
 
   useEffect(() => stopSound, []);
+
+  // An answered question is not asked again after closing the lesson. A passed check leaves nothing to come back to.
+  useEffect(() => {
+    const place = { step, reached, questions, round, at: settled ? at + 1 : at, outcomes, signature, drink };
+    if (step === learn.length && place.at === round.length && passed(score(questions.map(q => outcomes[q.id])))) clearPlace(lesson.id);
+    else savePlace(lesson.id, place);
+  }, [step, reached, questions, round, at, settled, outcomes, signature, drink]);
 
   const startCheck = () => {
     const qs = buildCheck(lessonItems, items, i => hasSound(fill(i.jp)));
@@ -62,10 +74,12 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
     setRound(qs);
     setAt(0);
     setOutcomes({});
+    setResumed(false);
     setStep(learn.length);
   };
   const goTo = (to: number) => {
     stopSound();
+    setResumed(false);
     setStep(to);
     setReached(Math.max(reached, to));
   };
@@ -78,6 +92,8 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   const answered = (q: Question, outcome: Outcome) => {
     const all = { ...outcomes, [q.id]: outcome };
     setOutcomes(all);
+    setSettled(true);
+    setResumed(false);
     if (at === round.length - 1)
       save(saveRound({ ...session, activeMs: studyClock.elapsed() - startTime,
         lessonId: lesson.id, score: score(questions.map(x => all[x.id])) }));
@@ -101,6 +117,10 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
           <button className="quiet" onClick={onExit}><X aria-hidden /> Stop for now</button>
         </div>
       ) : <StudyTimer />}
+      {resumed && <Hint>
+        <p>You’re back where you stopped.</p>
+        <button onClick={() => goTo(0)}>Start over</button>
+      </Hint>}
       {learning && reached > 0 && (
         <nav className="flip" aria-label="Lesson steps">
           <button disabled={step === 0} onClick={() => goTo(step - 1)}><ChevronLeft aria-hidden /> Back</button>
@@ -112,7 +132,7 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
         <h1>{lesson.title}</h1><ReadCards cards={lessonItems} onNext={next} />
       </section>}
       {current === "name" && <NamePractice onNext={word => { setSignature(word); next(); }} />}
-      {current === "order" && <CafeOrder name={signature} drink={drink} onNext={next} />}
+      {current === "order" && <CafeOrder name={signature || "マリア"} drink={drink || "コーヒー"} onNext={next} />}
       {current === "reply" && <Ask question={{
         id: 0, kind: "listen", item: items.find(i => i.id === "s1-l15-p03")!,
         options: ["I like anime", "I like music", "I’m a student", "I can speak a little"],
@@ -139,10 +159,10 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
         ? <WriteCard key={current.id} item={current} onNext={next} />
         : <Card key={current.id} item={current} fill={fill} name={name} onName={onName} onNext={next} />)}
       {asking && <QuestionView key={question.id} question={question} fill={fill} save={save}
-        onAnswered={o => answered(question, o)} onNext={() => { stopSound(); setAt(at + 1); }} />}
+        onAnswered={o => answered(question, o)} onNext={() => { stopSound(); setSettled(false); setAt(at + 1); }} />}
       {!learning && !asking && (
         <Result questions={questions} outcomes={outcomes} fill={fill} nextTitle={nextTitle} onExit={onExit} onContinue={onContinue} onMore={startCheck}
-          onRetry={() => { setRound(shuffle(missed(questions, outcomes))); setAt(0); }} />
+          onRetry={() => { setRound(shuffle(missed(questions, outcomes))); setResumed(false); setAt(0); }} />
       )}
     </div>
   );
