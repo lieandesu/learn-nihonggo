@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Ask } from "./Ask";
 import { DrawCheck } from "./Handwriting";
@@ -41,6 +41,7 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   const [drink, setDrink] = useState("");
   learn.push("pattern");
   const [step, setStep] = useState(0);
+  const [reached, setReached] = useState(0); // the furthest step opened, so going back never means redoing steps
   const [session] = useState(() => ({ sessionId: crypto.randomUUID(), startedAt: new Date() }));
   const [startTime] = useState(studyClock.elapsed);
   const [questions, setQuestions] = useState<Question[]>([]); // the whole check
@@ -61,10 +62,15 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
     setOutcomes({});
     setStep(learn.length);
   };
-  const next = () => {
+  const goTo = (to: number) => {
     stopSound();
-    if (step === learn.length - 1) startCheck();
-    else setStep(step + 1);
+    setStep(to);
+    setReached(Math.max(reached, to));
+  };
+  const next = () => {
+    if (step < learn.length - 1) return goTo(step + 1);
+    stopSound();
+    startCheck();
   };
 
   const answered = (q: Question, outcome: Outcome, help: number) => {
@@ -103,6 +109,12 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
           <button className="quiet" onClick={onExit}><X aria-hidden /> Stop for now</button>
         </div>
       ) : <StudyTimer />}
+      {learning && reached > 0 && (
+        <nav className="flip" aria-label="Lesson steps">
+          <button disabled={step === 0} onClick={() => goTo(step - 1)}><ChevronLeft aria-hidden /> Back</button>
+          {step < reached && <button onClick={() => goTo(step + 1)}>Forward <ChevronRight aria-hidden /></button>}
+        </nav>
+      )}
       {current === "sounds" && <Sounds onNext={next} />}
       {current === "read" && <section className="card">
         <h1>{lesson.title}</h1><ReadCards cards={lessonItems} onNext={next} />

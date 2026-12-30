@@ -48,6 +48,7 @@ input {
 }
 input::placeholder { color: var(--ink-soft); opacity: 1; }
 
+.flip { display: flex; justify-content: space-between; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .study-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .study-actions button { flex: auto; }
@@ -64,7 +65,7 @@ body:has(.whiteboard[open]) { overflow: hidden; }
 .board-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; margin: 12px 0; }
 .board-tools button { min-height: 44px; min-width: 44px; padding: 6px; border-radius: 12px; }
 .board-tools button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); }
-.board-tools button:disabled { opacity: 0.42; }
+.board-tools button:disabled, .flip button:disabled { opacity: 0.42; }
 .whiteboard canvas {
   display: block; width: 100%; height: auto; background: white; border-radius: 10px;
   outline: 1px solid var(--line); touch-action: none; user-select: none; cursor: crosshair;
