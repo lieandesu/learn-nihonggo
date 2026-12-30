@@ -147,6 +147,7 @@ body:has(.dashboard dialog[open]) { overflow: hidden; }
   padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card);
   text-decoration: none; scroll-margin-top: 96px;
 }
+.resource-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .resource-links a:hover { border-color: var(--ink-soft); }
 .resource-links b { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .resource-links small { display: block; font-weight: 500; margin-top: 4px; color: var(--ink-soft); line-height: 1.5; }

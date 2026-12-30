@@ -45,6 +45,11 @@ const groups = [
         href: "https://www.irodori.jpf.go.jp/en/starter/pdf.html",
         tip: "Pair a beginner worksheet with its audio to practise everyday conversations.",
       },
+      {
+        name: "Irodori – All levels",
+        href: "https://www.irodori.jpf.go.jp/en/",
+        tip: "Choose a book from Starter to Pre-Intermediate. Listen to a conversation and practise one role aloud.",
+      },
     ],
   },
 ];
