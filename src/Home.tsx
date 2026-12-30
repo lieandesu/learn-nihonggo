@@ -1,6 +1,6 @@
 import {
   ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, CloudCheck,
-  CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, PenLine, Play, RefreshCw, Repeat2, Settings, Sun, X,
+  CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, NotebookText, PenLine, Play, RefreshCw, Repeat2, Settings, Sun, X,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isSynthetic, useLocalVoice } from "./audio";
@@ -65,10 +65,10 @@ function greeting(hour: number) {
   return hour >= 4 && hour < 12 ? "Good morning" : hour >= 12 && hour < 18 ? "Good afternoon" : "Good evening";
 }
 
-interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onReview: () => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
+interface Props { progress: Progress; onStart: (lesson: Lesson) => void; onReview: () => void; onNotes: () => void; onShop: () => void; updated: boolean; syncState: SyncState; onSynced: (r: SyncResult) => void }
 
-function LessonMenu({ today, states, onStart }: {
-  today: Lesson; states: Progress["lessonStates"]; onStart: Props["onStart"];
+function LessonMenu({ today, states, onStart, onNotes }: {
+  today: Lesson; states: Progress["lessonStates"]; onStart: Props["onStart"]; onNotes: () => void;
 }) {
   const drawer = useRef<HTMLDialogElement>(null);
   const [mobile, setMobile] = useState(() => matchMedia("(max-width: 860px)").matches);
@@ -130,6 +130,9 @@ function LessonMenu({ today, states, onStart }: {
         </section>;
       })}
     </div>
+    <button className="resources-trigger" onClick={() => { drawer.current?.close(); onNotes(); }}>
+      <NotebookText aria-hidden /> Notes <ChevronRight aria-hidden />
+    </button>
     <Resources />
   </nav>;
 
@@ -198,7 +201,7 @@ function ReviewCard({ progress: { itemProgress, attempts }, onReview }: { progre
   </section>;
 }
 
-export function Home({ progress, onStart, onReview, onShop, updated, syncState, onSynced }: Props) {
+export function Home({ progress, onStart, onReview, onNotes, onShop, updated, syncState, onSynced }: Props) {
   const { name, lessonStates, attempts } = progress;
   const next = nextLesson(lessons, lessonStates);
   const best = (l: Lesson) => lessonStates.find(s => s.lessonId === l.id)?.bestScore ?? 0;
@@ -211,7 +214,7 @@ export function Home({ progress, onStart, onReview, onShop, updated, syncState, 
 
   return (
     <div className="dashboard">
-      <LessonMenu today={today} states={lessonStates} onStart={onStart} />
+      <LessonMenu today={today} states={lessonStates} onStart={onStart} onNotes={onNotes} />
       <div className="dashboard-body">
         <header className="dashboard-header">
           <div className="greeting">
@@ -241,6 +244,11 @@ export function Home({ progress, onStart, onReview, onShop, updated, syncState, 
         <section className="practice">
           <h2>Practice tools</h2>
           <div className="tool-grid">
+            <button onClick={onNotes}>
+              <span className="tool-icon butter"><NotebookText aria-hidden /></span>
+              <span><b>Notes</b><small>Every topic explained, with no quiz</small></span>
+              <ChevronRight aria-hidden />
+            </button>
             <button onClick={onShop}>
               <span className="tool-icon sky"><Mic aria-hidden /></span>
               <span><b>Voice practice</b><small>{reviewReason(attempts, shop) ?? `${shop.title} · ${shop.status}`}</small></span>
