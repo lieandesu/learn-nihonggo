@@ -46,7 +46,7 @@ beforeEach(async () => {
 
 test("the phone gets the laptop's progress, and the laptop gets the phone's", async () => {
   await recordAttempt(answer("おはよう"));
-  await saveRound({ sessionId: "s", lessonId: "s1-l01", score: 1, startedAt: new Date() });
+  await saveRound({ sessionId: "s", lessonId: "s1-l01", score: 1, startedAt: new Date(), activeMs: 60_000 });
   expect(await connect("good")).toMatchObject({ state: "synced" });
   const laptop = store.get("nihongo-sync")!;
   const before = await loadProgress();

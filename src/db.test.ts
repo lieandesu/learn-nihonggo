@@ -9,7 +9,7 @@ beforeEach(async () => { await db.delete(); await db.open(); });
 const typed = (itemId: string, result: NewAttempt["result"], more: Partial<NewAttempt> = {}): NewAttempt =>
   ({ itemId, result, promptVersion: 1, skill: "write", mode: "typed", help: 0, source: "checked", ...more });
 const start = new Date(2026, 2, 10, 23, 50);
-const round = { sessionId: "a", lessonId: "s1-l01", startedAt: start, now: new Date(2026, 2, 11, 0, 5) };
+const round = { sessionId: "a", lessonId: "s1-l01", startedAt: start, activeMs: 15 * 60_000 };
 
 test("progress survives closing and reopening the app", async () => {
   await recordAttempt(typed("s1-l01-p01", "correct"), start);

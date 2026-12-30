@@ -58,7 +58,7 @@ input::placeholder { color: var(--ink-soft); opacity: 1; }
 }
 .whiteboard::backdrop { background: rgb(46 39 55 / 45%); }
 body:has(.whiteboard[open]) { overflow: hidden; }
-.whiteboard header { display: flex; align-items: center; justify-content: space-between; }
+.whiteboard header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .whiteboard header button { padding: 4px 8px; min-height: 44px; }
 .whiteboard .klee { text-align: center; font-size: clamp(28px, 6vw, 42px); margin-top: 6px; }
 .board-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px; margin: 12px 0; }
@@ -77,7 +77,29 @@ body:has(.whiteboard[open]) { overflow: hidden; }
   background-size: 25% 25%, 25% 25%, 12.5% 12.5%, 12.5% 12.5%;
 }
 .whiteboard small { display: block; margin-top: 12px; }
-.top { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+.greeting { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.study-timer {
+  display: inline-flex; align-items: center; gap: 7px; justify-self: start; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px;
+  font: 700 15px/1.5 var(--font); font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.study-timer:not(.mint) { background: var(--card); }
+.study-timer.mint { border-color: transparent; }
+.study-timer svg.lucide { width: 18px; height: 18px; }
+.top { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; }
+.top .quiet { padding-inline: 4px; }
+@media (max-width: 520px) {
+  .top { grid-template-columns: 1fr auto auto; gap: 8px; font-size: 16px; }
+  .top .bar { grid-row: 2; grid-column: 1 / -1; height: 8px; }
+  .top .quiet { font-size: 16px; gap: 3px; }
+  .study-timer.mint { padding-inline: 8px; gap: 4px; }
+}
+@media (max-width: 395px) {
+  .top { grid-template-columns: 1fr auto; }
+  .top .bar { grid-column: 1; }
+  .top .study-timer { grid-column: 2; grid-row: 2; justify-self: end; }
+  .whiteboard .study-timer { order: 1; }
+}
 .phrase { display: grid; gap: 2px; overflow-wrap: anywhere; }
 .jp { font-size: 36px; font-weight: 500; line-height: 1.4; word-break: auto-phrase; }
 .romaji { font-size: 20px; }

@@ -6,6 +6,7 @@ import { recordAttempt } from "./db";
 import { pickPrices, priceOptions } from "./logic/shop";
 import { Choices, Good, Hint, Notebook, PaperCrane, PhraseView, Sound, TeaCup } from "./parts";
 import { SpeakTurn, type TurnAttempt } from "./SpeakTurn";
+import { StudyTimer } from "./StudyTimer";
 import type { Attempt, Item, PriceItem } from "./types";
 
 const again = items.find(i => i.id === "s1-l04-p05")!; // once more, please
@@ -47,13 +48,14 @@ export function ShopTalk({ attempts, save, onExit }: Props) {
 
   return (
     <div className="screen">
-      {step !== "result" && (
+      {step !== "result" ? (
         <div className="top">
           <span className="soft">Step {at + 1} of {turns.length - 1}</span>
           <span className="bar"><span className="lilac" style={{ width: `${((at + 1) / (turns.length - 1)) * 100}%` }} /></span>
+          <StudyTimer active />
           <button className="quiet" onClick={onExit}><X aria-hidden /> Stop for now</button>
         </div>
-      )}
+      ) : <StudyTimer />}
       <section className="card settle" key={`${turns.length}-${at}`}>
         {step !== "result" && (
           <ul className="shelf">

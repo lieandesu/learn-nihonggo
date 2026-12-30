@@ -11,6 +11,7 @@ import { isMastered } from "./logic/schedule";
 import { reviewReason } from "./logic/shop";
 import { Hint } from "./parts";
 import { Resources } from "./Resources";
+import { StudyTimer } from "./StudyTimer";
 import type { SyncResult, SyncState } from "./sync";
 import { SyncPanel } from "./SyncPanel";
 import type { Lesson } from "./types";
@@ -193,7 +194,10 @@ export function Home({ progress, onStart, onShop, updated, syncState, onSynced }
       <LessonMenu today={today} states={lessonStates} onStart={onStart} />
       <div className="dashboard-body">
         <header className="dashboard-header">
-          <h1>{greeting(hour)}{name && `, ${name}`}! <TimeIcon aria-hidden /></h1>
+          <div className="greeting">
+            <h1>{greeting(hour)}{name && `, ${name}`}! <TimeIcon aria-hidden /></h1>
+            <StudyTimer />
+          </div>
           <button className="settings-trigger" aria-haspopup="dialog" onClick={() => settings.current?.showModal()}>
             <SyncIcon aria-hidden />{label}<Settings aria-hidden /><span>Settings</span>
           </button>

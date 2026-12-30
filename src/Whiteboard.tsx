@@ -1,5 +1,6 @@
 import { Eraser, Grid2x2, PenLine, Redo2, Trash2, Undo2, X } from "lucide-react";
 import { createContext, useContext, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { StudyTimer } from "./StudyTimer";
 
 const OpenBoard = createContext<(reference: string) => void>(() => {});
 
@@ -36,6 +37,7 @@ export function Whiteboard({ children }: { children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const active = useRef<{ id: number; stroke: Stroke; last: { x: number; y: number } } | null>(null);
   const [reference, setReference] = useState("");
+  const [showing, setShowing] = useState(false);
   const [tool, setTool] = useState<Tool>("pen");
   const [grid, setGrid] = useState(true);
   const [history, setHistory] = useState<Action[]>([]);
@@ -45,6 +47,7 @@ export function Whiteboard({ children }: { children: ReactNode }) {
     setReference(text);
     setTool("pen");
     dialog.current?.showModal();
+    setShowing(true);
   }
 
   function commit(action: Action) {
@@ -96,9 +99,10 @@ export function Whiteboard({ children }: { children: ReactNode }) {
 
   return <OpenBoard.Provider value={open}>
     {children}
-    <dialog className="whiteboard" ref={dialog} aria-labelledby="board-title" onClose={finish}>
+    <dialog className="whiteboard" ref={dialog} aria-labelledby="board-title" onClose={() => { finish(); setShowing(false); }}>
       <header>
         <h2 id="board-title">Whiteboard</h2>
+        {showing && <StudyTimer active />}
         <button className="quiet" onClick={() => dialog.current?.close()}><X aria-hidden /> Done</button>
       </header>
       {reference && <div className="klee" lang="ja">{reference}</div>}

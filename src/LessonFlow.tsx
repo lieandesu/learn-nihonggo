@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Ask } from "./Ask";
 import { DrawCheck } from "./Handwriting";
 import { WhiteboardButton } from "./Whiteboard";
+import { StudyTimer, studyClock } from "./StudyTimer";
 import { CafeOrder, NamePractice, ReadCards, ScriptCheck, WriteCard } from "./ScriptPractice";
 import { SpeakTurn, type TurnAttempt } from "./SpeakTurn";
 import { hasSound, play, stopSound, useLocalVoice } from "./audio";
@@ -41,6 +42,7 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
   learn.push("pattern");
   const [step, setStep] = useState(0);
   const [session] = useState(() => ({ sessionId: crypto.randomUUID(), startedAt: new Date() }));
+  const [startTime] = useState(studyClock.elapsed);
   const [questions, setQuestions] = useState<Question[]>([]); // the whole check
   const [round, setRound] = useState<Question[]>([]); // the questions being asked now
   const [at, setAt] = useState(0);
@@ -74,7 +76,8 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
       mode: q.kind === "draw" ? "handwriting" : q.options.length ? "choice" : "typed",
     }));
     if (at === round.length - 1)
-      save(saveRound({ ...session, lessonId: lesson.id, score: score(questions.map(x => all[x.id])) }));
+      save(saveRound({ ...session, activeMs: studyClock.elapsed() - startTime,
+        lessonId: lesson.id, score: score(questions.map(x => all[x.id])) }));
   };
 
   const learning = step < learn.length;
@@ -92,13 +95,14 @@ export function LessonFlow({ lesson, name, nextTitle, onName, onExit, onContinue
 
   return (
     <div className="screen">
-      {(learning || asking) && (
+      {(learning || asking) ? (
         <div className="top">
           <span className="soft">{part} {n} of {of}</span>
           <span className="bar"><span className="lilac" style={{ width: `${(n / of) * 100}%` }} /></span>
+          <StudyTimer active />
           <button className="quiet" onClick={onExit}><X aria-hidden /> Stop for now</button>
         </div>
-      )}
+      ) : <StudyTimer />}
       {current === "sounds" && <Sounds onNext={next} />}
       {current === "read" && <section className="card">
         <h1>{lesson.title}</h1><ReadCards cards={lessonItems} onNext={next} />

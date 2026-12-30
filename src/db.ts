@@ -46,17 +46,17 @@ export const recordAttempt = (a: NewAttempt, now = new Date()) =>
       await db.items.put(schedule(await db.items.get([itemId, skill]), itemId, skill, result, date));
   });
 
-interface Round { sessionId: string; lessonId: string; score: number; startedAt: Date; now?: Date }
+interface Round { sessionId: string; lessonId: string; score: number; startedAt: Date; activeMs: number }
 
 /** Saves the lesson's standing after each round. Rounds of one sitting share a sessionId. */
-export const saveRound = ({ sessionId, lessonId, score, startedAt, now = new Date() }: Round) =>
+export const saveRound = ({ sessionId, lessonId, score, startedAt, activeMs }: Round) =>
   db.transaction("rw", db.sessions, db.lessons, async () => {
     await db.sessions.put({
       id: sessionId,
       date: localDate(startedAt),
       lessonId,
       score,
-      minutes: Math.max(1, Math.round((now.getTime() - startedAt.getTime()) / 60_000)),
+      minutes: Math.max(1, Math.round(activeMs / 60_000)),
       skippedSpeaking: false, // these lessons have no recorded speaking step; Ask the price logs its own in attempts
     });
     const bestScore = Math.max(score, (await db.lessons.get(lessonId))?.bestScore ?? 0);
