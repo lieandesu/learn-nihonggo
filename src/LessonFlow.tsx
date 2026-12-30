@@ -124,7 +124,7 @@ export function LessonFlow({ lesson, name, done, nextTitle, onName, onExit, onCo
       {learning && reached > 0 && (
         <nav className="flip" aria-label="Lesson steps">
           <button disabled={step === 0} onClick={() => goTo(step - 1)}><ChevronLeft aria-hidden /> Back</button>
-          {step < reached && <button onClick={() => goTo(step + 1)}>Forward <ChevronRight aria-hidden /></button>}
+          {step < reached && <button onClick={() => goTo(step + 1)}>Next <ChevronRight aria-hidden /></button>}
         </nav>
       )}
       {current === "sounds" && <Sounds onNext={next} />}
