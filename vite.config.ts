@@ -28,10 +28,11 @@ const offline: Plugin = {
     const css = Object.values(bundle).map(f => (f.type === "asset" && f.fileName.endsWith(".css") ? String(f.source) : "")).join("");
     const code = Object.keys(bundle).filter(f => /\.(js|css)$/.test(f));
     const fixed = filesIn("public");
-    const files = ["./", ...code, ...neededFonts(css), ...fixed.map(f => f.replace("public/", ""))];
-    const contents = fixed.map(f => readFileSync(f, "base64")).join() + readFileSync("index.html", "utf8");
+    const hash = (data: string | Buffer) => createHash("sha256").update(data).digest("hex").slice(0, 12);
+    const files = [...code, ...neededFonts(css), ...fixed.map(f => `${f.replace("public/", "")}?v=${hash(readFileSync(f))}`)];
     const worker = readFileSync("src/sw.js", "utf8");
-    const version = createHash("sha256").update(files.join() + contents + worker).digest("hex").slice(0, 12);
+    const version = hash(files.join() + readFileSync("index.html", "utf8") + worker);
+    files.unshift(`./?v=${version}`);
     this.emitFile({ type: "asset", fileName: "sw.js", source: worker.replace("__FILES__", JSON.stringify(files)).replace("__VERSION__", version) });
   },
 };
