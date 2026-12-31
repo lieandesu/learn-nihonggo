@@ -26,6 +26,7 @@ main:has(.dashboard) { max-width: none; padding: 0; }
 .course-progress .bar > span { background: var(--peach); }
 .unit-list { display: flex; flex-direction: column; padding: 0 14px; min-height: 220px; overflow-y: auto; }
 .unit-list:has([aria-expanded=true]) { min-height: 359px; }
+.stage { padding: 14px 10px 8px; font-size: 16px; color: var(--ink-soft); }
 .unit { border-top: 1px solid var(--line); display: flex; flex-direction: column; min-height: 55px; }
 .unit:has([aria-expanded=true]) { min-height: 194px; }
 .unit button { padding: 8px 10px; width: 100%; background: none; border: 0; border-radius: 12px; font-size: 16px; text-align: left; }

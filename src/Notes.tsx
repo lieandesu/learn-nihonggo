@@ -18,8 +18,8 @@ const order = topics.flatMap(t => t.lessons.map(n => lessons[n - 1]));
 const hear = (text: string) => { play(text).catch(console.error); };
 
 /** Marks the Japanese inside an English sentence, so it gets the right font and is read out properly. */
-const Text = ({ children }: { children: string }) =>
-  <p>{children.split(/([ぁ-ゖァ-ヺー]+)/).map((part, i) => i % 2 ? <Ja key={i}>{part}</Ja> : part)}</p>;
+const marked = (text: string) => text.split(/([ぁ-ゖァ-ヺー一-龯]+)/).map((part, i) => i % 2 ? <Ja key={i}>{part}</Ja> : part);
+const Text = ({ children }: { children: string }) => <p>{marked(children)}</p>;
 
 const Rows = ({ rows }: { rows: (Row | [...Row, note: string])[] }) => (
   <ul className="note-rows">
@@ -29,7 +29,7 @@ const Rows = ({ rows }: { rows: (Row | [...Row, note: string])[] }) => (
           <Ja className="note-jp">{jp}</Ja>
           <span className="note-romaji" lang="ja-Latn">{romaji}</span>
           <span>{en}</span>
-          {note && <small className="soft">{note}</small>}
+          {note && <small className="soft">{marked(note)}</small>}
         </div>
         {hasSound(jp) && <button className="sound" aria-label={`Listen to ${romaji}`} onClick={() => hear(jp)}><Volume2 aria-hidden /></button>}
       </li>
@@ -43,7 +43,7 @@ function LessonNotes({ lesson, name }: { lesson: Lesson; name: string }) {
   const { text, chart, more } = notes[lesson.number];
   const symbols: [string, string][] = chart ? chart.split(" ").map(jp => [jp, toRomaji(jp)])
     : cards.filter(i => i.jp.length === 1).map(i => [i.jp, i.romaji]);
-  const speaking = lesson.stage === 1;
+  const speaking = cards[0].type === "phrase";
   const { title, rule, examples } = lesson.pattern;
   return <>
     {text.map(t => <Text key={t}>{t}</Text>)}
@@ -64,7 +64,7 @@ function LessonNotes({ lesson, name }: { lesson: Lesson; name: string }) {
     </section>}
     <section>
       <h2>{speaking ? "Phrases in this lesson" : "Words in this lesson"}</h2>
-      <Rows rows={cards.filter(i => i.jp.length > 1 || speaking).map(i => [fill(i.jp), fill(i.romaji), fill(i.en), speaking ? i.note : ""])} />
+      <Rows rows={cards.filter(i => i.jp.length > 1 || speaking).map(i => [fill(i.jp), fill(i.romaji), fill(i.en), !speaking ? "" : lesson.stage === 4 && i.kanji ? `${i.kanji} · ${i.note}` : i.note])} />
     </section>
     <section>
       <h2>More examples</h2>

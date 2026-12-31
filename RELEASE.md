@@ -1,3 +1,9 @@
+# Elementary preview
+
+Lessons 051–110 from the [study checklist](LESSON-CHECKLIST.md) are playable. Each has five or six sentences with sound, a pattern, a "Your turn" step for the learner's own writing, a check and notes. Lessons 054, 072, 079 and 110 are checkpoints. Lessons 073–079 teach the first 50 kanji inside words.
+
+The sentences, notes and synthetic clips were written and made without a Japanese speaker and await review. The romaji was compared with Open JTalk's reading of the kanji. The app does not mark the learner's own sentences.
+
 # Foundations preview
 
 The local build now includes lessons 001–050 from the [study checklist](LESSON-CHECKLIST.md). Lessons 006–015 cover everyday exchanges, 016–039 teach kana reading, and 040–050 cover handwriting, typing and names. The new Japanese content and 277 additional synthetic Open JTalk clips await language and audio review.

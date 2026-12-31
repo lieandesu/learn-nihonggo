@@ -1,10 +1,10 @@
 import type { Item, Lesson, LessonState, Outcome, Skill } from "../types";
 
-export type Kind = "type" | "dictation" | "listen" | "read" | "decode" | "hearKana" | "spell" | "draw" | "speak";
+export type Kind = "type" | "build" | "dictation" | "listen" | "read" | "decode" | "hearKana" | "spell" | "draw" | "speak";
 export interface Question { id: number; kind: Kind; item: Item; options: string[] }
 
 export const SKILL: Record<Kind, Skill> = {
-  type: "write", dictation: "listen", listen: "listen", read: "read",
+  type: "write", build: "write", dictation: "listen", listen: "listen", read: "read",
   decode: "read", hearKana: "listen", spell: "write", draw: "write", speak: "speak",
 };
 
@@ -17,9 +17,18 @@ export function shuffle<T>(list: readonly T[]): T[] {
   return a;
 }
 
+/** Recalling a phrase: putting a longer sentence in order, or typing a short one. The tiles never start out in the right order. */
+export function recall(id: number, item: Item): Question {
+  const tiles = item.jp.split(" ");
+  if (tiles.length < 3) return { id, item, kind: "type", options: [] };
+  let options: string[];
+  do options = shuffle(tiles); while (options.join() === tiles.join());
+  return { id, item, kind: "build", options };
+}
+
 /** The right meaning and three others, from the same lesson first, then from earlier ones. */
 export function meaningOptions(item: Item, nearby: Item[], all: Item[]) {
-  const earlier = all.filter(i => i.stage === 1 && i.lesson < item.lesson);
+  const earlier = all.filter(i => i.type === "phrase" && i.lesson < item.lesson);
   const others = [...shuffle(nearby), ...shuffle(earlier)].map(i => i.en).filter(en => en !== item.en);
   return shuffle([item.en, ...[...new Set(others)].slice(0, 3)]);
 }
@@ -67,9 +76,33 @@ function speakingCheck(cards: Item[], all: Item[]): Question[] {
   });
 }
 
+/** The four checkpoints of the Elementary stage look back over the lessons before them. */
+function elementaryCheckpoint(cards: Item[], all: Item[], hasSound: (item: Item) => boolean): Question[] {
+  const { lesson } = cards[0];
+  const since = (first: number) => shuffle(all.filter(i => i.stage === 4 && i.lesson >= first && i.lesson < lesson));
+  const choose = (id: number, item: Item, kind: "listen" | "read"): Question =>
+    ({ id, item, kind: hasSound(item) ? kind : "read", options: meaningOptions(item, cards, all) });
+  if (lesson === 54) {
+    const kana = shuffle(all.filter(i => i.stage === 3 && i.jp.length === 1)).slice(0, 15);
+    return shuffle([...kana, ...cards].map((item, id): Question => item.stage === 3 ? { id, item, kind: "draw", options: [] }
+      : hasSound(item) ? { id, item, kind: "dictation", options: [] } : recall(id, item)));
+  }
+  if (lesson === 72) {
+    const earlier = since(55).filter(i => i.jp.split(" ").length > 2);
+    return shuffle([...cards, ...earlier.slice(0, 10)].map((item, id) => id < 12 ? recall(id, item) : choose(id, item, "listen")));
+  }
+  if (lesson === 79) return shuffle([...cards, ...since(73).slice(0, 19)].map((item, id) => choose(id, item, "read")));
+  const pool = shuffle([...cards, ...since(80).slice(0, 11)]);
+  return shuffle(pool.map((item, id): Question => {
+    if (id % 4 === 0) return { id, item, kind: "speak", options: shuffle(pool.filter(i => i !== item)).slice(0, 3).map(i => i.jp) };
+    return id % 4 === 1 ? recall(id, item) : choose(id, item, id % 4 === 2 ? "listen" : "read");
+  }));
+}
+
 export function buildCheck(lessonItems: Item[], allItems: Item[], hasSound: (item: Item) => boolean): Question[] {
   if (lessonItems[0].lesson === 15) return speakingCheck(lessonItems, allItems);
-  if (lessonItems[0].stage > 1) return scriptCheck(lessonItems, allItems, hasSound);
+  if ([54, 72, 79, 110].includes(lessonItems[0].lesson)) return elementaryCheckpoint(lessonItems, allItems, hasSound);
+  if (lessonItems[0].type !== "phrase") return scriptCheck(lessonItems, allItems, hasSound);
   const order = shuffle(lessonItems);
   // Four to type, the rest to choose. Half of each are heard, and a phrase that comes round again changes kind.
   const kinds: Kind[] = Array.from({ length: Math.max(8, order.length) }, (_, i) => {
@@ -79,7 +112,8 @@ export function buildCheck(lessonItems: Item[], allItems: Item[], hasSound: (ite
   return shuffle(kinds.map((kind, id) => {
     const item = order[id % order.length];
     if (!hasSound(item)) kind = kind === "listen" ? "read" : kind === "dictation" ? "type" : kind;
-    if (kind === "type" || kind === "dictation") return { id, kind, item, options: [] };
+    if (kind === "type") return recall(id, item);
+    if (kind === "dictation") return { id, kind, item, options: [] };
     return { id, kind, item, options: meaningOptions(item, lessonItems, allItems) };
   }));
 }

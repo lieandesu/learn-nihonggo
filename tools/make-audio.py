@@ -63,6 +63,22 @@ for card in extra:
         reading = {"ヲ": "オ", "ヂ": "ジ", "ヅ": "ズ"}.get(reading, reading)
     lines.append(("kana", text, reading, card["id"]))
 
+# Elementary sentences: read from the kanji spelling, which tells the voice where each word begins.
+elementary = json.loads(subprocess.check_output([
+    "node", "--input-type=module", "-e",
+    "import {elementaryItems, elementaryLessons} from './src/content/elementary.ts';"
+    "const scene = elementaryLessons.at(-1).scene.map(([jp], i) => ({jp, id: 's4-l110-scene' + (i + 1), accept: [jp, jp]}));"
+    "console.log(JSON.stringify([...elementaryItems, ...scene]))"
+], cwd=ROOT))
+# The voice would pick another reading for these kanji.
+SAY = {"s4-l53-p03": "趣味はなんですか", "s4-l55-p04": "ケンさんはにほんじんですか", "s4-l56-p03": "それはなんですか",
+       "s4-l66-p05": "からいものは好きじゃないです", "s4-l84-p01": "何時にあきますか", "s4-l85-p03": "みっつめで降りてください",
+       "s4-l110-p03": "じゅっぷんぐらい遅れます"}
+for card in elementary:
+    if card["jp"] not in known:
+        known.add(card["jp"])
+        lines.append(("kana", card["jp"], SAY.get(card["id"], card["accept"][1]).replace(" ", "").replace("…", "。"), card["id"]))
+
 tts, g2p, clips = Kokoro(f"{sys.argv[1]}/kokoro-v1.0.onnx", f"{sys.argv[1]}/voices-v1.0.bin"), ja.JAG2P("pyopenjtalk"), []
 for speaker, text, reading, romaji in lines:
     stem = romaji if speaker == "kana" else re.sub(r'[^a-z]+', '-', romaji.lower()).strip('-')

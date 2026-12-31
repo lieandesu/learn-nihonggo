@@ -20,6 +20,10 @@ export interface Lesson {
   stage: number;
   number: number;
   title: string;
+  /** What the learner can do afterwards, in their own words. Shown on the home page and as the "your turn" step. */
+  goal?: string;
+  /** Something to read or hear in that step, such as a timetable: Japanese, romaji, English. */
+  scene?: [jp: string, romaji: string, en: string][];
   pattern: {
     title: string;
     examples: Phrase[];

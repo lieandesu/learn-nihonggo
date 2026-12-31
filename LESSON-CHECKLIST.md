@@ -10,7 +10,7 @@ Use this 300-lesson plan to track your own practice. Tick a lesson when you can 
 - [ ] [Upper intermediate](#upper-intermediate) · 191–250 · 60 lessons
 - [ ] [Advanced](#advanced) · 251–300 · 50 lessons
 
-**App coverage.** Foundations lessons 001–050 and the voice exercise *Ask the price* are playable previews. This plan pairs the separate voice exercise with shopping in 008. Lessons 051–300 are planned. These boxes are independent of your saved app progress.
+**App coverage.** Foundations lessons 001–050, Elementary lessons 051–110 and the voice exercise *Ask the price* are playable previews. This plan pairs the separate voice exercise with shopping in 008. Lessons 111–300 are planned. These boxes are independent of your saved app progress.
 
 **How the plans fit together.** The five beginner stages in [the original spec](SPEC.md#7-lesson-content) run from Speak through Use it in lessons 001–079. The broader stages here extend that sequence using the [continuation spec](SPEC-CONTINUATION.md). The beginner writing unit crosses the first stage boundary.
 

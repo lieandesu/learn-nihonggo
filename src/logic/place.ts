@@ -11,6 +11,7 @@ export interface Place {
   outcomes: Record<number, Outcome>;
   signature: string;
   drink: string;
+  draft: string; // what they wrote in the "your turn" step
 }
 
 const key = (lessonId: string) => `nihongo-coach:place:${lessonId}`;

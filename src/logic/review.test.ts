@@ -32,11 +32,12 @@ test("a round has at most twenty questions", () => {
 });
 
 test("every phrase can be asked for each skill it is taught in, and the answer moves that same skill", () => {
-  const taught: Record<number, Skill[]> = { 1: ["speak", "listen", "read", "write"], 2: ["listen", "read"], 3: ["write"] };
+  const taught: Record<number, Skill[]> = { 1: ["speak", "listen", "read", "write"], 2: ["listen", "read"], 3: ["write"], 4: ["speak", "listen", "read", "write"] };
   for (const item of items) for (const skill of taught[item.stage]) {
     const [q] = buildReview([learnt(item.id, today, skill)], items);
     expect(SKILL[q.kind], `${item.id} ${skill}`).toBe(skill);
     if (q.kind === "speak") expect(q.options).not.toContain(item.jp);
+    else if (q.kind === "build") expect(q.options.length).toBeGreaterThan(2);
     else if (q.options.length) {
       expect(new Set(q.options).size, item.id).toBeGreaterThanOrEqual(3);
       expect(q.options).toContain(q.kind === "hearKana" ? item.jp : item.en);

@@ -2614,6 +2614,2502 @@
       "reading": "ルイ",
       "seconds": 0.41,
       "reviewed": false
+    },
+    {
+      "file": "kana/s4-l51-p01.mp3",
+      "speaker": "kana",
+      "text": "マニラに すんでいます",
+      "reading": "マニラに住んでいます",
+      "seconds": 1.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l51-p02.mp3",
+      "speaker": "kana",
+      "text": "かぞくと すんでいます",
+      "reading": "家族と住んでいます",
+      "seconds": 1.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l51-p03.mp3",
+      "speaker": "kana",
+      "text": "わたしは フィリピンじんです",
+      "reading": "私はフィリピン人です",
+      "seconds": 1.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l51-p04.mp3",
+      "speaker": "kana",
+      "text": "いえは えきの ちかくです",
+      "reading": "家は駅の近くです",
+      "seconds": 1.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l51-p05.mp3",
+      "speaker": "kana",
+      "text": "しずかな まちです",
+      "reading": "静かな町です",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l52-p01.mp3",
+      "speaker": "kana",
+      "text": "かいしゃで はたらいています",
+      "reading": "会社で働いています",
+      "seconds": 1.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l52-p02.mp3",
+      "speaker": "kana",
+      "text": "だいがくで べんきょうしています",
+      "reading": "大学で勉強しています",
+      "seconds": 1.82,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l52-p03.mp3",
+      "speaker": "kana",
+      "text": "しごとは かんごしです",
+      "reading": "仕事は看護師です",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l52-p04.mp3",
+      "speaker": "kana",
+      "text": "しごとは たのしいです",
+      "reading": "仕事は楽しいです",
+      "seconds": 1.47,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l52-p05.mp3",
+      "speaker": "kana",
+      "text": "いま にほんごを べんきょうしています",
+      "reading": "今日本語を勉強しています",
+      "seconds": 2.07,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l53-p01.mp3",
+      "speaker": "kana",
+      "text": "りょうりを するのが すきです",
+      "reading": "料理をするのが好きです",
+      "seconds": 1.61,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l53-p02.mp3",
+      "speaker": "kana",
+      "text": "えいがを みるのが すきです",
+      "reading": "映画を見るのが好きです",
+      "seconds": 1.61,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l53-p03.mp3",
+      "speaker": "kana",
+      "text": "しゅみは なんですか",
+      "reading": "趣味はなんですか",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l53-p04.mp3",
+      "speaker": "kana",
+      "text": "しゅうまつに よく はしります",
+      "reading": "週末によく走ります",
+      "seconds": 1.82,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l53-p05.mp3",
+      "speaker": "kana",
+      "text": "いっしょに しませんか",
+      "reading": "一緒にしませんか",
+      "seconds": 1.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l54-p01.mp3",
+      "speaker": "kana",
+      "text": "わたしは マリアです",
+      "reading": "私はマリアです",
+      "seconds": 1.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l54-p02.mp3",
+      "speaker": "kana",
+      "text": "マニラから きました",
+      "reading": "マニラから来ました",
+      "seconds": 1.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l54-p03.mp3",
+      "speaker": "kana",
+      "text": "まいにち にほんごを べんきょうします",
+      "reading": "毎日日本語を勉強します",
+      "seconds": 2.14,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l54-p04.mp3",
+      "speaker": "kana",
+      "text": "にほんに いきたいです",
+      "reading": "日本に行きたいです",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l54-p05.mp3",
+      "speaker": "kana",
+      "text": "よろしく おねがいします",
+      "reading": "よろしくお願いします",
+      "seconds": 1.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l55-p01.mp3",
+      "speaker": "kana",
+      "text": "わたしは せんせいじゃないです",
+      "reading": "私は先生じゃないです",
+      "seconds": 1.84,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l55-p02.mp3",
+      "speaker": "kana",
+      "text": "マリアさんは がくせいです",
+      "reading": "マリアさんは学生です",
+      "seconds": 1.69,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l55-p03.mp3",
+      "speaker": "kana",
+      "text": "きょうは やすみじゃないです",
+      "reading": "今日は休みじゃないです",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l55-p04.mp3",
+      "speaker": "kana",
+      "text": "ケンさんは にほんじんですか",
+      "reading": "ケンさんはにほんじんですか",
+      "seconds": 1.85,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l55-p05.mp3",
+      "speaker": "kana",
+      "text": "いいえ、 アメリカじんです",
+      "reading": "いいえ、アメリカ人です",
+      "seconds": 2.23,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l56-p01.mp3",
+      "speaker": "kana",
+      "text": "これは わたしの かさです",
+      "reading": "これは私の傘です",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l56-p02.mp3",
+      "speaker": "kana",
+      "text": "この かさは わたしのです",
+      "reading": "この傘は私のです",
+      "seconds": 1.77,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l56-p03.mp3",
+      "speaker": "kana",
+      "text": "それは なんですか",
+      "reading": "それはなんですか",
+      "seconds": 1.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l56-p04.mp3",
+      "speaker": "kana",
+      "text": "あの ひとは だれですか",
+      "reading": "あの人は誰ですか",
+      "seconds": 1.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l56-p05.mp3",
+      "speaker": "kana",
+      "text": "その ほんは おもしろいですか",
+      "reading": "その本は面白いですか",
+      "seconds": 1.95,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l57-p01.mp3",
+      "speaker": "kana",
+      "text": "これは だれの かばんですか",
+      "reading": "これは誰の鞄ですか",
+      "seconds": 1.8,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l57-p02.mp3",
+      "speaker": "kana",
+      "text": "ケンさんの かばんです",
+      "reading": "ケンさんの鞄です",
+      "seconds": 1.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l57-p03.mp3",
+      "speaker": "kana",
+      "text": "わたしのじゃないです",
+      "reading": "私のじゃないです",
+      "seconds": 1.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l57-p04.mp3",
+      "speaker": "kana",
+      "text": "それは ともだちの でんわです",
+      "reading": "それは友達の電話です",
+      "seconds": 1.89,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l57-p05.mp3",
+      "speaker": "kana",
+      "text": "にほんごの ほんです",
+      "reading": "日本語の本です",
+      "seconds": 1.25,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l58-p01.mp3",
+      "speaker": "kana",
+      "text": "パンを たべます",
+      "reading": "パンを食べます",
+      "seconds": 1.0,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l58-p02.mp3",
+      "speaker": "kana",
+      "text": "おちゃを のみます",
+      "reading": "お茶を飲みます",
+      "seconds": 1.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l58-p03.mp3",
+      "speaker": "kana",
+      "text": "しんぶんを よみます",
+      "reading": "新聞を読みます",
+      "seconds": 1.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l58-p04.mp3",
+      "speaker": "kana",
+      "text": "おんがくを ききます",
+      "reading": "音楽を聞きます",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l58-p05.mp3",
+      "speaker": "kana",
+      "text": "まいばん なにを しますか",
+      "reading": "毎晩何をしますか",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l59-p01.mp3",
+      "speaker": "kana",
+      "text": "きのう えいがを みました",
+      "reading": "昨日映画を見ました",
+      "seconds": 1.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l59-p02.mp3",
+      "speaker": "kana",
+      "text": "あさごはんを たべませんでした",
+      "reading": "朝ご飯を食べませんでした",
+      "seconds": 1.91,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l59-p03.mp3",
+      "speaker": "kana",
+      "text": "おさけを のみません",
+      "reading": "お酒を飲みません",
+      "seconds": 1.28,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l59-p04.mp3",
+      "speaker": "kana",
+      "text": "もう しゅくだいを しましたか",
+      "reading": "もう宿題をしましたか",
+      "seconds": 1.72,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l59-p05.mp3",
+      "speaker": "kana",
+      "text": "いいえ、 まだです",
+      "reading": "いいえ、まだです",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l60-p01.mp3",
+      "speaker": "kana",
+      "text": "しちじに おきます",
+      "reading": "七時に起きます",
+      "seconds": 1.22,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l60-p02.mp3",
+      "speaker": "kana",
+      "text": "がっこうへ いきます",
+      "reading": "学校へ行きます",
+      "seconds": 1.23,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l60-p03.mp3",
+      "speaker": "kana",
+      "text": "くじに いえに かえります",
+      "reading": "九時に家に帰ります",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l60-p04.mp3",
+      "speaker": "kana",
+      "text": "げつようびに かいぎが あります",
+      "reading": "月曜日に会議があります",
+      "seconds": 1.93,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l60-p05.mp3",
+      "speaker": "kana",
+      "text": "あした どこへ いきますか",
+      "reading": "明日どこへ行きますか",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l61-p01.mp3",
+      "speaker": "kana",
+      "text": "としょかんで べんきょうします",
+      "reading": "図書館で勉強します",
+      "seconds": 1.65,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l61-p02.mp3",
+      "speaker": "kana",
+      "text": "バスで いきます",
+      "reading": "バスで行きます",
+      "seconds": 1.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l61-p03.mp3",
+      "speaker": "kana",
+      "text": "はしで たべます",
+      "reading": "箸で食べます",
+      "seconds": 1.13,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l61-p04.mp3",
+      "speaker": "kana",
+      "text": "えきまで あるいて いきます",
+      "reading": "駅まで歩いて行きます",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l61-p05.mp3",
+      "speaker": "kana",
+      "text": "どこで かいましたか",
+      "reading": "どこで買いましたか",
+      "seconds": 1.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l62-p01.mp3",
+      "speaker": "kana",
+      "text": "わたしも がくせいです",
+      "reading": "私も学生です",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l62-p02.mp3",
+      "speaker": "kana",
+      "text": "パンと たまごを かいました",
+      "reading": "パンと卵を買いました",
+      "seconds": 1.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l62-p03.mp3",
+      "speaker": "kana",
+      "text": "パンや くだものを かいました",
+      "reading": "パンや果物を買いました",
+      "seconds": 1.84,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l62-p04.mp3",
+      "speaker": "kana",
+      "text": "コーヒーも ください",
+      "reading": "コーヒーも下さい",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l62-p05.mp3",
+      "speaker": "kana",
+      "text": "ともだちと いきました",
+      "reading": "友達と行きました",
+      "seconds": 1.42,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l63-p01.mp3",
+      "speaker": "kana",
+      "text": "つくえの うえに ほんが あります",
+      "reading": "机の上に本があります",
+      "seconds": 1.75,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l63-p02.mp3",
+      "speaker": "kana",
+      "text": "へやに ねこが います",
+      "reading": "部屋に猫がいます",
+      "seconds": 1.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l63-p03.mp3",
+      "speaker": "kana",
+      "text": "まどが ふたつ あります",
+      "reading": "窓が二つあります",
+      "seconds": 1.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l63-p04.mp3",
+      "speaker": "kana",
+      "text": "だれも いません",
+      "reading": "誰もいません",
+      "seconds": 0.98,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l63-p05.mp3",
+      "speaker": "kana",
+      "text": "かぎは どこに ありますか",
+      "reading": "鍵はどこにありますか",
+      "seconds": 1.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l64-p01.mp3",
+      "speaker": "kana",
+      "text": "この みせは たかいです",
+      "reading": "この店は高いです",
+      "seconds": 1.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l64-p02.mp3",
+      "speaker": "kana",
+      "text": "きのうは たかくなかったです",
+      "reading": "昨日は高くなかったです",
+      "seconds": 1.83,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l64-p03.mp3",
+      "speaker": "kana",
+      "text": "やすくないです",
+      "reading": "安くないです",
+      "seconds": 0.96,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l64-p04.mp3",
+      "speaker": "kana",
+      "text": "ホテルは たかかったです",
+      "reading": "ホテルは高かったです",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l64-p05.mp3",
+      "speaker": "kana",
+      "text": "あたらしい かばんを かいました",
+      "reading": "新しい鞄を買いました",
+      "seconds": 1.97,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l65-p01.mp3",
+      "speaker": "kana",
+      "text": "この まちは しずかです",
+      "reading": "この町は静かです",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l65-p02.mp3",
+      "speaker": "kana",
+      "text": "きれいな こうえんが あります",
+      "reading": "きれいな公園があります",
+      "seconds": 1.69,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l65-p03.mp3",
+      "speaker": "kana",
+      "text": "えきまえは にぎやかです",
+      "reading": "駅前はにぎやかです",
+      "seconds": 1.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l65-p04.mp3",
+      "speaker": "kana",
+      "text": "あまり べんりじゃないです",
+      "reading": "あまり便利じゃないです",
+      "seconds": 1.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l65-p05.mp3",
+      "speaker": "kana",
+      "text": "むかしは しずかでした",
+      "reading": "昔は静かでした",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l66-p01.mp3",
+      "speaker": "kana",
+      "text": "ねこが すきです",
+      "reading": "猫が好きです",
+      "seconds": 1.08,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l66-p02.mp3",
+      "speaker": "kana",
+      "text": "あたらしい くつが ほしいです",
+      "reading": "新しい靴が欲しいです",
+      "seconds": 1.86,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l66-p03.mp3",
+      "speaker": "kana",
+      "text": "にほんごが すこし わかります",
+      "reading": "日本語が少し分かります",
+      "seconds": 1.92,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l66-p04.mp3",
+      "speaker": "kana",
+      "text": "なにが ほしいですか",
+      "reading": "何が欲しいですか",
+      "seconds": 1.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l66-p05.mp3",
+      "speaker": "kana",
+      "text": "からい ものは すきじゃないです",
+      "reading": "からいものは好きじゃないです",
+      "seconds": 1.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l67-p01.mp3",
+      "speaker": "kana",
+      "text": "うみに いきたいです",
+      "reading": "海に行きたいです",
+      "seconds": 1.21,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l67-p02.mp3",
+      "speaker": "kana",
+      "text": "すしを たべたいです",
+      "reading": "寿司を食べたいです",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l67-p03.mp3",
+      "speaker": "kana",
+      "text": "しゅうまつ なにを したいですか",
+      "reading": "週末何をしたいですか",
+      "seconds": 1.89,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l67-p04.mp3",
+      "speaker": "kana",
+      "text": "いえで ゆっくり したいです",
+      "reading": "家でゆっくりしたいです",
+      "seconds": 1.51,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l67-p05.mp3",
+      "speaker": "kana",
+      "text": "きょうは でかけたくないです",
+      "reading": "今日は出かけたくないです",
+      "seconds": 1.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l68-p01.mp3",
+      "speaker": "kana",
+      "text": "いっしょに ばんごはんを たべませんか",
+      "reading": "一緒に晩ご飯を食べませんか",
+      "seconds": 2.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l68-p02.mp3",
+      "speaker": "kana",
+      "text": "いいですね。 いきましょう",
+      "reading": "いいですね。行きましょう",
+      "seconds": 2.14,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l68-p03.mp3",
+      "speaker": "kana",
+      "text": "えいがを みませんか",
+      "reading": "映画を見ませんか",
+      "seconds": 1.4,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l68-p04.mp3",
+      "speaker": "kana",
+      "text": "えきで あいましょう",
+      "reading": "駅で会いましょう",
+      "seconds": 1.16,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l68-p05.mp3",
+      "speaker": "kana",
+      "text": "すみません、 ちょっと…",
+      "reading": "すみません、ちょっと。",
+      "seconds": 1.99,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l69-p01.mp3",
+      "speaker": "kana",
+      "text": "たべて ください",
+      "reading": "食べて下さい",
+      "seconds": 1.14,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l69-p02.mp3",
+      "speaker": "kana",
+      "text": "まって ください",
+      "reading": "待って下さい",
+      "seconds": 1.12,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l69-p03.mp3",
+      "speaker": "kana",
+      "text": "よんで ください",
+      "reading": "読んで下さい",
+      "seconds": 1.1,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l69-p04.mp3",
+      "speaker": "kana",
+      "text": "かいて ください",
+      "reading": "書いて下さい",
+      "seconds": 1.1,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l69-p05.mp3",
+      "speaker": "kana",
+      "text": "いって ください",
+      "reading": "行って下さい",
+      "seconds": 1.1,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l70-p01.mp3",
+      "speaker": "kana",
+      "text": "ゆっくり はなして ください",
+      "reading": "ゆっくり話して下さい",
+      "seconds": 1.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l70-p02.mp3",
+      "speaker": "kana",
+      "text": "いま ごはんを たべています",
+      "reading": "今ご飯を食べています",
+      "seconds": 1.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l70-p03.mp3",
+      "speaker": "kana",
+      "text": "ここに なまえを かいて ください",
+      "reading": "ここに名前を書いて下さい",
+      "seconds": 2.11,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l70-p04.mp3",
+      "speaker": "kana",
+      "text": "なにを していますか",
+      "reading": "何をしていますか",
+      "seconds": 1.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l70-p05.mp3",
+      "speaker": "kana",
+      "text": "あめが ふっています",
+      "reading": "雨が降っています",
+      "seconds": 1.25,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l71-p01.mp3",
+      "speaker": "kana",
+      "text": "いそがしいですから、 いきません",
+      "reading": "忙しいですから、行きません",
+      "seconds": 2.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l71-p02.mp3",
+      "speaker": "kana",
+      "text": "やすいですから、 これを かいます",
+      "reading": "安いですから、これを買います",
+      "seconds": 2.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l71-p03.mp3",
+      "speaker": "kana",
+      "text": "どうしてですか",
+      "reading": "どうしてですか",
+      "seconds": 1.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l71-p04.mp3",
+      "speaker": "kana",
+      "text": "つかれましたから、 やすみます",
+      "reading": "疲れましたから、休みます",
+      "seconds": 2.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l71-p05.mp3",
+      "speaker": "kana",
+      "text": "あめですから、 タクシーで いきましょう",
+      "reading": "雨ですから、タクシーで行きましょう",
+      "seconds": 2.92,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p01.mp3",
+      "speaker": "kana",
+      "text": "がっこうで べんきょうします",
+      "reading": "学校で勉強します",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p02.mp3",
+      "speaker": "kana",
+      "text": "ねこが います",
+      "reading": "猫がいます",
+      "seconds": 0.92,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p03.mp3",
+      "speaker": "kana",
+      "text": "きのう ほんを よみました",
+      "reading": "昨日本を読みました",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p04.mp3",
+      "speaker": "kana",
+      "text": "たかかったです",
+      "reading": "高かったです",
+      "seconds": 1.06,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p05.mp3",
+      "speaker": "kana",
+      "text": "しずかな まちが すきです",
+      "reading": "静かな町が好きです",
+      "seconds": 1.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l72-p06.mp3",
+      "speaker": "kana",
+      "text": "つかれましたから、 いえに かえりたいです",
+      "reading": "疲れましたから、家に帰りたいです",
+      "seconds": 3.08,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p01.mp3",
+      "speaker": "kana",
+      "text": "水を 二本 ください",
+      "reading": "水を二本ください",
+      "seconds": 1.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p02.mp3",
+      "speaker": "kana",
+      "text": "おにぎりを 三つ ください",
+      "reading": "おにぎりを三つください",
+      "seconds": 1.72,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p03.mp3",
+      "speaker": "kana",
+      "text": "全部で 五百円です",
+      "reading": "全部で五百円です",
+      "seconds": 1.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p04.mp3",
+      "speaker": "kana",
+      "text": "千円で お願いします",
+      "reading": "千円でお願いします",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p05.mp3",
+      "speaker": "kana",
+      "text": "八百九十円です",
+      "reading": "八百九十円です",
+      "seconds": 1.61,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l73-p06.mp3",
+      "speaker": "kana",
+      "text": "袋は 要りますか",
+      "reading": "袋は要りますか",
+      "seconds": 1.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p01.mp3",
+      "speaker": "kana",
+      "text": "何を 食べますか",
+      "reading": "何を食べますか",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p02.mp3",
+      "speaker": "kana",
+      "text": "お茶を 飲みます",
+      "reading": "お茶を飲みます",
+      "seconds": 1.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p03.mp3",
+      "speaker": "kana",
+      "text": "食べ物は 何が ありますか",
+      "reading": "食べ物は何がありますか",
+      "seconds": 1.87,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p04.mp3",
+      "speaker": "kana",
+      "text": "飲み物は 水で いいです",
+      "reading": "飲み物は水でいいです",
+      "seconds": 1.7,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p05.mp3",
+      "speaker": "kana",
+      "text": "全部で いくらですか",
+      "reading": "全部でいくらですか",
+      "seconds": 1.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l74-p06.mp3",
+      "speaker": "kana",
+      "text": "もう 食べました",
+      "reading": "もう食べました",
+      "seconds": 1.06,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p01.mp3",
+      "speaker": "kana",
+      "text": "今 何時ですか",
+      "reading": "今何時ですか",
+      "seconds": 1.26,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p02.mp3",
+      "speaker": "kana",
+      "text": "次の 電車は 九時 十分です",
+      "reading": "次の電車は九時十分です",
+      "seconds": 2.16,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p03.mp3",
+      "speaker": "kana",
+      "text": "月曜日に 行きます",
+      "reading": "月曜日に行きます",
+      "seconds": 1.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p04.mp3",
+      "speaker": "kana",
+      "text": "土曜日と 日曜日は 休みです",
+      "reading": "土曜日と日曜日は休みです",
+      "seconds": 2.22,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p05.mp3",
+      "speaker": "kana",
+      "text": "東京まで 何分ですか",
+      "reading": "東京まで何分ですか",
+      "seconds": 1.83,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l75-p06.mp3",
+      "speaker": "kana",
+      "text": "今年 日本に 行きます",
+      "reading": "今年日本に行きます",
+      "seconds": 1.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p01.mp3",
+      "speaker": "kana",
+      "text": "こちらは 友だちの ケンさんです",
+      "reading": "こちらは友だちのケンさんです",
+      "seconds": 2.17,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p02.mp3",
+      "speaker": "kana",
+      "text": "父と 母です",
+      "reading": "父と母です",
+      "seconds": 1.1,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p03.mp3",
+      "speaker": "kana",
+      "text": "家族は 四人です",
+      "reading": "家族は四人です",
+      "seconds": 1.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p04.mp3",
+      "speaker": "kana",
+      "text": "あの 女の 人は だれですか",
+      "reading": "あの女の人はだれですか",
+      "seconds": 1.98,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p05.mp3",
+      "speaker": "kana",
+      "text": "男の 子が 二人 います",
+      "reading": "男の子が二人います",
+      "seconds": 1.72,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l76-p06.mp3",
+      "speaker": "kana",
+      "text": "お母さんは お元気ですか",
+      "reading": "お母さんはお元気ですか",
+      "seconds": 1.83,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p01.mp3",
+      "speaker": "kana",
+      "text": "いっしょに 行きませんか",
+      "reading": "いっしょに行きませんか",
+      "seconds": 1.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p02.mp3",
+      "speaker": "kana",
+      "text": "友だちが うちに 来ます",
+      "reading": "友だちがうちに来ます",
+      "seconds": 1.7,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p03.mp3",
+      "speaker": "kana",
+      "text": "駅の 中で 待っています",
+      "reading": "駅の中で待っています",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p04.mp3",
+      "speaker": "kana",
+      "text": "外に 出て ください",
+      "reading": "外に出てください",
+      "seconds": 1.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p05.mp3",
+      "speaker": "kana",
+      "text": "上の 階に あります",
+      "reading": "上の階にあります",
+      "seconds": 1.42,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l77-p06.mp3",
+      "speaker": "kana",
+      "text": "階段の 下に います",
+      "reading": "階段の下にいます",
+      "seconds": 1.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p01.mp3",
+      "speaker": "kana",
+      "text": "日本の 映画を 見ます",
+      "reading": "日本の映画を見ます",
+      "seconds": 1.45,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p02.mp3",
+      "speaker": "kana",
+      "text": "毎日 音楽を 聞きます",
+      "reading": "毎日音楽を聞きます",
+      "seconds": 1.81,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p03.mp3",
+      "speaker": "kana",
+      "text": "先生と 話しました",
+      "reading": "先生と話しました",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p04.mp3",
+      "speaker": "kana",
+      "text": "大学で 何を 学びましたか",
+      "reading": "大学で何を学びましたか",
+      "seconds": 2.2,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p05.mp3",
+      "speaker": "kana",
+      "text": "学生の とき、 テニスを しました",
+      "reading": "学生のとき、テニスをしました",
+      "seconds": 2.78,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l78-p06.mp3",
+      "speaker": "kana",
+      "text": "もう一度 聞いて ください",
+      "reading": "もう一度聞いてください",
+      "seconds": 1.8,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p01.mp3",
+      "speaker": "kana",
+      "text": "もう少し 大きいのは ありますか",
+      "reading": "もう少し大きいのはありますか",
+      "seconds": 2.19,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p02.mp3",
+      "speaker": "kana",
+      "text": "小さい サイズを ください",
+      "reading": "小さいサイズをください",
+      "seconds": 1.77,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p03.mp3",
+      "speaker": "kana",
+      "text": "これは ちょっと 高いです",
+      "reading": "これはちょっと高いです",
+      "seconds": 1.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p04.mp3",
+      "speaker": "kana",
+      "text": "もっと 安いのは ありますか",
+      "reading": "もっと安いのはありますか",
+      "seconds": 1.87,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p05.mp3",
+      "speaker": "kana",
+      "text": "新しいのは どれですか",
+      "reading": "新しいのはどれですか",
+      "seconds": 1.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l79-p06.mp3",
+      "speaker": "kana",
+      "text": "大学の 近くに 安い 店が あります",
+      "reading": "大学の近くに安い店があります",
+      "seconds": 2.85,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l80-p01.mp3",
+      "speaker": "kana",
+      "text": "まいあさ ろくじに おきます",
+      "reading": "毎朝六時に起きます",
+      "seconds": 1.66,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l80-p02.mp3",
+      "speaker": "kana",
+      "text": "シャワーを あびます",
+      "reading": "シャワーを浴びます",
+      "seconds": 1.14,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l80-p03.mp3",
+      "speaker": "kana",
+      "text": "はちじに いえを でます",
+      "reading": "八時に家を出ます",
+      "seconds": 1.41,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l80-p04.mp3",
+      "speaker": "kana",
+      "text": "よる じゅういちじに ねます",
+      "reading": "夜十一時に寝ます",
+      "seconds": 1.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l80-p05.mp3",
+      "speaker": "kana",
+      "text": "まいにち なんじに おきますか",
+      "reading": "毎日何時に起きますか",
+      "seconds": 1.91,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l81-p01.mp3",
+      "speaker": "kana",
+      "text": "たんじょうびは いつですか",
+      "reading": "誕生日はいつですか",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l81-p02.mp3",
+      "speaker": "kana",
+      "text": "しがつ ついたちです",
+      "reading": "四月一日です",
+      "seconds": 1.49,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l81-p03.mp3",
+      "speaker": "kana",
+      "text": "くがつ はつかです",
+      "reading": "九月二十日です",
+      "seconds": 1.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l81-p04.mp3",
+      "speaker": "kana",
+      "text": "きょうは なんにちですか",
+      "reading": "今日は何日ですか",
+      "seconds": 1.52,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l81-p05.mp3",
+      "speaker": "kana",
+      "text": "コンサートは いつかです",
+      "reading": "コンサートは五日です",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l82-p01.mp3",
+      "speaker": "kana",
+      "text": "かみを じゅうまい ください",
+      "reading": "紙を十枚ください",
+      "seconds": 1.59,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l82-p02.mp3",
+      "speaker": "kana",
+      "text": "ペンを さんぼん ください",
+      "reading": "ペンを三本ください",
+      "seconds": 1.56,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l82-p03.mp3",
+      "speaker": "kana",
+      "text": "がくせいが よにん います",
+      "reading": "学生が四人います",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l82-p04.mp3",
+      "speaker": "kana",
+      "text": "ノートを にさつ かいました",
+      "reading": "ノートを二冊買いました",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l82-p05.mp3",
+      "speaker": "kana",
+      "text": "ぜんぶで いくつ ありますか",
+      "reading": "全部でいくつありますか",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l83-p01.mp3",
+      "speaker": "kana",
+      "text": "よく うんどうしますか",
+      "reading": "よく運動しますか",
+      "seconds": 1.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l83-p02.mp3",
+      "speaker": "kana",
+      "text": "しゅうに にかい はしります",
+      "reading": "週に二回走ります",
+      "seconds": 1.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l83-p03.mp3",
+      "speaker": "kana",
+      "text": "ときどき およぎます",
+      "reading": "時々泳ぎます",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l83-p04.mp3",
+      "speaker": "kana",
+      "text": "あまり ジムに いきません",
+      "reading": "あまりジムに行きません",
+      "seconds": 1.58,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l83-p05.mp3",
+      "speaker": "kana",
+      "text": "ぜんぜん うんどうしません",
+      "reading": "全然運動しません",
+      "seconds": 1.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l84-p01.mp3",
+      "speaker": "kana",
+      "text": "なんじに あきますか",
+      "reading": "何時にあきますか",
+      "seconds": 1.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l84-p02.mp3",
+      "speaker": "kana",
+      "text": "ごご はちじに しまります",
+      "reading": "午後八時に閉まります",
+      "seconds": 1.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l84-p03.mp3",
+      "speaker": "kana",
+      "text": "くじから ごじまでです",
+      "reading": "九時から五時までです",
+      "seconds": 1.44,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l84-p04.mp3",
+      "speaker": "kana",
+      "text": "すいようびは やすみです",
+      "reading": "水曜日は休みです",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l84-p05.mp3",
+      "speaker": "kana",
+      "text": "ひるやすみは なんじからですか",
+      "reading": "昼休みは何時からですか",
+      "seconds": 2.01,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l85-p01.mp3",
+      "speaker": "kana",
+      "text": "この バスは えきに いきますか",
+      "reading": "このバスは駅に行きますか",
+      "seconds": 2.0,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l85-p02.mp3",
+      "speaker": "kana",
+      "text": "どこで おりますか",
+      "reading": "どこで降りますか",
+      "seconds": 1.22,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l85-p03.mp3",
+      "speaker": "kana",
+      "text": "みっつめで おりて ください",
+      "reading": "みっつめで降りてください",
+      "seconds": 1.73,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l85-p04.mp3",
+      "speaker": "kana",
+      "text": "さくらまちで おりますね",
+      "reading": "桜町で降りますね",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l85-p05.mp3",
+      "speaker": "kana",
+      "text": "つぎの バスは なんぷんに きますか",
+      "reading": "次のバスは何分に来ますか",
+      "seconds": 2.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l86-p01.mp3",
+      "speaker": "kana",
+      "text": "まっすぐ いって ください",
+      "reading": "まっすぐ行ってください",
+      "seconds": 1.57,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l86-p02.mp3",
+      "speaker": "kana",
+      "text": "つぎの かどを みぎに まがって ください",
+      "reading": "次の角を右に曲がってください",
+      "seconds": 2.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l86-p03.mp3",
+      "speaker": "kana",
+      "text": "ぎんこうの となりに あります",
+      "reading": "銀行の隣にあります",
+      "seconds": 1.77,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l86-p04.mp3",
+      "speaker": "kana",
+      "text": "はしを わたって ください",
+      "reading": "橋を渡ってください",
+      "seconds": 1.68,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l86-p05.mp3",
+      "speaker": "kana",
+      "text": "ひだりがわに みえます",
+      "reading": "左側に見えます",
+      "seconds": 1.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l87-p01.mp3",
+      "speaker": "kana",
+      "text": "きょうは さむいですね",
+      "reading": "今日は寒いですね",
+      "seconds": 1.42,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l87-p02.mp3",
+      "speaker": "kana",
+      "text": "あしたは ゆきが ふるでしょう",
+      "reading": "明日は雪が降るでしょう",
+      "seconds": 1.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l87-p03.mp3",
+      "speaker": "kana",
+      "text": "コートを きた ほうが いいです",
+      "reading": "コートを着た方がいいです",
+      "seconds": 1.74,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l87-p04.mp3",
+      "speaker": "kana",
+      "text": "かさを もって いって ください",
+      "reading": "傘を持って行ってください",
+      "seconds": 1.82,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l87-p05.mp3",
+      "speaker": "kana",
+      "text": "ごごから はれます",
+      "reading": "午後から晴れます",
+      "seconds": 1.2,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l88-p01.mp3",
+      "speaker": "kana",
+      "text": "この アパートの ほうが ひろいです",
+      "reading": "このアパートの方が広いです",
+      "seconds": 2.08,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l88-p02.mp3",
+      "speaker": "kana",
+      "text": "えきから ちかい ほうが いいです",
+      "reading": "駅から近い方がいいです",
+      "seconds": 1.88,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l88-p03.mp3",
+      "speaker": "kana",
+      "text": "やちんは あちらより やすいです",
+      "reading": "家賃はあちらより安いです",
+      "seconds": 1.92,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l88-p04.mp3",
+      "speaker": "kana",
+      "text": "どちらの ほうが しずかですか",
+      "reading": "どちらの方が静かですか",
+      "seconds": 1.97,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l88-p05.mp3",
+      "speaker": "kana",
+      "text": "どちらも いいです",
+      "reading": "どちらもいいです",
+      "seconds": 1.11,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l89-p01.mp3",
+      "speaker": "kana",
+      "text": "なつが いちばん すきです",
+      "reading": "夏が一番好きです",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l89-p02.mp3",
+      "speaker": "kana",
+      "text": "たべものの なかで なにが いちばん すきですか",
+      "reading": "食べ物の中で何が一番好きですか",
+      "seconds": 2.82,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l89-p03.mp3",
+      "speaker": "kana",
+      "text": "ラーメンが いちばん おいしいです",
+      "reading": "ラーメンが一番おいしいです",
+      "seconds": 1.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l89-p04.mp3",
+      "speaker": "kana",
+      "text": "やすくて おいしいですから",
+      "reading": "安くておいしいですから",
+      "seconds": 1.67,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l89-p05.mp3",
+      "speaker": "kana",
+      "text": "この みっつの なかで どれが いいですか",
+      "reading": "この三つの中でどれがいいですか",
+      "seconds": 2.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l90-p01.mp3",
+      "speaker": "kana",
+      "text": "わたしの まちには うみが あります",
+      "reading": "私の町には海があります",
+      "seconds": 2.17,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l90-p02.mp3",
+      "speaker": "kana",
+      "text": "うみは とても きれいです",
+      "reading": "海はとてもきれいです",
+      "seconds": 1.6,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l90-p03.mp3",
+      "speaker": "kana",
+      "text": "さかなが おいしくて やすいです",
+      "reading": "魚がおいしくて安いです",
+      "seconds": 1.95,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l90-p04.mp3",
+      "speaker": "kana",
+      "text": "あさ いった ほうが いいです",
+      "reading": "朝行った方がいいです",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l90-p05.mp3",
+      "speaker": "kana",
+      "text": "ぜひ きて ください",
+      "reading": "是非来てください",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l91-p01.mp3",
+      "speaker": "kana",
+      "text": "まいにち ほんを よむ",
+      "reading": "毎日本を読む",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l91-p02.mp3",
+      "speaker": "kana",
+      "text": "あさ コーヒーを のむ",
+      "reading": "朝コーヒーを飲む",
+      "seconds": 1.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l91-p03.mp3",
+      "speaker": "kana",
+      "text": "しちじに ごはんを たべる",
+      "reading": "七時にご飯を食べる",
+      "seconds": 1.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l91-p04.mp3",
+      "speaker": "kana",
+      "text": "ともだちに あう",
+      "reading": "友達に会う",
+      "seconds": 1.06,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l91-p05.mp3",
+      "speaker": "kana",
+      "text": "よる べんきょうする",
+      "reading": "夜勉強する",
+      "seconds": 1.17,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l92-p01.mp3",
+      "speaker": "kana",
+      "text": "テレビは みない",
+      "reading": "テレビは見ない",
+      "seconds": 1.05,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l92-p02.mp3",
+      "speaker": "kana",
+      "text": "おさけは のまない",
+      "reading": "お酒は飲まない",
+      "seconds": 1.19,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l92-p03.mp3",
+      "speaker": "kana",
+      "text": "あしたは いかない",
+      "reading": "明日は行かない",
+      "seconds": 1.11,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l92-p04.mp3",
+      "speaker": "kana",
+      "text": "ぜんぜん わからない",
+      "reading": "全然分からない",
+      "seconds": 1.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l92-p05.mp3",
+      "speaker": "kana",
+      "text": "きょうは なにも しない",
+      "reading": "今日は何もしない",
+      "seconds": 1.36,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l93-p01.mp3",
+      "speaker": "kana",
+      "text": "きのう かまくらに いった",
+      "reading": "昨日鎌倉に行った",
+      "seconds": 1.58,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l93-p02.mp3",
+      "speaker": "kana",
+      "text": "おおきな だいぶつを みた",
+      "reading": "大きな大仏を見た",
+      "seconds": 1.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l93-p03.mp3",
+      "speaker": "kana",
+      "text": "うみで しゃしんを とった",
+      "reading": "海で写真を撮った",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l93-p04.mp3",
+      "speaker": "kana",
+      "text": "ひるに そばを たべた",
+      "reading": "昼にそばを食べた",
+      "seconds": 1.4,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l93-p05.mp3",
+      "speaker": "kana",
+      "text": "とても たのしかった",
+      "reading": "とても楽しかった",
+      "seconds": 1.38,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l94-p01.mp3",
+      "speaker": "kana",
+      "text": "きょう なに する？",
+      "reading": "今日何する？",
+      "seconds": 0.96,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l94-p02.mp3",
+      "speaker": "kana",
+      "text": "きょう なにを しますか",
+      "reading": "今日何をしますか",
+      "seconds": 1.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l94-p03.mp3",
+      "speaker": "kana",
+      "text": "もう たべた？",
+      "reading": "もう食べた？",
+      "seconds": 0.85,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l94-p04.mp3",
+      "speaker": "kana",
+      "text": "うん、 たべた",
+      "reading": "うん、食べた",
+      "seconds": 1.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l94-p05.mp3",
+      "speaker": "kana",
+      "text": "もう たべましたか",
+      "reading": "もう食べましたか",
+      "seconds": 1.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l95-p01.mp3",
+      "speaker": "kana",
+      "text": "たまごを わって、 まぜます",
+      "reading": "卵を割って、混ぜます",
+      "seconds": 2.25,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l95-p02.mp3",
+      "speaker": "kana",
+      "text": "やさいを あらって、 きります",
+      "reading": "野菜を洗って、切ります",
+      "seconds": 2.3,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l95-p03.mp3",
+      "speaker": "kana",
+      "text": "フライパンで さんぷん やきます",
+      "reading": "フライパンで三分焼きます",
+      "seconds": 1.87,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l95-p04.mp3",
+      "speaker": "kana",
+      "text": "さいごに しおを いれます",
+      "reading": "最後に塩を入れます",
+      "seconds": 1.5,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l95-p05.mp3",
+      "speaker": "kana",
+      "text": "つくってから、 すぐ たべて ください",
+      "reading": "作ってから、すぐ食べてください",
+      "seconds": 3.01,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l96-p01.mp3",
+      "speaker": "kana",
+      "text": "ほんを よんだり、 おんがくを きいたり します",
+      "reading": "本を読んだり、音楽を聞いたりします",
+      "seconds": 3.13,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l96-p02.mp3",
+      "speaker": "kana",
+      "text": "かいものを したり、 えいがを みたり しました",
+      "reading": "買い物をしたり、映画を見たりしました",
+      "seconds": 3.18,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l96-p03.mp3",
+      "speaker": "kana",
+      "text": "しゅうまつは なにを しましたか",
+      "reading": "週末は何をしましたか",
+      "seconds": 2.01,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l96-p04.mp3",
+      "speaker": "kana",
+      "text": "そうじを したり しました",
+      "reading": "掃除をしたりしました",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l96-p05.mp3",
+      "speaker": "kana",
+      "text": "あめが ふったり やんだりしています",
+      "reading": "雨が降ったりやんだりしています",
+      "seconds": 2.12,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l97-p01.mp3",
+      "speaker": "kana",
+      "text": "にほんに いった ことが ありますか",
+      "reading": "日本に行ったことがありますか",
+      "seconds": 2.09,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l97-p02.mp3",
+      "speaker": "kana",
+      "text": "はい、 いちど あります",
+      "reading": "はい、一度あります",
+      "seconds": 2.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l97-p03.mp3",
+      "speaker": "kana",
+      "text": "なっとうを たべた ことが ありません",
+      "reading": "納豆を食べたことがありません",
+      "seconds": 2.19,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l97-p04.mp3",
+      "speaker": "kana",
+      "text": "ふじさんに のぼった ことが あります",
+      "reading": "富士山に登ったことがあります",
+      "seconds": 2.2,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l97-p05.mp3",
+      "speaker": "kana",
+      "text": "どうでしたか",
+      "reading": "どうでしたか",
+      "seconds": 1.0,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l98-p01.mp3",
+      "speaker": "kana",
+      "text": "しゃしんを とっても いいですか",
+      "reading": "写真を撮ってもいいですか",
+      "seconds": 1.91,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l98-p02.mp3",
+      "speaker": "kana",
+      "text": "ここに すわっても いいですか",
+      "reading": "ここに座ってもいいですか",
+      "seconds": 1.93,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l98-p03.mp3",
+      "speaker": "kana",
+      "text": "はい、 どうぞ",
+      "reading": "はい、どうぞ",
+      "seconds": 1.58,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l98-p04.mp3",
+      "speaker": "kana",
+      "text": "すみません、 ここは ちょっと…",
+      "reading": "すみません、ここはちょっと。",
+      "seconds": 2.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l98-p05.mp3",
+      "speaker": "kana",
+      "text": "しちゃくしても いいですか",
+      "reading": "試着してもいいですか",
+      "seconds": 1.71,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l99-p01.mp3",
+      "speaker": "kana",
+      "text": "ここで たばこを すっては いけません",
+      "reading": "ここでたばこを吸ってはいけません",
+      "seconds": 2.31,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l99-p02.mp3",
+      "speaker": "kana",
+      "text": "ここに くるまを とめては いけません",
+      "reading": "ここに車を止めてはいけません",
+      "seconds": 2.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l99-p03.mp3",
+      "speaker": "kana",
+      "text": "はいっては いけません",
+      "reading": "入ってはいけません",
+      "seconds": 1.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l99-p04.mp3",
+      "speaker": "kana",
+      "text": "しゃしんは だめです",
+      "reading": "写真はだめです",
+      "seconds": 1.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l99-p05.mp3",
+      "speaker": "kana",
+      "text": "くつを ぬいで ください",
+      "reading": "靴を脱いでください",
+      "seconds": 1.43,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l100-p01.mp3",
+      "speaker": "kana",
+      "text": "ここで しゃしんを とらないで ください",
+      "reading": "ここで写真を撮らないでください",
+      "seconds": 2.27,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l100-p02.mp3",
+      "speaker": "kana",
+      "text": "しんぱいしないで ください",
+      "reading": "心配しないでください",
+      "seconds": 1.76,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l100-p03.mp3",
+      "speaker": "kana",
+      "text": "わすれないで ください",
+      "reading": "忘れないでください",
+      "seconds": 1.46,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l100-p04.mp3",
+      "speaker": "kana",
+      "text": "まだ たべないで ください",
+      "reading": "まだ食べないでください",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l100-p05.mp3",
+      "speaker": "kana",
+      "text": "むりを しないで ください",
+      "reading": "無理をしないでください",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l101-p01.mp3",
+      "speaker": "kana",
+      "text": "ピアノを ひく ことが できます",
+      "reading": "ピアノを弾くことができます",
+      "seconds": 1.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l101-p02.mp3",
+      "speaker": "kana",
+      "text": "かんじを よむ ことが できますか",
+      "reading": "漢字を読むことができますか",
+      "seconds": 2.07,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l101-p03.mp3",
+      "speaker": "kana",
+      "text": "すこし だけ できます",
+      "reading": "少しだけできます",
+      "seconds": 1.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l101-p04.mp3",
+      "speaker": "kana",
+      "text": "およぐ ことが できません",
+      "reading": "泳ぐことができません",
+      "seconds": 1.62,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l101-p05.mp3",
+      "speaker": "kana",
+      "text": "ここで よやくする ことが できます",
+      "reading": "ここで予約することができます",
+      "seconds": 2.18,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l102-p01.mp3",
+      "speaker": "kana",
+      "text": "ここで カードが つかえますか",
+      "reading": "ここでカードが使えますか",
+      "seconds": 2.04,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l102-p02.mp3",
+      "speaker": "kana",
+      "text": "えいごが はなせますか",
+      "reading": "英語が話せますか",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l102-p03.mp3",
+      "speaker": "kana",
+      "text": "きっぷは どこで かえますか",
+      "reading": "切符はどこで買えますか",
+      "seconds": 1.85,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l102-p04.mp3",
+      "speaker": "kana",
+      "text": "あした こられますか",
+      "reading": "明日来られますか",
+      "seconds": 1.35,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l102-p05.mp3",
+      "speaker": "kana",
+      "text": "ここでは たべられません",
+      "reading": "ここでは食べられません",
+      "seconds": 1.55,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l103-p01.mp3",
+      "speaker": "kana",
+      "text": "らいねん にほんに いく つもりです",
+      "reading": "来年日本に行くつもりです",
+      "seconds": 1.87,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l103-p02.mp3",
+      "speaker": "kana",
+      "text": "かいぎは さんじの よていです",
+      "reading": "会議は三時の予定です",
+      "seconds": 1.87,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l103-p03.mp3",
+      "speaker": "kana",
+      "text": "ひこうきは ごごに つく よていです",
+      "reading": "飛行機は午後に着く予定です",
+      "seconds": 2.32,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l103-p04.mp3",
+      "speaker": "kana",
+      "text": "ことしは かわない つもりです",
+      "reading": "今年は買わないつもりです",
+      "seconds": 1.89,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l103-p05.mp3",
+      "speaker": "kana",
+      "text": "なつやすみの よていは ありますか",
+      "reading": "夏休みの予定はありますか",
+      "seconds": 2.17,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l104-p01.mp3",
+      "speaker": "kana",
+      "text": "どようびに おはなみを します",
+      "reading": "土曜日にお花見をします",
+      "seconds": 1.68,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l104-p02.mp3",
+      "speaker": "kana",
+      "text": "いっしょに いきませんか",
+      "reading": "一緒に行きませんか",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l104-p03.mp3",
+      "speaker": "kana",
+      "text": "じかんは じゅういちじからです",
+      "reading": "時間は十一時からです",
+      "seconds": 1.75,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l104-p04.mp3",
+      "speaker": "kana",
+      "text": "ばしょは うえの こうえんです",
+      "reading": "場所は上野公園です",
+      "seconds": 1.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l104-p05.mp3",
+      "speaker": "kana",
+      "text": "へんじを まっています",
+      "reading": "返事を待っています",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l105-p01.mp3",
+      "speaker": "kana",
+      "text": "よろこんで いきます",
+      "reading": "喜んで行きます",
+      "seconds": 1.24,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l105-p02.mp3",
+      "speaker": "kana",
+      "text": "さそって くれて、 ありがとう",
+      "reading": "誘ってくれて、ありがとう",
+      "seconds": 2.54,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l105-p03.mp3",
+      "speaker": "kana",
+      "text": "なにを もって いきましょうか",
+      "reading": "何を持って行きましょうか",
+      "seconds": 1.79,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l105-p04.mp3",
+      "speaker": "kana",
+      "text": "のみものを もって いきます",
+      "reading": "飲み物を持って行きます",
+      "seconds": 1.6,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l105-p05.mp3",
+      "speaker": "kana",
+      "text": "たのしみに しています",
+      "reading": "楽しみにしています",
+      "seconds": 1.33,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l106-p01.mp3",
+      "speaker": "kana",
+      "text": "ざんねんですが、 いけません",
+      "reading": "残念ですが、行けません",
+      "seconds": 2.29,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l106-p02.mp3",
+      "speaker": "kana",
+      "text": "その ひは しごとが あります",
+      "reading": "その日は仕事があります",
+      "seconds": 1.8,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l106-p03.mp3",
+      "speaker": "kana",
+      "text": "らいしゅうは どうですか",
+      "reading": "来週はどうですか",
+      "seconds": 1.39,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l106-p04.mp3",
+      "speaker": "kana",
+      "text": "にちようびなら いけます",
+      "reading": "日曜日なら行けます",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l106-p05.mp3",
+      "speaker": "kana",
+      "text": "また さそって ください",
+      "reading": "また誘ってください",
+      "seconds": 1.66,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l107-p01.mp3",
+      "speaker": "kana",
+      "text": "じかんが かわりました",
+      "reading": "時間が変わりました",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l107-p02.mp3",
+      "speaker": "kana",
+      "text": "さんじじゃなくて、 よじです",
+      "reading": "三時じゃなくて、四時です",
+      "seconds": 2.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l107-p03.mp3",
+      "speaker": "kana",
+      "text": "よじに かわりましたね",
+      "reading": "四時に変わりましたね",
+      "seconds": 1.6,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l107-p04.mp3",
+      "speaker": "kana",
+      "text": "ばしょは おなじですか",
+      "reading": "場所は同じですか",
+      "seconds": 1.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l107-p05.mp3",
+      "speaker": "kana",
+      "text": "わかりました。 ありがとう ございます",
+      "reading": "分かりました。ありがとうございます",
+      "seconds": 2.89,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l108-p01.mp3",
+      "speaker": "kana",
+      "text": "どこに あつまる？",
+      "reading": "どこに集まる？",
+      "seconds": 1.06,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l108-p02.mp3",
+      "speaker": "kana",
+      "text": "きたぐちは こんでいるよ",
+      "reading": "北口は混んでいるよ",
+      "seconds": 1.63,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l108-p03.mp3",
+      "speaker": "kana",
+      "text": "じゃあ、 みなみぐちに しよう",
+      "reading": "じゃあ、南口にしよう",
+      "seconds": 2.37,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l108-p04.mp3",
+      "speaker": "kana",
+      "text": "りょうかい",
+      "reading": "了解",
+      "seconds": 0.69,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l108-p05.mp3",
+      "speaker": "kana",
+      "text": "ごふん おくれる",
+      "reading": "五分遅れる",
+      "seconds": 0.94,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l109-p01.mp3",
+      "speaker": "kana",
+      "text": "よていが かわりました",
+      "reading": "予定が変わりました",
+      "seconds": 1.53,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l109-p02.mp3",
+      "speaker": "kana",
+      "text": "どようびから にちようびに かえます",
+      "reading": "土曜日から日曜日に変えます",
+      "seconds": 2.2,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l109-p03.mp3",
+      "speaker": "kana",
+      "text": "ばしょは かわりません",
+      "reading": "場所は変わりません",
+      "seconds": 1.34,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l109-p04.mp3",
+      "speaker": "kana",
+      "text": "この よていで いいですか",
+      "reading": "この予定でいいですか",
+      "seconds": 1.64,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l109-p05.mp3",
+      "speaker": "kana",
+      "text": "あしたまでに へんじを ください",
+      "reading": "明日までに返事をください",
+      "seconds": 1.93,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-p01.mp3",
+      "speaker": "kana",
+      "text": "もしもし、 マリアです",
+      "reading": "もしもし、マリアです",
+      "seconds": 2.02,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-p02.mp3",
+      "speaker": "kana",
+      "text": "でんしゃが おくれています",
+      "reading": "電車が遅れています",
+      "seconds": 1.48,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-p03.mp3",
+      "speaker": "kana",
+      "text": "じゅっぷんぐらい おくれます",
+      "reading": "じゅっぷんぐらい遅れます",
+      "seconds": 1.6,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-p04.mp3",
+      "speaker": "kana",
+      "text": "さきに はじめて ください",
+      "reading": "先に始めてください",
+      "seconds": 1.82,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-p05.mp3",
+      "speaker": "kana",
+      "text": "ついたら、 でんわします",
+      "reading": "着いたら、電話します",
+      "seconds": 2.02,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-scene1.mp3",
+      "speaker": "kana",
+      "text": "もしもし、 ユキです。 よていが かわりました。",
+      "reading": "もしもし、ユキです。よていがかわりました。",
+      "seconds": 4.09,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-scene2.mp3",
+      "speaker": "kana",
+      "text": "かいぎは にじじゃなくて、 よじです。",
+      "reading": "かいぎはにじじゃなくて、よじです。",
+      "seconds": 2.7,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-scene3.mp3",
+      "speaker": "kana",
+      "text": "ばしょも かわりました。 としょかんの まえです。",
+      "reading": "ばしょもかわりました。としょかんのまえです。",
+      "seconds": 3.18,
+      "reviewed": false
+    },
+    {
+      "file": "kana/s4-l110-scene4.mp3",
+      "speaker": "kana",
+      "text": "だいじょうぶですか。 へんじを ください。",
+      "reading": "だいじょうぶですか。へんじをください。",
+      "seconds": 2.89,
+      "reviewed": false
     }
   ]
 }

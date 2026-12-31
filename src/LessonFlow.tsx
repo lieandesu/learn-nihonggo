@@ -5,6 +5,7 @@ import { DrawCheck } from "./Handwriting";
 import { WhiteboardButton } from "./Whiteboard";
 import { StudyTimer, studyClock } from "./StudyTimer";
 import { CafeOrder, NamePractice, ReadCards, ScriptCheck, WriteCard } from "./ScriptPractice";
+import { Task } from "./Task";
 import { SpeakTurn, type TurnAttempt } from "./SpeakTurn";
 import { hasSound, play, stopSound, useLocalVoice } from "./audio";
 import { items, stage1Version } from "./content";
@@ -35,17 +36,19 @@ export function LessonFlow({ lesson, name, done, nextTitle, onName, onExit, onCo
   const fill = withName(name);
   useLocalVoice(); // an installed voice may turn up late
 
-  const learn: (Item | "sounds" | "read" | "name" | "pattern" | "intro" | "cafe" | "order" | "reply")[] = [];
+  const learn: (Item | "sounds" | "read" | "name" | "pattern" | "intro" | "cafe" | "order" | "reply" | "task")[] = [];
   if (lesson.number === 1) learn.push("sounds");
   if (lesson.stage === 2) learn.push("read");
   else learn.push(...lessonItems);
   if (lesson.number === 15) learn.push("intro");
   if (lesson.number === 50) learn.push("name", "intro", "reply", "cafe", "order");
   learn.push("pattern");
+  if (lesson.goal) learn.push("task");
   const [saved] = useState(() => loadPlace(lesson.id, items, learn.length));
   const [resumed, setResumed] = useState(!!saved && saved.step > 0);
   const [signature, setSignature] = useState(saved?.signature ?? "");
   const [drink, setDrink] = useState(saved?.drink ?? "");
+  const [draft, setDraft] = useState(saved?.draft ?? "");
   const [step, setStep] = useState(saved?.step ?? 0);
   const [reached, setReached] = useState(done ? learn.length - 1 : saved?.reached ?? 0); // the furthest step opened, so going back never means redoing steps
   const [session] = useState(() => ({ sessionId: crypto.randomUUID(), startedAt: new Date() }));
@@ -63,10 +66,10 @@ export function LessonFlow({ lesson, name, done, nextTitle, onName, onExit, onCo
 
   // An answered question is not asked again after closing the lesson. A passed check leaves nothing to come back to.
   useEffect(() => {
-    const place = { step, reached, questions, round, at: settled ? at + 1 : at, outcomes, signature, drink };
+    const place = { step, reached, questions, round, at: settled ? at + 1 : at, outcomes, signature, drink, draft };
     if (step === learn.length && place.at === round.length && passed(score(questions.map(q => outcomes[q.id])))) clearPlace(lesson.id);
     else savePlace(lesson.id, place);
-  }, [step, reached, questions, round, at, settled, outcomes, signature, drink]);
+  }, [step, reached, questions, round, at, settled, outcomes, signature, drink, draft]);
 
   const startCheck = () => {
     const qs = buildCheck(lessonItems, items, i => hasSound(fill(i.jp)));
@@ -155,13 +158,14 @@ export function LessonFlow({ lesson, name, done, nextTitle, onName, onExit, onCo
           onAttempt={a => save(recordAttempt({ ...a, itemId: practice.id, promptVersion: stage1Version }))} />}
       </section>}
       {current === "pattern" && <Pattern lesson={lesson} fill={fill} onNext={next} />}
+      {current === "task" && <Task lesson={lesson} cards={lessonItems} draft={draft} onDraft={setDraft} onNext={next} />}
       {typeof current === "object" && (lesson.stage === 3
         ? <WriteCard key={current.id} item={current} onNext={next} />
         : <Card key={current.id} item={current} fill={fill} name={name} onName={onName} onNext={next} />)}
       {asking && <QuestionView key={question.id} question={question} fill={fill} save={save}
         onAnswered={o => answered(question, o)} onNext={() => { stopSound(); setSettled(false); setAt(at + 1); }} />}
       {!learning && !asking && (
-        <Result questions={questions} outcomes={outcomes} fill={fill} nextTitle={nextTitle} onExit={onExit} onContinue={onContinue} onMore={startCheck}
+        <Result finished={lesson.number === 50 ? "Foundations complete" : nextTitle ? "Lesson done" : "Elementary complete"} questions={questions} outcomes={outcomes} fill={fill} nextTitle={nextTitle} onExit={onExit} onContinue={onContinue} onMore={startCheck}
           onRetry={() => { setRound(shuffle(missed(questions, outcomes))); setResumed(false); setAt(0); }} />
       )}
     </div>
@@ -186,7 +190,7 @@ export function QuestionView({ question, fill, save, onAnswered, onNext }: Quest
   };
   return kind === "speak" ? <OralCheck {...props} save={save} />
     : kind === "draw" ? <DrawCheck {...props} />
-    : item.stage > 1 ? <ScriptCheck {...props} />
+    : item.type !== "phrase" ? <ScriptCheck {...props} />
     : <Ask {...props} fill={fill} sample={sample(item.jp)} />;
 }
 
@@ -205,7 +209,7 @@ function OralCheck({ question, save, onAnswered, onNext }: {
   const { item, options } = question;
   return <section className="card">
     <h1>Say this in Japanese</h1>
-    <SpeakTurn item={item} prompt={item.en} others={items.filter(i => i.stage === 1 && i.lesson < 15 && options.includes(i.jp))}
+    <SpeakTurn item={item} prompt={item.en} others={options.map(jp => items.find(i => i.jp === jp)!)}
       onAttempt={attempt => {
         setAnswer(attempt);
         save(recordAttempt({ ...attempt, itemId: item.id, promptVersion: stage1Version }));
@@ -266,6 +270,7 @@ function Card({ item, fill, name, onName, onNext }: CardProps) {
       <PhraseView phrase={phrase} />
       <Sound text={phrase.jp} sample={sample(item.jp)} />
       <WhiteboardButton reference={phrase.jp} />
+      {item.stage === 4 && item.kanji && <p>With kanji: <Ja>{item.kanji}</Ja></p>}
       <p>{item.note}</p>
       {item.jp.includes("[name]") && (
         <label>Your name, so this phrase is about you
@@ -286,7 +291,7 @@ function Pattern({ lesson: { pattern, stage, number }, fill, onNext }: { lesson:
   return (
     <section className="card settle">
       <h1>Spot the pattern</h1>
-      {pattern.examples.map((e, i) => <PhraseView key={i} phrase={fillPhrase(stage === 1 ? e : { ...e, romaji: "" }, fill)} />)}
+      {pattern.examples.map((e, i) => <PhraseView key={i} phrase={fillPhrase(stage === 1 || stage === 4 ? e : { ...e, romaji: "" }, fill)} />)}
       <p><b>{pattern.question}</b> Take a guess.</p>
       <Choices options={pattern.options} picked={picked} answer={answer} solved={solved} onPick={o => setPicked([...picked, o])} />
       <div role="status">
@@ -296,17 +301,18 @@ function Pattern({ lesson: { pattern, stage, number }, fill, onNext }: { lesson:
       {solved && number === 15 && <p>Speaking checkpoint · 12 prompts and 8 listening questions. Rate your recordings or practise quietly for reading credit. Aim for 16 of 20 without help.</p>}
       {solved && number === 39 && <p>Reading checkpoint · Read 30 kana and 10 words from both scripts. Aim for 32 of 40 without help.</p>}
       {solved && number === 50 && <p>Final check · Listen to five names and type them in katakana. Aim for four without help.</p>}
-      {solved && <button className="primary" autoFocus onClick={onNext}>Start the check</button>}
+      {solved && <button className="primary" autoFocus onClick={onNext}>{stage === 4 ? "Next: your turn" : "Start the check"}</button>}
     </section>
   );
 }
 
 interface ResultProps {
+  finished: string;
   questions: Question[]; outcomes: Record<number, Outcome>; fill: Fill; nextTitle?: string;
   onRetry: () => void; onMore: () => void; onContinue?: () => void; onExit: () => void;
 }
 
-function Result({ questions, outcomes, fill, nextTitle, onRetry, onMore, onContinue, onExit }: ResultProps) {
+function Result({ finished, questions, outcomes, fill, nextTitle, onRetry, onMore, onContinue, onExit }: ResultProps) {
   const total = score(questions.map(q => outcomes[q.id]));
   const done = passed(total);
   const weak = [...new Set(missed(questions, outcomes).map(q => q.item))];
@@ -315,7 +321,7 @@ function Result({ questions, outcomes, fill, nextTitle, onRetry, onMore, onConti
   return (
     <section className="card settle">
       {done ? <PaperCrane /> : <Notebook />}
-      <h1>{done ? nextTitle ? "Lesson done" : "Foundations complete" : "Nearly there"}</h1>
+      <h1>{done ? finished : "Nearly there"}</h1>
       <p>You got {right} of {questions.length} without help.</p>
       {questions.some(q => q.kind === "speak") && <p>Recordings use your own ratings. Quiet answers count as reading practice.</p>}
       {questions.some(q => q.kind === "draw") && <p>Handwriting results use your own ratings.</p>}

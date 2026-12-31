@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { items, lessons, shop } from "../content";
 import strokes from "../content/strokes.json";
-import { convertKana, matchReading } from "./match";
+import { convertKana, matchReading, matchTyped } from "./match";
 import type { Item } from "../types";
 import { buildCheck, lessonStatus, missed, nextLesson, passed, score } from "./check";
 
@@ -52,10 +52,10 @@ test("another round repeats only the missed questions", () => {
 test("lessons unlock one at a time", () => {
   const done = (id: string) => ({ lessonId: id, status: "done" as const, bestScore: 1 });
   const all = (states: Parameters<typeof lessonStatus>[2]) => lessons.map(l => lessonStatus(l, lessons, states));
-  expect(lessons).toHaveLength(50);
+  expect(lessons).toHaveLength(110);
   for (let n = 0; n < lessons.length; n++) {
     const states = lessons.slice(0, n).map(l => done(l.id));
-    expect(all(states)).toEqual([...Array(n).fill("done"), "open", ...Array(49 - n).fill("locked")]);
+    expect(all(states)).toEqual([...Array(n).fill("done"), "open", ...Array(109 - n).fill("locked")]);
     expect(nextLesson(lessons, states)?.number).toBe(n + 1);
   }
   expect(nextLesson(lessons, [])?.number).toBe(1);
@@ -76,14 +76,18 @@ test("content is well formed", () => {
   }
 });
 
-test("each Foundations check covers the lesson and uses distinct prompts and valid choices", () => {
+test("each check covers the lesson and uses distinct prompts and valid choices", () => {
   for (const lesson of lessons) {
     const cards = inLesson(lesson.number);
     const questions = buildCheck(cards, items, () => true);
     expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
     for (const card of cards) expect(questions.some(q => q.item === card), card.id).toBe(true);
     for (const q of questions) {
-      if (q.kind === "speak") {
+      if (q.kind === "build") {
+        expect([...q.options].sort()).toEqual(q.item.jp.split(" ").sort());
+        expect(q.options.join(" ")).not.toBe(q.item.jp);
+      } else if (q.kind === "speak") {
+        expect(q.options).toHaveLength(3);
         expect(q.options).not.toContain(q.item.jp);
       } else if (q.options.length) {
         expect(new Set(q.options).size).toBe(4);
@@ -136,4 +140,21 @@ test("speaking checks mix all four kinds of question, and which phrase gets whic
 test("listening is not always at the end of a reading check", () => {
   const lastKinds = Array.from({ length: 60 }, () => buildCheck(inLesson(17), items, () => true).at(-1)!.kind);
   expect(new Set(lastKinds)).toEqual(new Set(["decode", "hearKana"]));
+});
+
+test("the Elementary checkpoints ask what the study plan promises", () => {
+  const kinds = (n: number) => buildCheck(inLesson(n), items, () => true).map(q => q.kind);
+  const count = (n: number, kind: string) => kinds(n).filter(k => k === kind).length;
+  expect([count(54, "draw"), count(54, "dictation")]).toEqual([15, 5]);
+  expect([count(72, "build") + count(72, "type"), count(72, "listen")]).toEqual([12, 4]);
+  expect(count(79, "read")).toBe(25);
+  expect(kinds(110)).toHaveLength(16);
+  expect(new Set(["speak", "listen", "read"].map(k => count(110, k)))).toEqual(new Set([4]));
+});
+
+test("a sentence is accepted in kana, kanji, romaji and with wo for を", () => {
+  for (const i of items.filter(i => i.stage === 4)) for (const typed of [i.jp, i.romaji, ...i.accept]) expect(matchTyped(typed, i), typed).toBe(true);
+  const [bread] = inLesson(58);
+  expect(matchTyped("pan wo tabemasu", bread)).toBe(true);
+  expect(matchTyped("たべます パンを", bread)).toBe(false);
 });

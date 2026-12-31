@@ -2,7 +2,7 @@ import {
   ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, CloudCheck,
   CloudOff, Ear, Laptop, LockKeyhole, Menu, Mic, Moon, NotebookText, PenLine, Play, RefreshCw, Repeat2, Settings, Sun, X,
 } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { isSynthetic, useLocalVoice } from "./audio";
 import { items, lessons, reviewedIds, shop, stage1Status } from "./content";
 import type { Progress } from "./db";
@@ -31,7 +31,14 @@ const units = [
   { title: "Hiragana", first: 16, last: 29, icon: <span lang="ja">あ</span> },
   { title: "Katakana", first: 30, last: 39, icon: <span lang="ja">ア</span> },
   { title: "Write & type", first: 40, last: 50, icon: <PenLine aria-hidden /> },
+  { title: "About me", first: 51, last: 54, icon: <span lang="ja">私</span> },
+  { title: "Sentences", first: 55, last: 72, icon: <span lang="ja">文</span> },
+  { title: "First kanji", first: 73, last: 79, icon: <span lang="ja">字</span> },
+  { title: "Getting around", first: 80, last: 90, icon: <span lang="ja">町</span> },
+  { title: "Casual & rules", first: 91, last: 100, icon: <span lang="ja">話</span> },
+  { title: "Plans", first: 101, last: 110, icon: <span lang="ja">友</span> },
 ];
+const stages = [{ title: "Foundations", first: 1, last: 50 }, { title: "Elementary", first: 51, last: 110 }];
 const unitFor = (lesson: Lesson) => units.find(unit => lesson.number <= unit.last)!;
 
 const speakingGoals = [
@@ -53,6 +60,7 @@ const speakingGoals = [
 ];
 
 function goal(lesson: Lesson) {
+  if (lesson.goal) return lesson.goal;
   if (lesson.stage === 1) return speakingGoals[lesson.number - 1];
   if (lesson.number === 39) return "Read a café menu, then check your recall of 30 kana and 10 words.";
   if (lesson.stage === 2) return "Listen to the sounds and practise reading words aloud.";
@@ -76,7 +84,9 @@ function LessonMenu({ today, states, onStart, onNotes }: {
   const [expanded, setExpanded] = useState<number | null>(currentUnit.first);
   const active = useRef<HTMLButtonElement>(null);
   const done = new Set(states.filter(s => s.status === "done").map(s => s.lessonId));
-  const count = lessons.filter(l => done.has(l.id)).length;
+  const stage = stages.find(s => today.number <= s.last)!;
+  const course = lessons.slice(stage.first - 1, stage.last);
+  const count = course.filter(l => done.has(l.id)).length;
 
   useEffect(() => {
     const media = matchMedia("(max-width: 860px)");
@@ -96,15 +106,17 @@ function LessonMenu({ today, states, onStart, onNotes }: {
       {mobile && <button className="icon-button" aria-label="Close lessons" onClick={() => drawer.current?.close()}><X aria-hidden /></button>}
     </div>
     <section className="course-progress">
-      <h2>Foundations <span className="tag">{stage1Status}</span></h2>
-      <div className="progress-caption"><span>{count} of {lessons.length} lessons done</span><b>{Math.round(count / lessons.length * 100)}%</b></div>
-      <span className="bar"><span style={{ width: `${count / lessons.length * 100}%` }} /></span>
+      <h2>{stage.title} <span className="tag">{stage1Status}</span></h2>
+      <div className="progress-caption"><span>{count} of {course.length} lessons done</span><b>{Math.round(count / course.length * 100)}%</b></div>
+      <span className="bar"><span style={{ width: `${count / course.length * 100}%` }} /></span>
     </section>
     <div className="unit-list">
       {units.map(({ first, last, title, icon }) => {
         const group = lessons.slice(first - 1, last);
         const open = expanded === first;
-        return <section key={first} className="unit">
+        return <Fragment key={first}>
+        {stages.some(s => s.first === first) && <h2 className="stage">{stages.find(s => s.first === first)!.title}</h2>}
+        <section className="unit">
           <h3>
             <button aria-expanded={open} aria-controls={`unit-${first}`} onClick={() => setExpanded(open ? null : first)}>
               {icon}{title}
@@ -127,7 +139,8 @@ function LessonMenu({ today, states, onStart, onNotes }: {
               </li>;
             })}
           </ol>
-        </section>;
+        </section>
+        </Fragment>;
       })}
     </div>
     <button className="resources-trigger" onClick={() => { drawer.current?.close(); onNotes(); }}>

@@ -1,5 +1,5 @@
 import type { Attempt, Item, ItemProgress, Skill } from "../types";
-import { kanaOptions, meaningOptions, shuffle, type Kind, type Question } from "./check";
+import { kanaOptions, meaningOptions, recall, shuffle, type Kind, type Question } from "./check";
 
 export const REVIEW_SIZE = 20;
 
@@ -12,9 +12,9 @@ export const dueItems = (progress: ItemProgress[], attempts: Attempt[], all: Ite
     .sort((a, b) => a.due.localeCompare(b.due) || a.box - b.box);
 };
 
-function kindFor({ stage, lesson }: Item, skill: Skill): Kind {
+function kindFor({ stage, lesson, type }: Item, skill: Skill): Kind {
   if (skill === "speak") return "speak";
-  if (stage === 1) return skill === "write" ? "type" : skill === "read" ? "read" : shuffle<Kind>(["listen", "dictation"])[0];
+  if (type === "phrase") return skill === "write" ? "type" : skill === "read" ? "read" : shuffle<Kind>(["listen", "dictation"])[0];
   if (stage === 2) return skill === "listen" ? "hearKana" : "decode";
   return lesson <= 47 ? "draw" : "spell";
 }
@@ -24,10 +24,11 @@ export const buildReview = (due: ItemProgress[], all: Item[]): Question[] =>
   shuffle(due.slice(0, REVIEW_SIZE)).map(({ itemId, skill }, id) => {
     const item = all.find(i => i.id === itemId)!;
     const kind = kindFor(item, skill);
+    if (kind === "type") return recall(id, item);
     const nearby = all.filter(i => i.lesson === item.lesson);
     const options = kind === "listen" || kind === "read" ? meaningOptions(item, nearby, all)
       : kind === "hearKana" ? kanaOptions(item, nearby, all)
-      : kind === "speak" ? shuffle([...new Set(all.filter(i => i.stage === 1 && i.lesson < 15 && i.lesson <= item.lesson &&
+      : kind === "speak" ? shuffle([...new Set(all.filter(i => i.type === "phrase" && i.lesson <= item.lesson &&
           i.jp !== item.jp && !i.jp.includes("[name]")).map(i => i.jp))]).slice(0, 3)
       : [];
     return { id, kind, item, options };

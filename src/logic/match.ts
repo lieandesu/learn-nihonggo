@@ -2,7 +2,7 @@ import { toHiragana, toKatakana } from "wanakana";
 import type { Item } from "../types";
 
 const normalise = (s: string) =>
-  toHiragana(s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s']/gu, "")).replace(/[\s']/g, "");
+  toHiragana(s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s']/gu, "")).replace(/[\s']/g, "").replaceAll("を", "お"); // they sound the same, and "wo" and "o" are both common
 
 /** True if the typed romaji or Japanese is this phrase. `[name]` in a phrase stands for any name. */
 export function matchTyped(typed: string, item: Item) {

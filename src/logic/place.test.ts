@@ -12,7 +12,7 @@ beforeEach(() => {
     removeItem: (k: string) => store.delete(k),
   });
 });
-const start: Place = { step: 3, reached: 4, questions: [], round: [], at: 0, outcomes: {}, signature: "", drink: "" };
+const start: Place = { step: 3, reached: 4, questions: [], round: [], at: 0, outcomes: {}, signature: "", drink: "", draft: "" };
 
 test("a place among the cards comes back, for that lesson only", () => {
   savePlace("s1-l01", start);
